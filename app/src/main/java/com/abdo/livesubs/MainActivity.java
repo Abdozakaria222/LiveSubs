@@ -60,16 +60,16 @@ public class MainActivity extends Activity {
         root.addView(title);
 
         TextView hint = new TextView(this);
-        hint.setText("بيسمع صوت الفيلم أو المسلسل اللي شغال، ويترجمه للعربي ويعرضه كترجمة فوق الصورة.");
+        hint.setText("بيسمع صوت الفيلم أو المسلسل اللي شغال، ويترجمه للعربي بترجمة جوجل ويعرضه فوق الصورة.\nالوضع الافتراضي شغّال بدون مفتاح — أول مرة بس هينزّل موديل اللغة (محتاج نت لمرة واحدة).");
         hint.setTextSize(15);
         hint.setPadding(0, (int) (6 * d), 0, (int) (14 * d));
         root.addView(hint);
 
         engineSp = spinner(root, "محرك الترجمة", new String[]{
-                "Gemini (دقة عالية، فيه حد يومي)",
-                "أوفلاين (بلا حدود، دقة أقل)",
-                "Gemini + تحويل تلقائي للأوفلاين (مُستحسن)"},
-                prefs.getInt("engine", TranslatorService.ENGINE_AUTO));
+                "Gemini (محتاج مفتاح، دقة عالية، فيه حد يومي)",
+                "ترجمة جوجل — أوفلاين، بدون مفتاح، بلا حدود (مُستحسن)",
+                "Gemini + تحويل تلقائي لترجمة جوجل"},
+                prefs.getInt("engine", TranslatorService.ENGINE_OFFLINE));
         langSp = spinner(root, "لغة الفيلم (للأوفلاين فقط)", OfflineEngine.labels(),
                 OfflineEngine.indexOf(prefs.getString("lang", "en")));
         Button dl = new Button(this);
@@ -85,7 +85,7 @@ public class MainActivity extends Activity {
 
         micCb = new CheckBox(this);
         micCb.setText("استخدم الميكروفون بدل صوت الجهاز (لو التقاط الصوت مش شغال)");
-        micCb.setChecked(prefs.getBoolean("mic", false));
+        micCb.setChecked(prefs.getBoolean("mic", true));
         micCb.setFocusable(true);
         if (Build.VERSION.SDK_INT < 29) {
             micCb.setChecked(true);
