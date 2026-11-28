@@ -60,16 +60,17 @@ public class MainActivity extends Activity {
         root.addView(title);
 
         TextView hint = new TextView(this);
-        hint.setText("بيسمع صوت الفيلم أو المسلسل اللي شغال، ويترجمه للعربي بترجمة جوجل ويعرضه فوق الصورة.\nالوضع الافتراضي شغّال بدون مفتاح — أول مرة بس هينزّل موديل اللغة (محتاج نت لمرة واحدة).");
+        hint.setText("بيسمع صوت الفيلم اللي شغال، يترجمه للعربي بترجمة جوجل، ويعرضه فوق الصورة.\nالافتراضي: ترجمة جوجل أونلاين (أدق، بدون مفتاح، محتاج نت) — وفيه وضع أوفلاين بدون نت. أول تشغيل بينزّل موديل التعرّف على الكلام مرة واحدة.");
         hint.setTextSize(15);
         hint.setPadding(0, (int) (6 * d), 0, (int) (14 * d));
         root.addView(hint);
 
         engineSp = spinner(root, "محرك الترجمة", new String[]{
                 "Gemini (محتاج مفتاح، دقة عالية، فيه حد يومي)",
-                "ترجمة جوجل — أوفلاين، بدون مفتاح، بلا حدود (مُستحسن)",
-                "Gemini + تحويل تلقائي لترجمة جوجل"},
-                prefs.getInt("engine", TranslatorService.ENGINE_OFFLINE));
+                "ترجمة جوجل أوفلاين — بدون نت، بدون مفتاح، بلا حدود",
+                "Gemini + تحويل تلقائي لترجمة جوجل",
+                "ترجمة جوجل أونلاين — أعلى دقة، بدون مفتاح (مُستحسن)"},
+                prefs.getInt("engine", TranslatorService.ENGINE_GOOGLE));
         langSp = spinner(root, "لغة الفيلم (للأوفلاين فقط)", OfflineEngine.labels(),
                 OfflineEngine.indexOf(prefs.getString("lang", "en")));
         Button dl = new Button(this);
@@ -197,8 +198,9 @@ public class MainActivity extends Activity {
                 .putBoolean("mic", micCb.isChecked())
                 .apply();
 
-        if (key.isEmpty() && engine != TranslatorService.ENGINE_OFFLINE) {
-            setStatus("❗ اكتب مفتاح Gemini API الأول، أو اختار محرك الأوفلاين");
+        if (key.isEmpty() && engine != TranslatorService.ENGINE_OFFLINE
+                && engine != TranslatorService.ENGINE_GOOGLE) {
+            setStatus("❗ اكتب مفتاح Gemini API الأول، أو اختار محرك ترجمة جوجل");
             return;
         }
 

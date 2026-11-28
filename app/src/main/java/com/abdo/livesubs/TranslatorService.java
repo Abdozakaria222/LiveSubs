@@ -36,7 +36,7 @@ public class TranslatorService extends Service {
     public static final String EXTRA_DATA = "data";
     public static final String EXTRA_USE_MIC = "use_mic";
     public static final String ACTION_STOP = "com.abdo.livesubs.STOP";
-    public static final int ENGINE_GEMINI = 0, ENGINE_OFFLINE = 1, ENGINE_AUTO = 2;
+    public static final int ENGINE_GEMINI = 0, ENGINE_OFFLINE = 1, ENGINE_AUTO = 2, ENGINE_GOOGLE = 3;
     public static volatile boolean running = false;
 
     private static final String CHANNEL = "livesubs";
@@ -50,6 +50,7 @@ public class TranslatorService extends Service {
     private volatile boolean active = false;
     private volatile long fallbackUntil = 0;
     private int engine = ENGINE_AUTO;
+    private String srcLang = "en";
     private Object projection; // MediaProjection on Android 10+
     private AudioRecord recorder;
     private SubtitleOverlay overlay;
@@ -74,6 +75,7 @@ public class TranslatorService extends Service {
         String key = p.getString("key", "");
         String model = p.getString("model", MainActivity.DEFAULT_MODEL);
         String lang = p.getString("lang", "en");
+        srcLang = lang;
         int maxSec = clamp(p.getInt("maxSec", 6), 3, 15);
         float font = clamp(p.getInt("font", 26), 14, 60);
         int margin = clamp(p.getInt("margin", 50), 0, 400);
@@ -96,7 +98,7 @@ public class TranslatorService extends Service {
         running = true;
         captureThread = new Thread(() -> captureLoop(maxSec), "capture");
         captureThread.start();
-        if (engine != ENGINE_OFFLINE) {
+        if (engine == ENGINE_GEMINI || engine == ENGINE_AUTO) {
             GeminiClient gemini = new GeminiClient(key, model);
             geminiThread = new Thread(() -> geminiLoop(gemini), "gemini");
             geminiThread.start();
@@ -110,7 +112,7 @@ public class TranslatorService extends Service {
     }
 
     private boolean offlineNow() {
-        if (engine == ENGINE_OFFLINE) return true;
+        if (engine == ENGINE_OFFLINE || engine == ENGINE_GOOGLE) return true;
         return engine == ENGINE_AUTO && offline != null && offline.isReady()
                 && System.currentTimeMillis() < fallbackUntil;
     }
@@ -253,7 +255,7 @@ public class TranslatorService extends Service {
     // ---------- offline (Vosk + ML Kit) ----------
 
     private void offlineLoop(int maxSec) {
-        boolean loud = engine == ENGINE_OFFLINE; // in auto mode, prepare quietly in the background
+        boolean loud = engine == ENGINE_OFFLINE || engine == ENGINE_GOOGLE; // auto mode prepares quietly
         try {
             offline.prepare(this, msg -> { if (loud) info(msg, 120000); });
             if (loud) info("✅ الأوفلاين جاهز… جاري الاستماع", 3000);
@@ -278,7 +280,16 @@ public class TranslatorService extends Service {
                 since = 0;
                 if (s.isEmpty()) continue;
                 try {
-                    String t = offline.translate(s);
+                    String t;
+                    if (engine == ENGINE_GOOGLE) {
+                        try {
+                            t = GoogleTranslate.translate(s, srcLang);
+                        } catch (Exception ge) {
+                            t = offline.translate(s); // net dropped → fall back to the on-device model
+                        }
+                    } else {
+                        t = offline.translate(s);
+                    }
                     if (t != null && !t.trim().isEmpty() && !t.equals(last)) {
                         last = t.trim();
                         showSub(last);
