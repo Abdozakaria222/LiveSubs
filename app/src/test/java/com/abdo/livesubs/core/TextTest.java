@@ -158,4 +158,14 @@ public class TextTest {
         assertEquals("تمت مزامنة الذاكرة", ArabicText.polish("تمت مزامنة الذاكرة و"));
         assertEquals("", TextTidy.settled(""));
     }
+
+    @Test public void callsBeforeTheSentence() {
+        Idioms t = Idioms.english();
+        assertArrayEquals(new String[]{"حسنًا", ""}, t.lead("All right, fine."));
+        assertArrayEquals(new String[]{"لا", "I don't know."}, t.lead("No, I don't know."));
+        assertArrayEquals(new String[]{"هيا", "it's not that bad."}, t.lead("Come on, it's not that bad."));
+        assertArrayEquals(new String[]{"", "Fire, water and earth."}, t.lead("Fire, water and earth."));
+        assertArrayEquals(new String[]{"", "Paris is far."}, t.lead("Paris is far."));
+        assertArrayEquals(new String[]{"نعم، سيدي", "right away."}, t.lead("Yes, sir, right away."));
+    }
 }

@@ -168,7 +168,7 @@ public final class TextTidy {
         return w.substring(a, b).toLowerCase(Locale.ENGLISH);
     }
 
-    static String capitalize(String s) {
+    public static String capitalize(String s) {
         for (int i = 0; i < s.length(); i++) {
             char c = s.charAt(i);
             if (Character.isLetter(c)) {

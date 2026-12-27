@@ -6,10 +6,13 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -111,6 +114,34 @@ public final class Idioms {
             sb.append(ar);
         }
         return sb.toString();
+    }
+
+    /** Answers and calls that people put in front of a sentence, with a comma. */
+    private static final Set<String> CALLS = new HashSet<>(Arrays.asList(("all right|alright|okay|ok|fine|yes|yeah|yep|no|nope"
+            + "|look|listen|come on|hey|please|sorry|i'm sorry|excuse me|thanks|thank you|of course|sure|oh god|oh my god|my god"
+            + "|wait|wait a minute|hold on|hello|hi|exactly|no way|relax|calm down|forget it|never mind|good morning|good night"
+            + "|goodbye|bye|great|good|right|man|dude|sir|guys|dad|mom|damn|damn it|hurry|hurry up|let's go|welcome"
+            + "|congratulations|perfect|excellent|absolutely|certainly|definitely|believe me|trust me|be careful|careful"
+            + "|watch out|look out|ladies and gentlemen|wow|got it|understood|roger|copy that").split("\\|")));
+
+    /**
+     * "All right, let's see." A translator that takes everything literally makes "every right" of such a
+     * beginning, so it gets its ready Arabic. @return that Arabic, possibly empty, and what is left to translate
+     */
+    public String[] lead(String english) {
+        StringBuilder ar = new StringBuilder();
+        String rest = english.trim(), last = "";
+        while (!rest.isEmpty()) {
+            int c = rest.indexOf(',');
+            String head = c < 0 ? rest : rest.substring(0, c);
+            String known = CALLS.contains(key(head)) ? line(head) : null;
+            if (known == null) break;
+            known = known.replaceAll("[.!؟\\s]+$", "");
+            if (!known.equals(last)) ar.append(ar.length() == 0 ? "" : "، ").append(known);
+            last = known;
+            rest = c < 0 ? "" : rest.substring(c + 1).trim();
+        }
+        return new String[]{ar.toString(), rest};
     }
 
     /** Replaces idioms with plain wording. */

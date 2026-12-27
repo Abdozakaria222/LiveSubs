@@ -3,6 +3,8 @@ package com.abdo.livesubs.engine;
 import android.app.ActivityManager;
 import android.content.Context;
 
+import com.abdo.livesubs.core.Idioms;
+import com.abdo.livesubs.core.TextTidy;
 import com.abdo.livesubs.core.Translator;
 
 /** Whatever can translate on this box without the internet: Firefox's model for English, Google's ML Kit for the rest. */
@@ -42,7 +44,16 @@ public final class DeviceTranslator implements Translator {
             String r = pocket.translate(text, lang, before);
             if (r != null) return r;
         }
-        return mlkit.ready(lang) ? mlkit.translate(text, lang, before) : null;
+        return mlkit.ready(lang) ? lang.equals("en") ? english(text) : mlkit.translate(text, lang, before) : null;
+    }
+
+    /** ML Kit is a small and literal translator; everything that has a ready translation is kept away from it. */
+    private String english(String text) throws Exception {
+        Idioms known = Idioms.english();
+        String[] p = known.lead(text);
+        String rest = p[1].isEmpty() ? "" : known.lines(p[1]);
+        if (rest == null) rest = mlkit.translate(TextTidy.capitalize(p[1]), "en", "");
+        return rest == null ? null : p[0].isEmpty() ? rest : rest.isEmpty() ? p[0] : p[0] + "، " + rest;
     }
 
     public void close() { mlkit.close(); }
