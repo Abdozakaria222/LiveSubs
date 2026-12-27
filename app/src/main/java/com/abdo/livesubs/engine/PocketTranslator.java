@@ -50,7 +50,7 @@ final class PocketTranslator implements Translator, HiddenPage.Owner {
     /** True when this box cannot run it at all. */
     boolean failed() { return failed; }
 
-    @Override public WebResourceResponse serve(String path) {
+    @Override public WebResourceResponse serve(String path, boolean main) {
         String name = path.startsWith("/" + FOLDER) ? path.substring(1) : null;
         if (name != null && name.indexOf("..") < 0) {
             try {

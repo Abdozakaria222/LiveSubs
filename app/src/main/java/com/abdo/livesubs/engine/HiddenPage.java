@@ -35,8 +35,8 @@ final class HiddenPage {
     interface Owner {
         void up(String note);
         void down(String why);
-        /** Content for an address below {@link #ORIGIN}, or null for the normal way. */
-        default WebResourceResponse serve(String path) { return null; }
+        /** Content for an address below {@link #ORIGIN}, or null for the normal way. {@code main} is the page itself. */
+        default WebResourceResponse serve(String path, boolean main) { return null; }
         /** True for things that only a page on the screen would need. */
         default boolean needless(String host, String path) { return false; }
     }
@@ -87,8 +87,8 @@ final class HiddenPage {
         w.setWebViewClient(new WebViewClient() {
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
                 String host = String.valueOf(r.getUrl().getHost()), path = String.valueOf(r.getUrl().getPath());
-                if (HOST.equals(host)) return owner.serve(path);
                 if (BuildConfig.DEBUG) Journal.add("page: " + r.getMethod() + " " + host + path);
+                if (HOST.equals(host)) return owner.serve(path, r.isForMainFrame());
                 return owner.needless(host, path)
                         ? new WebResourceResponse("text/plain", "utf-8", new ByteArrayInputStream(new byte[0])) : null;
             }

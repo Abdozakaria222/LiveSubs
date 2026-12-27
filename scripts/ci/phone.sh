@@ -25,6 +25,7 @@ tap "الهاتف كميكروفون"; sleep 3; shot listen
 tap android.widget.EditText; sleep 2
 adb shell input keyevent MOVE_END; adb shell input text 10.0.2.2; sleep 1; shot typed
 adb shell input keyevent ENTER
+pactl list short source-outputs; pactl list short sinks
 for i in $(seq -w 1 14); do sleep 5; shot sending-$i; done
 echo "=== lines that reached the receiver"; cat $OUT/lines.txt
 echo "=== without a receiver, on the phone itself"

@@ -2,11 +2,14 @@ package com.abdo.livesubs.engine;
 
 import android.content.Context;
 import android.os.SystemClock;
+import android.webkit.WebResourceResponse;
 
 import com.abdo.livesubs.BuildConfig;
 import com.abdo.livesubs.Journal;
 import com.abdo.livesubs.core.Translator;
 
+import java.io.ByteArrayInputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
@@ -96,8 +99,15 @@ final class WebTranslator implements Translator, HiddenPage.Owner {
     }
 
     /**
-     * Styles, pictures and fonts are for the eye.
+     * Web views from the time of Android 9 load our made-up address into the widget's own small frames. Without
+     * an answer they would show an error page there, and the widget stops when it is not allowed to touch that.
      */
+    @Override public WebResourceResponse serve(String path, boolean main) {
+        return main ? null : new WebResourceResponse("text/html", "utf-8",
+                new ByteArrayInputStream("<!doctype html><title></title>".getBytes(StandardCharsets.US_ASCII)));
+    }
+
+    /** Styles, pictures and fonts are for the eye. */
     @Override public boolean needless(String host, String path) {
         return host.startsWith("fonts.") || path.contains("/ss/") || path.matches(".*\\.(css|png|gif|jpg|svg|ico|woff2?|ttf)$");
     }
