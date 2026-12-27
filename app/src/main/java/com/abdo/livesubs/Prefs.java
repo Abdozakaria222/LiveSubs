@@ -22,6 +22,7 @@ public final class Prefs {
     public static final String CHANNELS_APP = "channels_app";
     public static final String ONLINE = "online";           // Google online first; off = everything on the device
     public static final String LIGHT = "light";             // the smaller English model, for slow boxes
+    public static final String RUNNING = "running";         // live subtitles are on; survives the end of the process
     public static final String PEER = "peer";               // last receiver this phone sent subtitles to
 
     private final SharedPreferences p;
@@ -41,6 +42,15 @@ public final class Prefs {
     public String channelsApp() { return p.getString(CHANNELS_APP, ""); }
     public boolean online() { return p.getBoolean(ONLINE, true); }
     public boolean light() { return p.getBoolean(LIGHT, false); }
+
+    /** Were live subtitles on when the process ended? At most one restart every two minutes, so nothing can go in circles. */
+    public boolean mayRestart() {
+        long now = System.currentTimeMillis(), last = p.getLong("restarted_at", 0);
+        if (!p.getBoolean(RUNNING, false) || Math.abs(now - last) < 120_000) return false;
+        p.edit().putLong("restarted_at", now).apply();
+        return true;
+    }
+
     public String peer() { return p.getString(PEER, ""); }
 
     public void put(String key, String v) { p.edit().putString(key, v).apply(); }

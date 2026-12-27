@@ -16,6 +16,7 @@ import com.abdo.livesubs.Journal;
 
 import org.json.JSONObject;
 
+import java.io.ByteArrayInputStream;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
@@ -33,6 +34,8 @@ final class HiddenPage {
         void down(String why);
         /** Content for an address below {@link #ORIGIN}, or null for the normal way. */
         default WebResourceResponse serve(String path) { return null; }
+        /** True for things that only a page on the screen would need. */
+        default boolean needless(String host, String path) { return false; }
     }
 
     static final String HOST = "livesubs.example", ORIGIN = "https://" + HOST + "/";
@@ -77,9 +80,10 @@ final class HiddenPage {
         w.addJavascriptInterface(new Bridge(), "App");
         w.setWebViewClient(new WebViewClient() {
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
-                if (!HOST.equals(r.getUrl().getHost())) return null;
-                String path = r.getUrl().getPath();
-                return owner.serve(path == null ? "" : path);
+                String host = String.valueOf(r.getUrl().getHost()), path = String.valueOf(r.getUrl().getPath());
+                if (HOST.equals(host)) return owner.serve(path);
+                return owner.needless(host, path)
+                        ? new WebResourceResponse("text/plain", "utf-8", new ByteArrayInputStream(new byte[0])) : null;
             }
             @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
                 boolean mine = v == web;

@@ -91,6 +91,14 @@ public final class WebTranslator implements Translator, HiddenPage.Owner {
         });
     }
 
+    /**
+     * Styles, pictures and fonts are for the eye. Fonts would even tie this process to Google Play services:
+     * whenever those update themselves, Android would end the app with them.
+     */
+    @Override public boolean needless(String host, String path) {
+        return host.startsWith("fonts.") || path.contains("/ss/") || path.matches(".*\\.(css|png|gif|jpg|svg|ico|woff2?|ttf)$");
+    }
+
     @Override public boolean ready(String source) { return up && !closed && source.equals(lang); }
 
     @Override public String translate(String text, String source, String before) throws Exception {

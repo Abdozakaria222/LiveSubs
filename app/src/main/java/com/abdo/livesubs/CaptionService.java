@@ -81,7 +81,17 @@ public final class CaptionService extends Service {
     @Override public IBinder onBind(Intent i) { return null; }
 
     @Override public int onStartCommand(Intent i, int flags, int id) {
-        if (i == null || STOP.equals(i.getAction())) {
+        if (i == null) {
+            // the system ended the process in the middle of a film and has now brought the service back
+            stopSelf();
+            if (new Prefs(this).mayRestart() && Settings.canDrawOverlays(this)) {
+                Journal.add("restarted by the system");
+                startActivity(new Intent(this, MainActivity.class).putExtra("start_now", true)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            }
+            return START_NOT_STICKY;
+        }
+        if (STOP.equals(i.getAction())) {
             stopSelf();
             return START_NOT_STICKY;
         }
@@ -99,12 +109,15 @@ public final class CaptionService extends Service {
             Journal.add("start", e);
             CaptionBus.status("تعذّر التشغيل: " + e.getMessage(), 0);
             stopSelf();
+            return START_NOT_STICKY;
         }
-        return START_NOT_STICKY;
+        prefs.put(Prefs.RUNNING, wanted == LIVE);
+        return wanted == LIVE ? START_STICKY : START_NOT_STICKY;
     }
 
     @Override public void onDestroy() {
         tearDown();
+        if (mode != OFF) new Prefs(this).put(Prefs.RUNNING, false);
         mode = OFF;
         CaptionBus.closed();
         super.onDestroy();
