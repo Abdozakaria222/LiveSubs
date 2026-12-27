@@ -31,6 +31,8 @@ def packets():
             part = sound[i:i + size]
             yield pb.AudioPacket(format=form, timestamp=int(time.time() * 1e6), audio=part)
             sent += len(part)
+            if sent // (RATE * 20) != (sent - len(part)) // (RATE * 20):
+                print('%d s spoken in %.0f s' % (sent / 2 / RATE, time.time() - start), flush=True)
             time.sleep(max(0.0, start + sent / 2 / RATE - 0.2 - time.time()))
         print('once through', flush=True)
 

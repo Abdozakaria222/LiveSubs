@@ -5,15 +5,21 @@ P=com.abdo.livesubs.tv C=com.abdo.livesubs OUT=out/phone
 mkdir -p $OUT
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
 tap() {   # tap <text on the screen, or a class name>
-  adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1; adb pull /sdcard/ui.xml /tmp/ui.xml > /dev/null
-  local at; at=$(python3 - "$1" <<'PY'
+  local at=""
+  for try in 1 2 3 4 5 6 7 8; do
+    at=$(where "$1"); [ -n "$at" ] && break
+    adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null; sleep 4      # "System is not responding"
+  done
+  echo "tap $1 at $at"; [ -n "$at" ] && adb shell input tap $at
+}
+where() {
+  adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1; adb pull /sdcard/ui.xml /tmp/ui.xml > /dev/null 2>&1
+  python3 - "$1" <<'PY'
 import re, sys, xml.etree.ElementTree as E
 for n in E.parse('/tmp/ui.xml').iter('node'):
     if sys.argv[1] in n.get('text', '') or sys.argv[1] == n.get('class'):
         a, b, c, d = map(int, re.findall(r'\d+', n.get('bounds'))); print((a + c) // 2, (b + d) // 2); break
 PY
-  )
-  echo "tap $1 at $at"; [ -n "$at" ] && adb shell input tap $at
 }
 adb root; sleep 4; adb wait-for-device
 adb install -r -g release-x86.apk
@@ -36,6 +42,8 @@ echo "=== without a receiver, on the phone itself"
 adb shell am force-stop $P; adb shell am start -W -n $P/$C.ListenActivity; sleep 3
 tap "على هذا الهاتف فقط"
 for i in $(seq -w 1 10); do sleep 5; shot alone-$i; done
+adb shell dumpsys media.audio_flinger | grep -A30 "^Input thread" | head -50
+tap "إيقاف"; sleep 2; tail -3 $OUT/speak.txt
 kill $R $TV
 adb logcat -d -s LiveSubs:V AndroidRuntime:E DEBUG:E > $OUT/phone.log; grep -v page: $OUT/phone.log | cut -c1-240
 adb logcat -d -b crash > $OUT/crash.log; head -c 8000 $OUT/crash.log
