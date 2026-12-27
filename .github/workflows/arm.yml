@@ -1,0 +1,59 @@
+# Runs the very APK that people install (ARM code) on an Android 11 emulator, which can execute ARM libraries.
+# Slow, so it says nothing about speed; it shows that every library loads and works, on 64-bit and on 32-bit boxes.
+# Starts when the commit message contains [arm]; the APK is the one on the "results" branch.
+name: ARM
+on:
+  push:
+    branches: [v3]
+permissions:
+  contents: write
+jobs:
+  arm:
+    if: contains(github.event.head_commit.message, '[arm]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Android SDK and KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "sdk.dir=$SDK" > local.properties
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0" > /dev/null || true
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg > /dev/null
+      - name: The APK that people install, and the clips
+        run: |
+          git clone -q --depth 1 -b results "https://github.com/${GITHUB_REPOSITORY}.git" results
+          cat results/LiveSubs.apk.part0? > LiveSubs.apk; ls -la LiveSubs.apk; sha256sum LiveSubs.apk
+          curl -fL -sS -o film.mov https://download.blender.org/demo/movies/ToS/tears_of_steel_720p.mov
+          ffmpeg -nostdin -loglevel error -y -ss 20 -t 110 -i film.mov -vf scale=640:-2 -c:v libx264 -preset veryfast -profile:v baseline -pix_fmt yuv420p -c:a aac -ar 48000 -ac 2 -movflags +faststart app/src/androidTest/assets/clip.mp4
+          curl -fL -sS https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/spoken-language-identification-test-wavs.tar.bz2 | tar xj
+          D=spoken-language-identification-test-wavs
+          ffmpeg -nostdin -loglevel error -y -stream_loop 60 -i $(ls $D/fr-*.wav | head -1) -f lavfi -i color=c=0x203040:s=640x360:r=25 -t 200 \
+            -map 1:v -map 0:a -c:v libx264 -preset veryfast -profile:v baseline -pix_fmt yuv420p -c:a aac -ar 48000 -ac 2 app/src/androidTest/assets/languages.mp4
+          ls -la app/src/androidTest/assets
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.7" }
+      - run: gradle assembleDebugAndroidTest -Pabis=x86_64 --no-daemon && cp app/build/outputs/apk/androidTest/debug/*.apk test.apk
+      - name: Android 11 emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: tv_1080p
+          cores: 4
+          ram-size: 4096M
+          disk-size: 6000M
+          emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -no-snapshot
+          script: bash scripts/ci/arm.sh
+      - name: Keep results
+        if: always()
+        run: |
+          for f in arm/*.png; do ffmpeg -nostdin -loglevel error -y -i "$f" -vf scale=960:-2 -q:v 5 "${f%.png}.jpg" && rm "$f"; done
+          cd results && rm -rf arm && cp -r ../arm . && git config user.name github-actions && git config user.email actions@github.com
+          git add -A && git commit -qm "ARM test at ${GITHUB_SHA}"
+          git push "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:results
