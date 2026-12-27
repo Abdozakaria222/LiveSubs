@@ -1,0 +1,781 @@
+# S = a whole line with a ready Arabic subtitle.   "a|b" lists several English forms of the same line.
+# I = an idiom replaced by plain English before translating. "(kick|kicked) x" -> "(die|died)" are matched in order.
+#     {poss} my/your/his..  {obj} me/you/him/a name  {subj} I/you/he  {refl} myself..  {w} any word  {num} a number
+#     {who} a person  {pro} me/him/a name only  {end} end of clause  {brk} end of clause or a linking word
+#
+# ---------- greetings and politeness
+S	hello|hi|hi there|hey there|hello there	مرحبًا.
+S	hey	مهلًا.
+S	hello?	مرحبًا؟
+S	good morning	صباح الخير.
+S	good evening|good afternoon	مساء الخير.
+S	good night|goodnight	تصبح على خير.
+S	goodbye|good bye|bye|bye bye	وداعًا.
+S	see you later|see you|see ya|see you around|catch you later	أراك لاحقًا.
+S	see you tomorrow	أراك غدًا.
+S	see you soon	أراك قريبًا.
+S	take care|take care of yourself	اعتنِ بنفسك.
+S	how are you?|how are you doing?|how you doing?|how do you do?	كيف حالك؟
+S	how's it going?|how is it going?	كيف تسير الأمور؟
+S	what's up?|what's up|what is up?	ما الأخبار؟
+S	i'm fine|i'm good|i'm okay|i'm all right|i am fine|i am okay	أنا بخير.
+S	are you okay?|are you all right?|you okay?|you all right?|are you alright?	هل أنت بخير؟
+S	is everything okay?|is everything all right?|everything okay?|everything all right?	هل كل شيء على ما يرام؟
+S	everything is fine|everything's fine|everything is okay	كل شيء على ما يرام.
+S	it's okay|it's all right|that's okay|that's all right|that's fine|it's fine	لا بأس.
+S	no problem|not a problem|no worries	لا مشكلة.
+S	don't worry	لا تقلق.
+S	don't worry about it	لا تقلق بشأن ذلك.
+S	never mind|forget it|forget about it	انسَ الأمر.
+S	thank you	شكرًا لك.
+S	thanks	شكرًا.
+S	thank you so much|thank you very much	شكرًا جزيلًا لك.
+S	thanks a lot|thanks so much|many thanks	شكرًا جزيلًا.
+S	no thanks|no thank you	لا، شكرًا.
+S	you're welcome|you are welcome|don't mention it	على الرحب والسعة.
+S	my pleasure	من دواعي سروري.
+S	please	من فضلك.
+S	sorry	آسف.
+S	i'm sorry|i am sorry	أنا آسف.
+S	i'm so sorry|i'm very sorry|i am so sorry	أنا آسف جدًا.
+S	i'm sorry about that|sorry about that	أعتذر عن ذلك.
+S	sorry for your loss|i'm sorry for your loss	أعزيك في مصابك.
+S	excuse me|pardon me	المعذرة.
+S	excuse me?|pardon?|pardon me?	عفوًا؟
+S	nice to meet you|it's nice to meet you|pleased to meet you|nice meeting you	سررت بلقائك.
+S	good to see you|nice to see you|it's good to see you	سررت برؤيتك.
+S	long time no see	لم نلتقِ منذ مدة طويلة.
+S	welcome	أهلًا بك.
+S	welcome back	أهلًا بعودتك.
+S	welcome home	أهلًا بعودتك إلى المنزل.
+S	congratulations|congrats	تهانينا!
+S	happy birthday	عيد ميلاد سعيد!
+S	happy new year	سنة جديدة سعيدة!
+S	good luck|break a leg|best of luck	حظًا موفقًا!
+S	bless you	يرحمك الله.
+S	god bless you	باركك الله.
+S	make yourself at home	البيت بيتك.
+S	be my guest|help yourself	تفضل.
+S	have a nice day|have a good day	أتمنى لك يومًا سعيدًا.
+S	ladies and gentlemen	سيداتي وسادتي.
+#
+# ---------- yes / no / reactions
+S	yes|yeah|yep|yup|yes yes|yeah yeah	نعم.
+S	yes?|yeah?	نعم؟
+S	no|nope|nah	لا.
+S	no no|no no no	لا، لا.
+S	okay|ok|all right|alright|fine|very well	حسنًا.
+S	okay?|all right?	اتفقنا؟
+S	right|that's right|that's true|that's correct|correct	هذا صحيح.
+S	right?	أليس كذلك؟
+S	sure|absolutely|definitely|certainly|for sure|you bet	بالتأكيد.
+S	of course	بالطبع.
+S	of course not	بالطبع لا.
+S	absolutely not|no way|not a chance|no chance|impossible	مستحيل!
+S	exactly|precisely	بالضبط.
+S	maybe|perhaps	ربما.
+S	i guess|i guess so|i think so|i suppose so	أظن ذلك.
+S	i don't think so	لا أظن ذلك.
+S	i hope so	آمل ذلك.
+S	i hope not	آمل ألا يحدث ذلك.
+S	i doubt it	أشك في ذلك.
+S	really?|is that so?|is that right?|for real?	حقًا؟
+S	seriously?|are you serious?|you serious?	هل أنت جاد؟
+S	i'm serious|i am serious	أنا جاد.
+S	are you kidding me?|are you kidding?|you're kidding me|are you joking?	هل تمزح معي؟
+S	you're kidding|you're joking|you must be joking|you must be kidding	أنت تمزح!
+S	you've got to be kidding me|you gotta be kidding me|you have to be kidding me|you have got to be kidding me	لا بد أنك تمزح!
+S	just kidding|i'm just kidding|i'm kidding|i'm joking|i was kidding	أمزح فقط.
+S	no kidding	حقًا!
+S	oh my god|my god|oh god|good god|oh my gosh|oh my goodness|my goodness|jesus|jesus christ|oh jesus|oh lord|good lord|dear god	يا إلهي!
+S	holy shit|holy crap|holy cow|holy moly	يا للهول!
+S	shit|oh shit|damn|damn it|dammit|god damn it|goddamn it|oh damn|crap|oh crap|fuck|oh fuck|son of a bitch	تبًا!
+S	fuck you|screw you|damn you|up yours	تبًا لك!
+S	go to hell	اذهب إلى الجحيم!
+S	what the hell|what the hell?|what the fuck|what the fuck?|what the hell is this?|what the hell is that?	ما هذا بحق الجحيم؟
+S	what the heck|what the heck?	ما هذا؟
+S	wow	يا للروعة!
+S	good|okay good	جيد.
+S	great|that's great|terrific|wonderful	رائع!
+S	perfect|excellent	ممتاز!
+S	awesome|amazing|brilliant|fantastic	مذهل!
+S	nice|lovely|beautiful	جميل.
+S	very good	جيد جدًا.
+S	that's good	هذا جيد.
+S	good job|well done|nice work|great job|way to go|nice job|attaboy	أحسنت!
+S	good for you	هنيئًا لك.
+S	good idea|great idea	فكرة جيدة.
+S	that's a good idea|that's a great idea	هذه فكرة جيدة.
+S	not bad	ليس سيئًا.
+S	too bad|that's too bad|what a shame|what a pity	يا للأسف!
+S	thank god|thank goodness|thank heavens	حمدًا لله.
+S	i'm glad|i'm happy	أنا سعيد.
+S	that's impossible|it's impossible	هذا مستحيل.
+S	that's not true|that isn't true|it's not true	هذا غير صحيح.
+S	that's a lie|it's a lie	هذه كذبة.
+S	you're lying|you are lying	أنت تكذب.
+S	liar|you liar	كاذب!
+S	you're right|you are right	أنت محق.
+S	you're wrong|you are wrong	أنت مخطئ.
+S	i agree	أوافقك الرأي.
+S	fair enough	هذا منصف.
+S	sounds good|that sounds good|works for me|that works for me|that works	هذا يناسبني.
+S	sounds great	يبدو ذلك رائعًا.
+S	deal|it's a deal|you got a deal|you have a deal	اتفقنا.
+S	deal?|do we have a deal?	اتفقنا؟
+S	no deal	لا اتفاق.
+S	that's it|that's all	هذا كل شيء.
+S	that's it?|that's all?|is that it?|is that all?	أهذا كل شيء؟
+S	nothing	لا شيء.
+S	nothing?	لا شيء؟
+S	it's nothing|it was nothing	لا شيء يُذكر.
+S	no big deal|it's no big deal|it's not a big deal	ليس بالأمر الجلل.
+S	it doesn't matter|whatever|doesn't matter	لا يهم.
+S	who cares?|who cares	من يهتم؟
+S	i don't care	لا يهمني.
+S	so what?|so?	وماذا في ذلك؟
+S	and?|then what?|and then?|and then what?	وماذا بعد؟
+S	now what?|what now?	وماذا الآن؟
+S	not yet	ليس بعد.
+S	not now	ليس الآن.
+S	not really	ليس تمامًا.
+S	not at all	على الإطلاق.
+S	not today	ليس اليوم.
+S	not again	ليس مجددًا!
+S	me too|same here|so do i|so am i	وأنا أيضًا.
+S	me neither|neither do i|neither am i	ولا أنا.
+S	you too|same to you|you as well	وأنت أيضًا.
+S	it depends|that depends	يتوقف ذلك على الظروف.
+S	as you wish|if you say so|suit yourself	كما تشاء.
+S	it's up to you|it's your call|your call	القرار لك.
+S	so be it	فليكن.
+S	enough|that's enough	كفى!
+S	so far so good	كل شيء جيد حتى الآن.
+S	now you're talking	هذا هو الكلام!
+S	tell me about it	أعرف ذلك جيدًا.
+S	no offense	لا أقصد الإساءة.
+#
+# ---------- orders and warnings
+S	shut up|shut the hell up|shut the fuck up|shut it|shut your mouth|shut your trap|zip it|put a sock in it	اصمت!
+S	be quiet|quiet|keep quiet|keep it down	هدوء!
+S	come on|come on come on|come on let's go	هيا!
+S	come in|come on in	تفضل بالدخول.
+S	come here|come over here	تعال إلى هنا.
+S	come with me	تعال معي.
+S	come back	عُد إلى هنا!
+S	follow me	اتبعني.
+S	let's go|let's move|let's roll|come on guys	هيا بنا!
+S	let's go home	لنعد إلى المنزل.
+S	let's do it	لنفعل ذلك.
+S	let's do this|let's get started|let's begin|let's start	لنبدأ.
+S	let's get out of here|let's get the hell out of here	لنخرج من هنا!
+S	let's see	لنرَ.
+S	get out|get out of here|get the hell out|get the hell out of here|out	اخرج من هنا!
+S	get out of my way|out of my way|move over	ابتعد عن طريقي!
+S	get out of my house	اخرج من بيتي!
+S	get lost|beat it|piss off|buzz off|take a hike|scram	اغرب عن وجهي!
+S	go away|back off|stay away|stay back|get back|step back	ابتعد!
+S	stay away from me	ابتعد عني!
+S	leave me alone	دعني وشأني!
+S	leave him alone	دعه وشأنه!
+S	leave her alone	دعها وشأنها!
+S	leave us alone	دعنا وشأننا!
+S	let go|let go of me|let me go|get off me|get your hands off me	أفلتني!
+S	let him go	دعه يذهب!
+S	let her go	دعها تذهب!
+S	stop|stop it|stop right there	توقف!
+S	stop that|cut it out|knock it off|stop doing that	كُفّ عن هذا!
+S	give me a break	كُفّ عن هذا.
+S	wait|wait wait|wait wait wait|hold on|hang on|hold it	انتظر!
+S	wait a minute|wait a second|wait a moment|hold on a second|hold on a minute|hang on a second|hang on a minute|just a minute|just a second|just a moment|one moment|one second|one minute|hold your horses	انتظر لحظة.
+S	wait for me	انتظرني!
+S	wait here|stay here	ابقَ هنا.
+S	give me a second|give me a minute|give me a moment	أمهلني لحظة.
+S	hurry up|hurry|quickly|quick|step on it|faster|make it quick	أسرع!
+S	move|move it|go go|go go go|go	تحرك!
+S	run	اركض!
+S	help|somebody help|somebody help me|someone help me	النجدة!
+S	help me|please help me	ساعدني!
+S	look out|watch out|heads up	احترس!
+S	be careful|careful|watch your step|watch yourself|watch your back	كن حذرًا.
+S	watch your mouth|watch your language|watch your tongue	انتبه لكلامك.
+S	look	انظر.
+S	look at me	انظر إليّ.
+S	look at this	انظر إلى هذا.
+S	look at that	انظر إلى ذلك.
+S	listen	اسمع.
+S	listen to me	اصغِ إليّ.
+S	calm down|relax|chill out|chill|cool it|take it easy|easy|settle down	اهدأ.
+S	breathe|just breathe	تنفّس.
+S	sit down|have a seat|take a seat|please sit down|sit	تفضل بالجلوس.
+S	stand up|on your feet	قف!
+S	get up	انهض!
+S	wake up|rise and shine	استيقظ!
+S	freeze|don't move|nobody move|hold it right there	لا تتحرك!
+S	hands up|put your hands up|hands in the air|put your hands in the air|get your hands up	ارفع يديك!
+S	drop the gun|drop the weapon|drop your weapon|drop your weapons|put down your weapon	ألقِ سلاحك!
+S	put the gun down|put it down	ضعه جانبًا!
+S	don't shoot|hold your fire	لا تطلق النار!
+S	fire	أطلقوا النار!
+S	get down|everybody down|everybody get down	انبطحوا!
+S	get in|get in the car	اركب السيارة!
+S	take cover	احتموا!
+S	open the door|open up	افتح الباب!
+S	close the door|shut the door	أغلق الباب.
+S	go ahead|after you|here you go|here you are	تفضل.
+S	there you go|there you are	ها أنت ذا.
+S	here we go	ها نحن ذا.
+S	here we go again	ها نحن نعود من جديد.
+S	go for it	افعلها!
+S	do it	افعلها!
+S	don't do that|don't do it	لا تفعل ذلك!
+S	don't do this	لا تفعل هذا.
+S	don't say that	لا تقل ذلك.
+S	don't be ridiculous|don't be silly	لا تكن سخيفًا.
+S	don't be stupid	لا تكن أحمق.
+S	don't be afraid|don't be scared	لا تخف.
+S	don't cry	لا تبكِ.
+S	don't touch me	لا تلمسني!
+S	don't touch that|don't touch it	لا تلمسه!
+S	don't go	لا تذهب.
+S	don't leave me	لا تتركني.
+S	don't forget	لا تنسَ.
+S	don't tell anyone	لا تخبر أحدًا.
+S	don't mess with me	إياك أن تعبث معي.
+S	mind your own business	لا تتدخل فيما لا يعنيك.
+S	it's none of your business|none of your business|that's none of your business	هذا ليس من شأنك.
+S	keep going|carry on|go on	استمر.
+S	keep it up	واصل على هذا النحو.
+S	hang in there|stay strong	اصمد.
+S	take your time	خذ وقتك.
+S	pull yourself together|get a grip|get it together	تمالك نفسك.
+S	snap out of it	أفق من هذا!
+S	get over it	تجاوز الأمر.
+S	get to the point|cut to the chase	ادخل في صلب الموضوع.
+S	spit it out	تكلم!
+S	save your breath	لا تتعب نفسك بالكلام.
+S	stay calm|keep calm|keep your cool	حافظ على هدوئك.
+S	you're under arrest|you are under arrest	أنت رهن الاعتقال.
+S	you have the right to remain silent	لك الحق في التزام الصمت.
+S	roger|roger that|copy that|copy|ten four|10 4|loud and clear	عُلم.
+S	yes sir	حاضر سيدي.
+S	yes madam|yes ma'am	حاضر سيدتي.
+S	no sir	لا يا سيدي.
+#
+# ---------- questions
+S	what?|what	ماذا؟
+S	why?|why	لماذا؟
+S	why not?|why not	ولمَ لا؟
+S	who?|who	من؟
+S	where?|where	أين؟
+S	when?|when	متى؟
+S	how?|how	كيف؟
+S	how come?	كيف ذلك؟
+S	like what?	مثل ماذا؟
+S	what else?	ماذا أيضًا؟
+S	what's wrong?|what's the matter?|what is wrong?|what's the problem?|what is it?	ما الخطب؟
+S	what's wrong with you?|what's the matter with you?|what is wrong with you?	ما خطبك؟
+S	what happened?	ماذا حدث؟
+S	what happened to you?	ماذا حدث لك؟
+S	what's happening?|what's going on?|what is going on?|what is happening?|what the hell is going on?	ماذا يحدث؟
+S	what's going on here?|what is going on here?	ماذا يحدث هنا؟
+S	what is this?|what's this?	ما هذا؟
+S	what's that?|what is that?	ما ذلك؟
+S	what was that?	ما كان ذلك؟
+S	what do you mean?|what does that mean?	ماذا يعني ذلك؟
+S	what do you want?	ماذا تريد؟
+S	what do you want from me?	ماذا تريد مني؟
+S	what do you think?	ما رأيك؟
+S	what are you doing?|what are you doing	ماذا تفعل؟
+S	what the hell are you doing?|what the fuck are you doing?	ماذا تفعل بحق الجحيم؟
+S	what are you doing here?	ماذا تفعل هنا؟
+S	what are you talking about?|what are you talking about	عمّ تتحدث؟
+S	what the hell are you talking about?	عمّ تتحدث بحق الجحيم؟
+S	what did you say?	ماذا قلت؟
+S	what did you do?	ماذا فعلت؟
+S	what have you done?	ماذا فعلت؟
+S	what should i do?|what do i do?|what am i supposed to do?	ماذا أفعل؟
+S	what do we do?|what do we do now?|what are we going to do?	ماذا سنفعل؟
+S	what's your name?|what is your name?	ما اسمك؟
+S	what time is it?	كم الساعة؟
+S	what about you?|how about you?|and you?	وماذا عنك؟
+S	can i help you?|may i help you?	هل يمكنني مساعدتك؟
+S	how can i help you?|what can i do for you?	كيف يمكنني مساعدتك؟
+S	who are you?	من أنت؟
+S	who the hell are you?|who the fuck are you?	من أنت بحق الجحيم؟
+S	who is it?|who's there?|who is there?	من هناك؟
+S	who is this?|who's this?	من هذا؟
+S	who's that?|who is that?|who is he?	من هو؟
+S	who is she?	من هي؟
+S	where are you?	أين أنت؟
+S	where are you going?	إلى أين أنت ذاهب؟
+S	where are we going?	إلى أين نحن ذاهبون؟
+S	where have you been?|where were you?	أين كنت؟
+S	where is he?|where's he?	أين هو؟
+S	where is she?|where's she?	أين هي؟
+S	where is it?	أين هو؟
+S	where are they?	أين هم؟
+S	where are we?	أين نحن؟
+S	how do you know?	كيف عرفت؟
+S	how do you know that?|how did you know that?|how did you know?	كيف عرفت ذلك؟
+S	how is that possible?|how is this possible?	كيف يُعقل ذلك؟
+S	how could you?	كيف أمكنك ذلك؟
+S	how much?|how many?	كم؟
+S	how much is it?|how much does it cost?	كم ثمنه؟
+S	how long?	كم من الوقت؟
+S	are you sure?|you sure?|you're sure?	هل أنت متأكد؟
+S	are you ready?|you ready?|ready?	هل أنت مستعد؟
+S	are you crazy?|are you nuts?|are you insane?|are you out of your mind?|have you lost your mind?	هل جُننت؟
+S	are you blind?	هل أنت أعمى؟
+S	do you understand?|do you understand me?|you understand?	هل تفهم؟
+S	understand?|understood?|got it?|is that clear?	مفهوم؟
+S	you know what?	أتعرف؟
+S	you know what i mean?|you know what i'm saying?	هل تفهم قصدي؟
+S	guess what?|guess what	خمّن ماذا حدث!
+S	can you hear me?|do you hear me?	هل تسمعني؟
+S	do you believe me?	هل تصدقني؟
+S	do you love me?	هل تحبني؟
+S	can we talk?	هل يمكننا أن نتحدث؟
+S	may i come in?|can i come in?	هل يمكنني الدخول؟
+S	is that you?	أهذا أنت؟
+S	remember?|remember me?|do you remember me?	هل تتذكرني؟
+#
+# ---------- statements
+S	understood|i understand|understand	مفهوم.
+S	got it|i got it|i see|i get it	فهمت.
+S	i know	أعرف.
+S	i know that	أعرف ذلك.
+S	i don't know|i do not know	لا أعرف.
+S	i have no idea|no idea|beats me|i haven't got a clue|i don't have a clue|your guess is as good as mine	ليست لدي أدنى فكرة.
+S	i don't understand|i don't get it	لا أفهم.
+S	i don't remember|i can't remember	لا أتذكر.
+S	i can't believe it|i don't believe it|i can't believe this	لا أصدق ذلك!
+S	i don't believe you	لا أصدقك.
+S	i believe you	أصدقك.
+S	believe me	صدقني.
+S	trust me	ثق بي.
+S	i trust you	أثق بك.
+S	i promise|i promise you	أعدك.
+S	i swear|i swear to god|cross my heart	أقسم لك.
+S	i love you	أحبك.
+S	i love you too	وأنا أحبك أيضًا.
+S	i love you so much	أحبك كثيرًا.
+S	i miss you	أشتاق إليك.
+S	i missed you	اشتقت إليك.
+S	i hate you	أكرهك.
+S	i need you	أحتاج إليك.
+S	i need your help|i need help	أحتاج إلى مساعدتك.
+S	i can't|i can't do it|i can't do this|i can't do that	لا أستطيع.
+S	i'm scared|i'm afraid	أنا خائف.
+S	i'm tired	أنا متعب.
+S	i'm hungry	أنا جائع.
+S	i'm busy	أنا مشغول.
+S	i'm ready	أنا مستعد.
+S	i'm not ready	لست مستعدًا.
+S	i'm sure	أنا متأكد.
+S	i'm not sure	لست متأكدًا.
+S	i'm coming|coming|on my way|i'm on my way|i'm on it	أنا قادم.
+S	we're on our way	نحن في الطريق.
+S	i'm here|i'm right here	أنا هنا.
+S	i'm home|honey i'm home	لقد عدت.
+S	i'm leaving|i'm going	أنا راحل.
+S	i have to go|i've got to go|i got to go|i need to go|i must go|i should go|i gotta go	عليّ أن أذهب.
+S	we have to go|we need to go|we've got to go|we should go|we must go	علينا أن نذهب.
+S	we have to get out of here|we need to get out of here	علينا أن نخرج من هنا!
+S	we need to talk|we have to talk	نحتاج إلى أن نتحدث.
+S	we don't have time|there's no time|we have no time	ليس لدينا وقت.
+S	it's too late	فات الأوان.
+S	it's over	انتهى الأمر.
+S	it's done	لقد تم الأمر.
+S	it's my fault|it was my fault|my bad|my mistake	إنه خطئي.
+S	it's not your fault|it wasn't your fault	ليس الخطأ خطأك.
+S	it's not my fault	ليس الخطأ خطئي.
+S	it wasn't me|it's not me	لم أكن أنا.
+S	it's me	هذا أنا.
+S	it's him	إنه هو.
+S	it's her	إنها هي.
+S	i did it	لقد فعلتها!
+S	you did it	لقد نجحت!
+S	we did it|we made it	لقد نجحنا!
+S	he's dead|he is dead	لقد مات.
+S	she's dead|she is dead	لقد ماتت.
+S	he's gone|he is gone	لقد رحل.
+S	she's gone|she is gone	لقد رحلت.
+S	he's alive	إنه حي!
+S	she's alive	إنها حية!
+S	that was close|that was a close call|close call	كان ذلك وشيكًا.
+S	over my dead body	على جثتي!
+S	what goes around comes around	كما تدين تُدان.
+S	speak of the devil	ها قد جاء من كنا نتحدث عنه.
+S	better late than never	أن تأتي متأخرًا خير من ألا تأتي أبدًا.
+S	oh come on	بربك!
+S	is anybody there?|anybody there?|is anyone there?|anyone there?	هل من أحد هنا؟
+S	you're breaking up	صوتك يتقطع.
+S	i'm in	أنا موافق.
+S	i'm out	أنا منسحب.
+S	count me in	اعتبرني معكم.
+S	that's the spirit	هذه هي الروح المطلوبة!
+S	you got this|you've got this|you can do it	يمكنك فعلها!
+S	i got this|i've got this|leave it to me	دع الأمر لي.
+S	my lips are sealed	سرك في أمان.
+S	easy come easy go	ما يأتي بسهولة يذهب بسهولة.
+S	no pain no gain	لا مكسب بلا تعب.
+S	actions speak louder than words	الأفعال أبلغ من الأقوال.
+S	first things first	الأهم أولًا.
+S	been there done that	مررت بذلك من قبل.
+S	you made my day	لقد أسعدت يومي.
+S	what's done is done	ما فات قد فات.
+S	it's a long story|long story	إنها قصة طويلة.
+S	time's up|time is up	انتهى الوقت.
+S	game over	انتهت اللعبة.
+S	checkmate	كش ملك!
+S	good riddance	رحيل غير مأسوف عليه.
+S	in your dreams|dream on	في أحلامك!
+S	you wish	هذا ما تتمناه!
+S	you tell me	أخبرني أنت.
+S	says who?	ومن قال ذلك؟
+S	how dare you|how dare you?	كيف تجرؤ؟
+S	shame on you	عار عليك!
+S	it serves you right|serves you right	تستحق ذلك.
+S	i told you|i told you so	لقد أخبرتك.
+S	i warned you	لقد حذرتك.
+S	my turn|it's my turn	حان دوري.
+S	your turn|it's your turn	حان دورك.
+S	say cheese	ابتسموا للصورة!
+S	i'm starving	أتضور جوعًا.
+S	i quit	أنا أستقيل.
+S	you're fired	أنت مطرود!
+S	you're hired	لقد حصلت على الوظيفة.
+S	you can say that again	معك كل الحق.
+S	objection	أعترض!
+S	sustained	الاعتراض مقبول.
+S	overruled	الاعتراض مرفوض.
+S	all rise	فليقف الجميع.
+S	case dismissed	رُفضت القضية.
+S	all clear|clear	المكان آمن.
+S	man down|officer down	لدينا مصاب!
+S	cover me	غطّني!
+S	cease fire	أوقفوا إطلاق النار!
+S	at ease	استرح.
+S	attention	انتباه!
+S	dismissed	انصراف.
+S	cat got your tongue?	هل ابتلعت لسانك؟
+S	fingers crossed	لنأمل الأفضل.
+S	bloody hell	اللعنة!
+S	to be continued	يتبع.
+S	mom|mommy|mum|mama	أمي.
+S	mom?|mommy?|mum?	أمي؟
+S	dad|daddy|papa	أبي.
+S	dad?|daddy?	أبي؟
+S	man|oh man|dude|bro	يا رجل!
+S	boss	سيدي.
+S	sir	سيدي.
+S	madam|ma'am	سيدتي.
+S	doctor	أيها الطبيب.
+S	guys	يا رفاق.
+#
+# ---------- idioms: plain English with the same meaning
+I	a piece of cake	very easy
+I	piece of cake	very easy
+I	(kick|kicks|kicked|kicking) the bucket	(die|dies|died|dying)
+I	an arm and a leg	a lot of money
+I	under the weather	sick
+I	(spill|spills|spilled|spilling) the beans	(reveal|reveals|revealed|revealing) the secret
+I	(let|lets|letting) the cat out of the bag	(reveal|reveals|revealing) the secret
+I	once in a blue moon	very rarely
+I	(bite|bites|bit|biting) the bullet	(accept|accepts|accepted|accepting) the hard situation
+I	(beat|beats|beating) around the bush	(avoid|avoids|avoiding) the subject
+I	(beat|beats|beating) about the bush	(avoid|avoids|avoiding) the subject
+I	(hit|hits|hitting) the road	(leave|leaves|leaving)
+I	(hit|hits|hitting) the sack	(sleep|sleeps|sleeping)
+I	(hit|hits|hitting) the hay	(sleep|sleeps|sleeping)
+I	(you|he|she|they|i|we) hit the nail on the head	(you were|he was|she was|they were|I was|we were) exactly right
+I	(pull|pulls|pulled|pulling) {poss} leg	(joke|jokes|joked|joking) with {obj}
+I	cold feet	too scared to continue
+I	(give|gives|gave|giving) {who} the cold shoulder	(ignore|ignores|ignored|ignoring) {obj}
+I	(keep|keeps|kept|keeping) an eye on	(watch|watches|watched|watching)
+I	(keep|keeps|kept|keeping) an eye out for	(watch|watches|watched|watching) for
+I	(turn|turns|turned|turning) a blind eye to	(ignore|ignores|ignored|ignoring)
+I	(turn|turns|turned|turning) a blind eye	(ignore|ignores|ignored|ignoring) it
+I	(blow|blows|blew|blowing) off steam	(relax|relaxes|relaxed|relaxing)
+I	(lose|loses|lost|losing) {poss} mind	(go|goes|went|going) crazy
+I	out of {poss} mind	crazy
+I	(lose|loses|lost|losing) {poss} temper	(get|gets|got|getting) very angry
+I	(lose|loses|lost|losing) {poss} cool	(get|gets|got|getting) very angry
+I	(lose|loses|lost|losing) {poss} shit	(get|gets|got|getting) very angry
+I	(freak|freaks|freaked|freaking) out	(panic|panics|panicked|panicking)
+I	(freak|freaks|freaked|freaking) {who} out	(scare|scares|scared|scaring) {obj}
+I	(chicken|chickens|chickened|chickening) out	(back|backs|backed|backing) down because of fear
+I	a rip off	a scam
+I	(screw|screws|screwed|screwing) up {poss} {w}	(ruin|ruins|ruined|ruining) {poss} {w}
+I	(screw|screws|screwed|screwing) up {brk}	(make|makes|made|making) a big mistake
+I	(screw|screws|screwed|screwing) this up	(ruin|ruins|ruined|ruining) this
+I	(screw|screws|screwed|screwing) it up	(ruin|ruins|ruined|ruining) it
+I	(mess|messes|messed|messing) it up	(ruin|ruins|ruined|ruining) it
+I	(mess|messes|messed|messing) this up	(ruin|ruins|ruined|ruining) this
+I	(mess|messes|messed|messing) up {poss} {w}	(ruin|ruins|ruined|ruining) {poss} {w}
+I	(mess|messes|messed|messing) up {brk}	(make|makes|made|making) a mistake
+I	(mess|messes|messed|messing) with {pro}	(provoke|provokes|provoked|provoking) {obj}
+I	(hang|hangs|hung|hanging) out with	(spend|spends|spent|spending) time with
+I	(hang|hangs|hung|hanging) out {brk}	(spend|spends|spent|spending) time together
+I	(figure|figured|figuring) it out	(find|found|finding) a solution
+I	(figure|figured|figuring) this out	(solve|solved|solving) this
+I	(figure|figures|figured|figuring) out	(discover|discovers|discovered|discovering)
+I	(stab|stabs|stabbed|stabbing) {who} in the back	(betray|betrays|betrayed|betraying) {obj}
+I	(throw|throws|threw|throwing) {who} under the bus	(betray|betrays|betrayed|betraying) {obj}
+I	(throw|throws|threw|throwing) in the towel	(give|gives|gave|giving) up
+I	(call|calls|called|calling) it a day	(stop|stops|stopped|stopping) working for today
+I	(cut|cuts|cutting) to the chase	(get|gets|getting) to the point
+I	long story short	in short
+I	to make a long story short	in short
+I	out of the blue	suddenly
+I	on the same page	in agreement
+I	in the same boat	in the same situation
+I	(jump|jumps|jumped|jumping) the gun	(act|acts|acted|acting) too early
+I	(jump|jumps|jumped|jumping) to conclusions	(judge|judges|judged|judging) too quickly
+I	play it by ear	decide as we go
+I	(play|plays|played|playing) dumb	(pretend|pretends|pretended|pretending) not to know
+I	(bend|bends|bent|bending) over backwards	(do|does|did|doing) everything possible
+I	(go|goes|went|going) the extra mile	(make|makes|made|making) an extra effort
+I	break the bank	cost too much
+I	(break|breaks|broke|breaking) up with	(end|ends|ended|ending) the relationship with
+I	(make|makes|made|making) up {poss} mind	(decide|decides|decided|deciding)
+I	make ends meet	pay for daily life
+I	(make|makes|made|making) a killing	(earn|earns|earned|earning) a lot of money
+I	with a grain of salt	with caution
+I	sleep on it	think about it until tomorrow
+I	(sleep|sleeps|slept|sleeping) like a (log|baby)	(sleep|sleeps|slept|sleeping) deeply
+I	(ring|rings|rang) a bell	(sound|sounds|sounded) familiar
+I	(rain|raining|rained) cats and dogs	(rain|raining|rained) heavily
+I	barking up the wrong tree	completely mistaken
+I	the last straw	more than I can bear
+I	the ball is in your court	the decision is yours
+I	the elephant in the room	the obvious problem nobody mentions
+I	skeletons in {poss} closet	shameful secrets
+I	a slap on the wrist	a light punishment
+I	a pain in the (neck|ass|butt|arse)	very annoying
+I	(son|sons) of a bitch	(bastard|bastards)
+I	(son|sons) of bitches	(bastard|bastards)
+I	piece of (shit|crap|garbage)	worthless thing
+I	full of (shit|crap|it|bullshit)	lying
+I	bullshit	nonsense
+I	horseshit	nonsense
+I	no shit	of course
+I	(kick|kicks|kicked|kicking) {poss} (ass|butt)	(beat|beats|beat|beating) {obj}
+I	(save|saves|saved|saving) {poss} (ass|butt|skin|neck|bacon)	(save|saves|saved|saving) {obj}
+I	(get|gets) {poss} (ass|butt) (over here|out here|in here)	(come|comes) here quickly
+I	badass	very brave
+I	bad ass	very brave
+I	smart ass	arrogant person
+I	smartass	arrogant person
+I	dumb ass	idiot
+I	dumbass	idiot
+I	jackass	idiot
+I	(asshole|assholes)	(bastard|bastards)
+I	(dickhead|dickheads)	(idiot|idiots)
+I	(motherfucker|motherfuckers)	(bastard|bastards)
+I	sure as hell	certainly
+I	{w} as (hell|fuck|shit)	extremely {w}
+I	one hell of a	an amazing
+I	a hell of a	an amazing
+I	(give|gives|gave|giving) a (shit|damn|crap|fuck|rat's ass|hoot)	(care|cares|cared|caring)
+I	(piss|pisses|pissed|pissing) {who} off	(anger|angers|angered|angering) {obj}
+I	pissed off	angry
+I	pissed	angry
+I	this sucks	this is awful
+I	that sucks	that is awful
+I	it sucks	it is awful
+I	you suck	you are terrible
+I	he sucks	he is terrible
+I	when pigs fly	never
+I	bury the hatchet	make peace
+I	(buried|burying) the hatchet	(made|making) peace
+I	cross that bridge when we (come|get) to it	deal with that problem when it happens
+I	(go|goes|went|going) (bananas|nuts|apeshit|ballistic|berserk)	(go|goes|went|going) crazy
+I	(drive|drives|drove|driving) {obj} (nuts|bananas|up the wall|insane)	(drive|drives|drove|driving) {obj} crazy
+I	(you're|he's|she's|they're|i'm|it's|that's|we're) nuts	(you're|he's|she's|they're|I'm|it's|that's|we're) crazy
+I	hold your horses	be patient
+I	in hot water	in trouble
+I	in deep (shit|trouble|water)	in big trouble
+I	in a nutshell	in short
+I	in the nick of time	at the last moment
+I	it takes two to tango	both sides are responsible
+I	two peas in a pod	exactly alike
+I	(miss|missed|missing) the boat	(miss|missed|missing) the opportunity
+I	no strings attached	without conditions
+I	off the hook	free of blame
+I	on the house	free of charge
+I	on thin ice	in a dangerous situation
+I	(pass|passes|passed|passing) out {brk}	(faint|faints|fainted|fainting)
+I	pick up the tab	pay the bill
+I	(push|pushing) {poss} luck	(take|taking) too many risks
+I	(put|puts|putting) up with	(tolerate|tolerates|tolerating)
+I	rock the boat	cause problems
+I	see eye to eye	agree
+I	(sell|sells|sold|selling) {who} out	(betray|betrays|betrayed|betraying) {obj}
+I	set {who} up	tricked {obj}
+I	shoot the breeze	chat
+I	(stick|sticks|stuck|sticking) around	(stay|stays|stayed|staying)
+I	(tie|ties|tied|tying) the knot	(get|gets|got|getting) married
+I	up in the air	undecided
+I	a wild goose chase	a useless search
+I	wrap {poss} head around	understand
+I	cross my heart	I swear
+I	cut {who} some slack	be patient with {obj}
+I	a big shot	an important person
+I	a couch potato	a lazy person
+I	all ears	listening
+I	(i'm|we're|you're|they're) broke	(I have|we have|you have|they have) no money
+I	(he's|she's) broke	(he has|she has) no money
+I	(i don't|i'm not|he won't|she won't|they won't|they'll never|he'll never|nobody will) (buy|buying|gonna buy|going to buy) (it|that|this) {end}	(I don't|I don't|he won't|she won't|they won't|they'll never|he'll never|nobody will) believe it
+I	(blow|blows|blew|blowing) {poss} cover	(expose|exposes|exposed|exposing) {obj}
+I	(blow|blows|blew|blowing) {poss} mind	(amaze|amazes|amazed|amazing) {obj}
+I	(come|comes|came|coming) clean	(confess|confesses|confessed|confessing)
+I	(come|comes|came|coming) in handy	(be|is|was|being) useful
+I	cut corners	do careless work
+I	(drop|drops|dropped|dropping) the ball	(make|makes|made|making) a mistake
+I	face the music	accept the consequences
+I	(fill|filled|filling) {who} in	(tell|told|telling) {obj} the details
+I	from scratch	from the beginning
+I	get a grip	control yourself
+I	(get|gets|got|getting) a kick out of	(enjoy|enjoys|enjoyed|enjoying)
+I	(get|gets|got|getting) back at	(take|takes|took|taking) revenge on
+I	get even	take revenge
+I	(get|gets|getting) it over with	(finish|finishes|finishing) it quickly
+I	(get|gets|got|getting) on {poss} nerves	(annoy|annoys|annoyed|annoying) {obj}
+I	(get|gets|got|getting) out of hand	(get|gets|got|getting) out of control
+I	(get|gets|got|getting) the hang of it	(learn|learns|learned|learning) how to do it
+I	get the picture	understand
+I	(give|gives|gave|giving) it a (shot|try|go|whirl)	(try|tries|tried|trying) it
+I	(give|gives|gave|giving) {who} a hand	(help|helps|helped|helping) {obj}
+I	(give|gives|gave|giving) {obj} a (ride|lift)	(drive|drives|drove|driving) {obj}
+I	(give|gives|gave|giving) {obj} the creeps	(scare|scares|scared|scaring) {obj}
+I	(guy's|man's|girl's|woman's|kid's|dude's) nuts	(guy's|man's|girl's|woman's|kid's|guy's) crazy
+I	(broke|breaking) up {brk}	(separated|separating)
+I	(give|gives|gave|giving) {obj} a (ring|call|buzz)	(call|calls|called|calling) {obj}
+I	grab a bite	eat something
+I	(have|has|had|having) a crush on	(love|loves|loved|loving)
+I	(i've got|we've got|they've got|he's got|she's got|i got|we got|i have|we have) {poss} back {brk}	(I will|we will|they will|he will|she will|I will|we will|I will|we will) protect {obj}
+I	have the guts	have the courage
+I	had the guts	had the courage
+I	(have|has|had|having) a blast	(have|has|had|having) a great time
+I	(have|has|had|having) second thoughts	(hesitate|hesitates|hesitated|hesitating)
+I	hell yeah	of course yes
+I	hell yes	of course yes
+I	hell no	of course not
+I	(keep|keeps|kept|keeping) {poss} cool	(stay|stays|stayed|staying) calm
+I	(keep|keeps|kept|keeping) {who} posted	(keep|keeps|kept|keeping) {obj} informed
+I	keep your chin up	stay strong
+I	keep {poss} mouth shut	stay silent
+I	(know|knows|knew) the ropes	(know|knows|knew) how things work
+I	(lay|lays|laid|laying|lie|lying) low	(hide|hides|hid|hiding|hide|hiding)
+I	(let|lets|letting) {who} down {end}	(disappoint|disappoints|disappointing) {obj}
+I	(i|we|they) mean business	(I am|we are|they are) serious
+I	(he|she) means business	(he is|she is) serious
+I	(nail|nails|nailed|nailing) it {brk}	(do|does|did|doing) it perfectly
+I	(blow|blew|blowing) it {brk}	(ruin|ruined|ruining) it
+I	on cloud nine	extremely happy
+I	out of line	unacceptable
+I	out of {poss} league	too good for {obj}
+I	over the top	exaggerated
+I	(pull|pulls|pulled|pulling) strings	(use|uses|used|using) influence
+I	(pull|pulls|pulled|pulling) it off	(succeed|succeeds|succeeded|succeeding)
+I	pull the plug on	end
+I	(rat|rats|ratted|ratting) {who} out	(report|reports|reported|reporting) {obj} to the police
+I	right off the bat	immediately
+I	second to none	the best
+I	sick and tired of	very tired of
+I	sleep tight	sleep well
+I	(smell|smells|smelled|smelling) a rat	(suspect|suspects|suspected|suspecting) something
+I	take {poss} word for it	believe {obj}
+I	the big picture	the whole situation
+I	the whole nine yards	everything
+I	(think|thinking) outside the box	(think|thinking) creatively
+I	third wheel	unwanted third person
+I	(turn|turns|turned|turning) over a new leaf	(start|starts|started|starting) a new life
+I	(twist|twists|twisted|twisting) {poss} arm	(force|forces|forced|forcing) {obj}
+I	up to something	planning something bad
+I	up to no good	planning something bad
+I	walking on eggshells	being very careful
+I	(work|works|worked|working) like a charm	(work|works|worked|working) perfectly
+I	(work|works|worked|working) {poss} (ass|butt|tail) off	(work|works|worked|working) very hard
+I	you rock	you are great
+I	in no time	very quickly
+I	by the book	according to the rules
+I	by the skin of {poss} teeth	barely
+I	back to square one	back to the beginning
+I	behind bars	in prison
+I	bring home the bacon	earn money
+I	(call|calls|called|calling) the shots	(make|makes|made|making) the decisions
+I	(catch|catches|caught|catching) {who} red-handed	(catch|catches|caught|catching) {obj} in the act
+I	(catch|catches|caught|catching) {who} off guard	(surprise|surprises|surprised|surprising) {obj}
+I	a clean slate	a new beginning
+I	dead serious	completely serious
+I	dead wrong	completely wrong
+I	dirt cheap	very cheap
+I	(do|does|did) the trick	(solve|solves|solved) the problem
+I	drama queen	exaggerating person
+I	fat chance	impossible
+I	for good {end}	forever
+I	for real {end}	really
+I	for starters	first of all
+I	a heads up	a warning
+I	loose cannon	reckless person
+I	my two cents	my opinion
+I	a no-brainer	an easy decision
+I	a no brainer	an easy decision
+I	old school	old-fashioned
+I	on the fence	undecided
+I	open a can of worms	cause many problems
+I	out of the question	impossible
+I	out of the woods	out of danger
+I	(pop|pops|popped|popping) the question	(propose|proposes|proposed|proposing) marriage
+I	raise hell	cause trouble
+I	a red flag	a warning sign
+I	red tape	bureaucracy
+I	(run|runs|ran|running) {poss} mouth	(talk|talks|talked|talking) too much
+I	(scare|scares|scared|scaring) the (shit|hell|crap) out of {obj}	(terrify|terrifies|terrified|terrifying) {obj}
+I	(beat|beats|beating) the (shit|hell|crap) out of {obj}	(beat|beats|beating) {obj} badly
+I	get the hell out of here	leave here immediately
+I	a sitting duck	an easy target
+I	sitting ducks	easy targets
+I	on the spur of the moment	without planning
+I	straight from the horse's mouth	directly from the source
+I	(take|takes|took|taking) the fall	(take|takes|took|taking) the blame
+I	(throw|throws|threw|throwing) a party	(have|has|had|having) a party
+I	(touch|touching) base	(talk|talking) briefly
+I	touch and go	uncertain
+I	tough luck	bad luck
+I	water under the bridge	in the past
+I	we're toast	we are finished
+I	you're toast	you are finished
+I	(we're|you're|i'm|they're|he's) screwed	(we are|you are|I am|they are|he is) in big trouble
+I	(we're|you're|i'm|they're|he's|she's) hammered	(we are|you are|I am|they are|he is|she is) very drunk
+I	i'm beat	I am exhausted
+I	knackered	exhausted
+I	(bloke|blokes)	(man|men)
+I	(cop|cops)	(police officer|police)
+I	the feds	the federal police
+I	bucks	dollars
+I	{num} grand	{num} thousand dollars
+I	a grand {end}	a thousand dollars
+I	folks	people
+I	kiddo	kid
+I	gonna	going to
+I	(ditch|ditched|ditching) {who}	(leave|left|leaving) {obj}
+I	(crash|crashed|crashing) at {poss} place	(sleep|slept|sleeping) at {poss} house
+I	{poss} place {end}	{poss} house
+I	(hit|hits|hitting) on {pro} {brk}	(flirt|flirts|flirting) with {obj}
+I	(make|makes|made|making) out with	(kiss|kisses|kissed|kissing)
+I	(bail|bailed|bailing) on	(abandon|abandoned|abandoning)
+I	(shit|crap) happens	bad things happen
+I	what the hell	what on earth
+I	what the fuck	what on earth
+I	who the (hell|fuck)	who on earth
+I	where the (hell|fuck)	where on earth
+I	why the (hell|fuck)	why on earth
+I	how the (hell|fuck)	how on earth
+I	(fucking|freaking|frigging|goddamn|goddamned) {w}	{w}
+I	break a leg	good luck
+I	(i could|i can) eat a horse	(I am|I am) very hungry
+I	(hook|hooks|hooked|hooking) up with	(have|has|had|having) an affair with

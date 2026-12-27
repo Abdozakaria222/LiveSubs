@@ -1,6 +1,5 @@
 package com.abdo.livesubs;
 
-import android.annotation.TargetApi;
 import android.app.Activity;
 import android.app.PictureInPictureParams;
 import android.content.res.Configuration;
@@ -11,60 +10,57 @@ import android.os.Looper;
 import android.util.Rational;
 import android.util.TypedValue;
 import android.view.Gravity;
-import android.view.View;
 import android.widget.TextView;
 
-/** Small floating window that shows subtitles when "display over other apps" is not allowed. */
-@TargetApi(26)
-public class PipActivity extends Activity implements SubtitleBus.Listener {
-    private TextView tv;
-    private final Handler h = new Handler(Looper.getMainLooper());
-    private final Runnable blank = () -> { if (tv != null) tv.setText(""); };
+import com.abdo.livesubs.ui.CaptionBus;
+import com.abdo.livesubs.ui.Kit;
 
-    @Override
-    protected void onCreate(Bundle b) {
+/** Small floating window for firmwares that do not allow drawing over other apps. */
+public final class PipActivity extends Activity implements CaptionBus.Listener {
+
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private TextView text;
+    private final Runnable blank = () -> text.setText("");
+
+    @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        tv = new TextView(this);
-        tv.setBackgroundColor(Color.BLACK);
-        tv.setTextColor(Color.WHITE);
-        tv.setGravity(Gravity.CENTER);
-        tv.setTextDirection(View.TEXT_DIRECTION_ANY_RTL);
-        tv.setPadding(12, 6, 12, 6);
-        tv.setAutoSizeTextTypeUniformWithConfiguration(8, 40, 1, TypedValue.COMPLEX_UNIT_SP);
-        tv.setText("🎧 جاري الاستماع…");
-        setContentView(tv);
-        SubtitleBus.set(this);
-        enterPip();
-    }
-
-    private void enterPip() {
+        text = Kit.text(this, "", 20, Color.WHITE, true);
+        text.setGravity(Gravity.CENTER);
+        text.setBackgroundColor(Color.BLACK);
+        int p = Kit.dp(this, 6);
+        text.setPadding(p, p, p, p);
+        text.setAutoSizeTextTypeUniformWithConfiguration(8, 44, 1, TypedValue.COMPLEX_UNIT_DIP);
+        setContentView(text);
+        CaptionBus.add(this);
         try {
-            enterPictureInPictureMode(new PictureInPictureParams.Builder()
-                    .setAspectRatio(new Rational(239, 100))
-                    .build());
-        } catch (Exception ignored) { }
+            enterPictureInPictureMode(new PictureInPictureParams.Builder().setAspectRatio(new Rational(235, 100)).build());
+        } catch (IllegalStateException | IllegalArgumentException e) {
+            Journal.add("picture in picture", e);
+            finish();
+        }
     }
 
-    @Override
-    public void onPictureInPictureModeChanged(boolean inPip, Configuration c) {
-        super.onPictureInPictureModeChanged(inPip, c);
-        if (!inPip && !TranslatorService.running) finish();
-    }
-
-    @Override public void onText(String text, long holdMs) {
-        h.post(() -> {
-            tv.setText(text);
-            h.removeCallbacks(blank);
-            h.postDelayed(blank, holdMs);
+    private void show(String s, int ms) {
+        main.post(() -> {
+            text.setText(s);
+            main.removeCallbacks(blank);
+            if (ms > 0) main.postDelayed(blank, ms);
         });
     }
 
-    @Override public void onClose() { h.post(this::finish); }
+    @Override public void onCaption(long id, String ar, boolean last) { show(ar, last ? 1500 + ar.length() * 60 : 9000); }
 
-    @Override
-    protected void onDestroy() {
-        SubtitleBus.clear(this);
-        h.removeCallbacks(blank);
+    @Override public void onStatus(String t, int ms) { show(t, ms); }
+
+    @Override public void onClosed() { main.post(this::finish); }
+
+    @Override public void onPictureInPictureModeChanged(boolean in, Configuration c) {
+        super.onPictureInPictureModeChanged(in, c);
+        if (!in && CaptionService.mode == CaptionService.OFF) finish();
+    }
+
+    @Override protected void onDestroy() {
+        CaptionBus.remove(this);
         super.onDestroy();
     }
 }

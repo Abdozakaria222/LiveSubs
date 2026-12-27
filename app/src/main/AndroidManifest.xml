@@ -1,28 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE"/>
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"/>
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+    <!-- to name the channel app and to list the television apps in the device report -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission"/>
 
     <uses-feature android:name="android.software.leanback" android:required="false"/>
     <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
     <uses-feature android:name="android.hardware.microphone" android:required="false"/>
+    <uses-feature android:name="android.hardware.wifi" android:required="false"/>
 
     <application
         android:label="@string/app_name"
-        android:icon="@drawable/icon"
+        android:icon="@mipmap/ic_launcher"
         android:banner="@drawable/banner"
         android:supportsRtl="true"
-        android:usesCleartextTraffic="false"
-        android:theme="@android:style/Theme.DeviceDefault">
+        android:allowBackup="false"
+        android:largeHeap="true"
+        android:hardwareAccelerated="true"
+        android:usesCleartextTraffic="true"
+        android:theme="@style/App">
 
-        <activity android:name=".MainActivity" android:exported="true"
-            android:configChanges="orientation|screenSize|keyboard|keyboardHidden|navigation">
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop"
+            android:configChanges="keyboard|keyboardHidden|navigation">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
@@ -30,15 +42,50 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".PipActivity" android:exported="false"
-            android:supportsPictureInPicture="true"
-            android:resizeableActivity="true"
-            android:launchMode="singleTask"
-            android:taskAffinity="com.abdo.livesubs.pip"
-            android:excludeFromRecents="true"
+        <activity android:name=".ToggleActivity" android:exported="true" android:label="@string/toggle_name"
+            android:icon="@mipmap/ic_toggle" android:banner="@drawable/banner_toggle"
+            android:theme="@android:style/Theme.NoDisplay" android:excludeFromRecents="true" android:taskAffinity="">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".SettingsActivity" android:configChanges="keyboard|keyboardHidden|navigation"/>
+        <activity android:name=".CheckActivity" android:configChanges="keyboard|keyboardHidden|navigation"/>
+        <activity android:name=".OpenActivity" android:windowSoftInputMode="stateHidden"
+            android:configChanges="keyboard|keyboardHidden|navigation"/>
+        <activity android:name=".ListenActivity" android:windowSoftInputMode="stateHidden"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize"/>
+
+        <activity android:name=".PipActivity" android:supportsPictureInPicture="true" android:resizeableActivity="true"
+            android:launchMode="singleTask" android:taskAffinity="com.abdo.livesubs.pip" android:excludeFromRecents="true"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"/>
 
-        <service android:name=".TranslatorService" android:exported="false"
-            android:foregroundServiceType="mediaProjection|microphone"/>
+        <!-- also offered to other apps as an external player -->
+        <activity android:name=".PlayerActivity" android:exported="true" android:launchMode="singleTop"
+            android:label="@string/player_name" android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="http"/>
+                <data android:scheme="https"/>
+                <data android:scheme="content"/>
+                <data android:scheme="file"/>
+                <data android:mimeType="video/*"/>
+                <data android:mimeType="application/x-mpegurl"/>
+                <data android:mimeType="application/vnd.apple.mpegurl"/>
+                <data android:mimeType="audio/x-mpegurl"/>
+            </intent-filter>
+        </activity>
+
+        <service android:name=".CaptionService" android:exported="false"
+            android:foregroundServiceType="mediaProjection|microphone|specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Shows subtitles that a phone on the same home network sends"/>
+        </service>
     </application>
 </manifest>

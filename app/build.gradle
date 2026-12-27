@@ -1,16 +1,40 @@
 plugins { id 'com.android.application' }
 
+// -Pabis=x86_64 builds for the emulator
+def abis = (project.findProperty('abis') ?: 'arm64-v8a,armeabi-v7a').toString().split(',') as List
+
 android {
     namespace 'com.abdo.livesubs'
     compileSdk 34
+
     defaultConfig {
-        applicationId 'com.abdo.livesubs'
-        minSdk 23
+        // a new id, so it installs next to version 2.x whose APKs were signed with throw-away keys
+        applicationId 'com.abdo.livesubs.tv'
+        minSdk 26
         targetSdk 34
-        versionCode 6
-        versionName '2.4'
-        ndk { abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86_64' }
+        versionCode 30
+        versionName '3.0'
+        ndk { abiFilters.addAll(abis) }
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
+
+    signingConfigs {
+        // one fixed key: every later version installs over this one
+        fixed {
+            storeFile file('livesubs.jks')
+            storePassword 'livesubs'
+            keyAlias 'livesubs'
+            keyPassword 'livesubs'
+        }
+    }
+    buildTypes {
+        debug { signingConfig signingConfigs.fixed }
+        release { signingConfig signingConfigs.fixed; minifyEnabled false }
+    }
+
+    buildFeatures { buildConfig true }
+    androidResources { noCompress 'onnx' }
+    packaging { jniLibs { useLegacyPackaging = true } }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
@@ -19,7 +43,15 @@ android {
 }
 
 dependencies {
-    implementation 'net.java.dev.jna:jna:5.13.0@aar'
-    implementation 'com.alphacephei:vosk-android:0.3.47@aar'
+    implementation 'androidx.media3:media3-exoplayer:1.4.1'
+    implementation 'androidx.media3:media3-exoplayer-hls:1.4.1'
     implementation 'com.google.mlkit:translate:17.0.3'
+    implementation 'com.alphacephei:vosk-android:0.3.47@aar'
+    implementation 'net.java.dev.jna:jna:5.13.0@aar'
+
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test:rules:1.6.1'
+    androidTestImplementation 'androidx.test.uiautomator:uiautomator:2.3.0'
 }

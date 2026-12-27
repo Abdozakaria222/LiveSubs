@@ -14,28 +14,31 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - name: Accept Android SDK licenses
+      - name: Android SDK
         run: |
           SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
           echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
           echo "sdk.dir=$SDK" > local.properties
           yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
           yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0" > /dev/null || true
+      - uses: actions/cache@v4
+        with:
+          path: build/fetch/*.tar.bz2
+          key: fetch-${{ hashFiles('scripts/fetch.sh', 'scripts/checksums.txt') }}
+      - name: Speech library and models
+        run: |
+          pip install --quiet onnx numpy
+          bash scripts/fetch.sh
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.7"
-      - run: gradle assembleDebug --no-daemon
-      - uses: actions/upload-artifact@v4
-        with:
-          name: LiveSubs-apk
-          path: app/build/outputs/apk/debug/*.apk
-      - name: Publish APK to the apk branch
+      - run: gradle testReleaseUnitTest assembleRelease --no-daemon
+      - name: Publish as a release
         run: |
-          mkdir -p /tmp/out && cp app/build/outputs/apk/debug/app-debug.apk /tmp/out/LiveSubs.apk
-          cd /tmp/out
-          git init -q -b apk
-          git config user.name "github-actions"
-          git config user.email "actions@github.com"
-          git add LiveSubs.apk
-          git commit -qm "APK from ${GITHUB_SHA}"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" apk
+          V=$(sed -n "s/.*versionName '\(.*\)'/\1/p" app/build.gradle)
+          cp app/build/outputs/apk/release/app-release.apk "LiveSubs-$V.apk"
+          gh release delete "v$V" --cleanup-tag --yes 2>/dev/null || true
+          gh release create "v$V" "LiveSubs-$V.apk" --title "مترجم القنوات $V" --latest \
+            --notes "نزّل ملف APK وثبّته على الريسيفر. يعمل على أندرويد 8 أو أحدث، والتقاط صوت الجهاز يحتاج إلى أندرويد 10 أو أحدث."
+        env:
+          GH_TOKEN: ${{ github.token }}

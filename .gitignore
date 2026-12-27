@@ -3,3 +3,6 @@ build/
 local.properties
 *.iml
 .idea/
+# fetched by scripts/fetch.sh
+app/src/main/jniLibs/
+app/src/main/assets/models/

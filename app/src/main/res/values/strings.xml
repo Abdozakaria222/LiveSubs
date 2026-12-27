@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">مترجم القنوات</string>
+    <string name="toggle_name">تشغيل/إيقاف الترجمة</string>
+    <string name="player_name">مترجم القنوات: مشغّل بلا تأخير</string>
 </resources>
