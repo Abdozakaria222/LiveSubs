@@ -7,7 +7,7 @@ import android.util.Log;
 import androidx.test.platform.app.InstrumentationRegistry;
 
 import com.abdo.livesubs.core.ArabicText;
-import com.abdo.livesubs.engine.WebTranslator;
+import com.abdo.livesubs.engine.Pages;
 
 import org.junit.Test;
 
@@ -32,7 +32,8 @@ public final class WebTranslateTest {
         try (BufferedReader r = new BufferedReader(new InputStreamReader(test.getAssets().open("lines.txt"), StandardCharsets.UTF_8))) {
             for (String l; (l = r.readLine()) != null; ) if (!l.trim().isEmpty()) lines.add(l.trim());
         }
-        WebTranslator t = new WebTranslator(app);
+        Pages pages = new Pages(app);
+        Pages.Remote t = pages.online;
         long t0 = System.currentTimeMillis();
         t.prepare("en");
         while (!t.ready("en") && System.currentTimeMillis() - t0 < 40_000) Thread.sleep(50);
@@ -44,21 +45,23 @@ public final class WebTranslateTest {
             // every request is new text: the first round single lines, later two different ones together
             String s = lines.get(i % lines.size());
             if (i >= lines.size()) s += " " + lines.get((i * 7 + i / lines.size()) % lines.size());
+            long a = System.nanoTime();
             String ar = t.translate(s, "en", "");
+            long took = (System.nanoTime() - a) / 1_000_000;       // with the way to the other process and back
             asked++;
             if (ar != null) {
                 answered++;
-                total += t.lastMs;
-                slowest = Math.max(slowest, t.lastMs);
-                if (t.lastMs > 450) late++;
+                total += took;
+                slowest = Math.max(slowest, took);
+                if (took > 450) late++;
             }
             if (i < lines.size() || ar == null || i % 20 == 0) {
-                Log.i("LiveSubs", "WEB " + (ar == null ? "no answer (" + t.state + ")" : t.lastMs + " ms") + " | " + s + " | " + ArabicText.polish(ar));
+                Log.i("LiveSubs", "WEB " + (ar == null ? "no answer (" + t.state + ")" : took + " ms") + " | " + s + " | " + ArabicText.polish(ar));
             }
             Thread.sleep(Math.max(0, next - System.currentTimeMillis()));
         }
         Log.i("LiveSubs", "WEB answered " + answered + "/" + asked + " in " + minutes + " minutes, average "
                 + (answered == 0 ? 0 : total / answered) + " ms, over 450 ms: " + late + ", slowest " + slowest + " ms, state " + t.state);
-        t.close();
+        pages.close();
     }
 }

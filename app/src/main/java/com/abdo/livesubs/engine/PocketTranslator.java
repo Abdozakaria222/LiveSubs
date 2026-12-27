@@ -14,7 +14,6 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
@@ -23,35 +22,33 @@ import java.util.concurrent.TimeoutException;
  * film subtitles among other things, so its lines read like subtitles. The engine (Bergamot) comes as
  * WebAssembly and runs in a worker of a hidden page, away from the app's own threads.
  */
-public final class PocketTranslator implements Translator, HiddenPage.Owner {
+final class PocketTranslator implements Translator, HiddenPage.Owner {
 
     private static final String FOLDER = "translate/";
 
     private final Context ctx;
     private final HiddenPage page;
-    private final CountDownLatch decided = new CountDownLatch(1);
     private volatile boolean up, failed;
     private boolean opened;
     private int crashes;
-    public volatile String state = "off";
-    public volatile long lastMs;
+    volatile String state = "off";
+    volatile long lastMs;
 
-    public PocketTranslator(Context c) {
+    PocketTranslator(Context c) {
         ctx = c.getApplicationContext();
         page = new HiddenPage(c, this);
     }
 
-    /** Loads the model if that has not happened yet and waits for it. @return false when this box cannot run it */
-    public boolean prepare(long waitMs) throws InterruptedException {
-        synchronized (this) {
-            if (!opened) {
-                opened = true;
-                state = "loading";
-                page.load(HiddenPage.ORIGIN + FOLDER + "index.html", null);
-            }
-        }
-        return decided.await(waitMs, TimeUnit.MILLISECONDS) && up;
+    /** Loads the model if that has not happened yet. */
+    void open() {
+        if (opened) return;
+        opened = true;
+        state = "loading";
+        page.load(HiddenPage.ORIGIN + FOLDER + "index.html", null);
     }
+
+    /** True when this box cannot run it at all. */
+    boolean failed() { return failed; }
 
     @Override public WebResourceResponse serve(String path) {
         String name = path.startsWith("/" + FOLDER) ? path.substring(1) : null;
@@ -66,23 +63,20 @@ public final class PocketTranslator implements Translator, HiddenPage.Owner {
     }
 
     @Override public void up(String note) {
-        Journal.add("pocket translator ready: " + note);
         state = "ready, " + note;
         up = true;
-        decided.countDown();
     }
 
     @Override public void down(String why) {
         up = false;
         state = why;
-        Journal.add("pocket translator: " + why);
+        Journal.add("built-in translator: " + why);
         // the system may take the page's memory away; a real problem comes back at once and is final
         if (why.startsWith("page") && ++crashes <= 3) {
             page.main.postDelayed(() -> page.load(HiddenPage.ORIGIN + FOLDER + "index.html", null), 1500);
             return;
         }
         failed = true;
-        decided.countDown();
     }
 
     @Override public boolean ready(String lang) { return up && !failed && lang.equals("en"); }
@@ -108,10 +102,8 @@ public final class PocketTranslator implements Translator, HiddenPage.Owner {
         }
     }
 
-    public void close() {
+    void close() {
         up = false;
-        failed = true;
-        decided.countDown();
         page.close();
     }
 }

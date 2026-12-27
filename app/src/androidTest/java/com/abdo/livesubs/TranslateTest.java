@@ -11,6 +11,7 @@ import com.abdo.livesubs.core.ArabicText;
 import com.abdo.livesubs.core.Idioms;
 import com.abdo.livesubs.core.TextTidy;
 import com.abdo.livesubs.engine.DeviceTranslator;
+import com.abdo.livesubs.engine.Pages;
 
 import org.junit.Test;
 
@@ -26,11 +27,12 @@ public final class TranslateTest {
     @Test public void filmLines() throws Exception {
         Context app = InstrumentationRegistry.getInstrumentation().getTargetContext();
         Context test = InstrumentationRegistry.getInstrumentation().getContext();
-        DeviceTranslator t = new DeviceTranslator(app);
+        Pages pages = new Pages(app);
+        DeviceTranslator t = new DeviceTranslator(pages);
         long t0 = System.currentTimeMillis();
         t.prepare("en");
-        Log.i("LiveSubs", "TRANSLATE ready after " + (System.currentTimeMillis() - t0) + " ms, built-in model: " + t.pocket.state);
-        assertTrue("the built-in model must work here", t.pocket.ready("en"));
+        Log.i("LiveSubs", "TRANSLATE ready after " + (System.currentTimeMillis() - t0) + " ms, built-in model: " + pages.pocket.state);
+        assertTrue("the built-in model must work here", pages.pocket.ready("en"));
         Idioms idioms = Idioms.english();
         StringBuilder out = new StringBuilder();
         long total = 0;
@@ -67,6 +69,7 @@ public final class TranslateTest {
         try (FileOutputStream o = new FileOutputStream(f)) { o.write(out.toString().getBytes(StandardCharsets.UTF_8)); }
         Log.i("LiveSubs", "TRANSLATE wrote " + f + ", " + total / n / 1000 + " us per line");
         t.close();
+        pages.close();
         assertTrue(arabic + "/" + n, arabic >= n - 2);
     }
 }

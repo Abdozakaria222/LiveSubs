@@ -16,7 +16,7 @@ import java.util.concurrent.TimeoutException;
  * fits on a receiver. When it stops answering it is left in peace for a while, longer every time, and the
  * translation on the device takes over.
  */
-public final class WebTranslator implements Translator, HiddenPage.Owner {
+final class WebTranslator implements Translator, HiddenPage.Owner {
 
     private static final long PATIENCE = 4000, FIRST_REST = 60_000, LONGEST_REST = 20 * 60_000;
     /** After this many sentences the page is opened afresh, so that it never grows for hours. */
@@ -28,13 +28,15 @@ public final class WebTranslator implements Translator, HiddenPage.Owner {
     private volatile int asked;
     private long rest = FIRST_REST;                     // main thread
     private int visit;                                  // main thread; marks timers of older pages
-    public volatile long lastMs, answers;
-    public volatile String state = "off";
+    volatile long lastMs, answers;
+    volatile String state = "off";
 
-    public WebTranslator(Context c) { page = new HiddenPage(c, this); }
+    WebTranslator(Context c) { page = new HiddenPage(c, this); }
+
+    String language() { return lang; }
 
     /** Opens the page for this source language. Safe to call again. */
-    public void prepare(String source) {
+    void prepare(String source) {
         if (source.equals(lang)) return;
         lang = source;
         page.main.post(this::open);
@@ -92,8 +94,7 @@ public final class WebTranslator implements Translator, HiddenPage.Owner {
     }
 
     /**
-     * Styles, pictures and fonts are for the eye. Fonts would even tie this process to Google Play services:
-     * whenever those update themselves, Android would end the app with them.
+     * Styles, pictures and fonts are for the eye.
      */
     @Override public boolean needless(String host, String path) {
         return host.startsWith("fonts.") || path.contains("/ss/") || path.matches(".*\\.(css|png|gif|jpg|svg|ico|woff2?|ttf)$");
@@ -114,14 +115,10 @@ public final class WebTranslator implements Translator, HiddenPage.Owner {
         } catch (TimeoutException e) {
             if (page.forget(q)) page.main.post(this::doubt);
             return null;
-        } catch (InterruptedException e) {
-            // the subtitle could not wait; the answer may still be on its way
-            page.main.postDelayed(() -> { if (page.forget(q)) doubt(); }, PATIENCE);
-            throw e;
         }
     }
 
-    public void close() {
+    void close() {
         closed = true;
         up = false;
         page.close();

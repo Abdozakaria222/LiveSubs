@@ -53,8 +53,9 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
     private final Prefs prefs;
     private final Output out;
     private final boolean realtime;             // false in the player: never drop anything
+    private final Pages pages;
     private final DeviceTranslator device;
-    private final WebTranslator web;            // null when the viewer wants everything on the device
+    private final Pages.Remote web;             // null when the viewer wants everything on the device
     private final Pipeline pipeline;
     private final LanguageDirector director;
     private final SentenceTracker tracker = new SentenceTracker();
@@ -105,8 +106,9 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
         String chosen = p.lang().equals("auto") ? null : p.lang();
         director = new LanguageDirector(chosen, "en");
         int gap = realtime && p.live() ? 420 : 0;
-        device = new DeviceTranslator(ctx);
-        web = p.online() ? new WebTranslator(ctx) : null;
+        pages = new Pages(ctx);
+        device = new DeviceTranslator(pages);
+        web = p.online() ? pages.online : null;
         pipeline = new Pipeline(device, web, Idioms.english(), realtime ? 450 : 1500, gap, this);
         worker = new Thread(this::loop, "recognize");
         worker.start();
@@ -438,7 +440,7 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
     /** For the diagnostics page. */
     public String translators() {
         return "Google online: " + (web == null ? "off" : web.state + ", " + web.lastMs + " ms, " + web.answers + " answers")
-                + "; on the device: " + device.pocket.state;
+                + "; built in: " + pages.pocket.state + ", " + pages.pocket.lastMs + " ms";
     }
 
     // ------------------------------------------------------------------ text
@@ -502,7 +504,7 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
         worker.interrupt();
         pipeline.close();
         loadThread.shutdownNow();
-        if (web != null) web.close();
         device.close();
+        pages.close();
     }
 }

@@ -12,8 +12,7 @@ import android.widget.TextView;
 import com.abdo.livesubs.capture.MicSource;
 import com.abdo.livesubs.capture.Root;
 import com.abdo.livesubs.engine.ModelStore;
-import com.abdo.livesubs.engine.PocketTranslator;
-import com.abdo.livesubs.engine.WebTranslator;
+import com.abdo.livesubs.engine.Pages;
 import com.abdo.livesubs.link.LinkClient;
 import com.abdo.livesubs.link.LinkServer;
 import com.abdo.livesubs.speech.SherpaEngine;
@@ -58,8 +57,7 @@ public final class CheckActivity extends Activity {
         TextView inside = line("الترجمة المدمجة (بلا إنترنت)", "جارٍ الفحص…", 0);
         new Thread(() -> {
             measure(speed);                                     // one after the other, or they would slow each other down
-            if (open) checkInside(inside);
-            if (open) checkOnline(online);
+            if (open) translators(inside, online);
         }, "speed-test").start();
 
         TextView link = line("التقرير الكامل", "جارٍ التجهيز…", 0);
@@ -118,30 +116,20 @@ public final class CheckActivity extends Activity {
 
     private static final String TRIAL = "I told you not to open that door, but you never listen.";
 
-    private void checkInside(TextView v) {
-        PocketTranslator t = new PocketTranslator(this);
-        boolean ok = false;
+    private void translators(TextView inside, TextView online) {
+        Pages p = new Pages(this);
         try {
-            ok = t.prepare(60_000) && t.translate(TRIAL, "en", "") != null && t.translate(TRIAL, "en", "") != null;
+            boolean ok = p.pocket.prepare("en", 60_000) && p.pocket.translate(TRIAL, "en", "") != null
+                    && p.pocket.translate(TRIAL, "en", "") != null;
+            Thread.sleep(300);                                  // the measurement follows the answer
+            show(inside, ok, p.pocket.lastMs, "لا تعمل على هذا النظام، وتُستخدم ترجمة ML Kit بدلًا منها");
+            ok = p.online.prepare("en", 20_000) && p.online.translate(TRIAL, "en", "") != null;
+            Thread.sleep(300);
+            show(online, ok, p.online.lastMs, "لا تجيب الآن، وتُستخدم الترجمة المدمجة");
         } catch (Exception e) {
-            Journal.add("built-in translation", e);
+            Journal.add("translators", e);
         }
-        show(v, ok, t.lastMs, "لا تعمل على هذا النظام، وتُستخدم ترجمة ML Kit بدلًا منها");
-        t.close();
-    }
-
-    private void checkOnline(TextView v) {
-        WebTranslator t = new WebTranslator(this);
-        boolean ok = false;
-        try {
-            t.prepare("en");
-            for (int i = 0; i < 200 && open && !t.ready("en"); i++) Thread.sleep(100);
-            ok = t.translate(TRIAL, "en", "") != null;
-        } catch (Exception e) {
-            Journal.add("online translation", e);
-        }
-        show(v, ok, t.lastMs, "لا تجيب الآن، وتُستخدم الترجمة المدمجة");
-        t.close();
+        p.close();
     }
 
     private void show(TextView v, boolean ok, long ms, String other) {

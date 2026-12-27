@@ -86,6 +86,9 @@
             </intent-filter>
         </activity>
 
+        <!-- a process of its own: Android may end one that holds a WebView at any time -->
+        <service android:name=".engine.PageHost" android:process=":web" android:exported="false"/>
+
         <service android:name=".CaptionService" android:exported="false"
             android:foregroundServiceType="mediaProjection|microphone|specialUse">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
