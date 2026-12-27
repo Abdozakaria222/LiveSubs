@@ -223,7 +223,7 @@ public class TimingTest {
             d.detected("ar");
         }
         assertEquals("ar", d.current());
-        d.working(false);
+        d.mode(LanguageDirector.IDLE);
         while (!d.heard(100)) { }
         d.detected("ar");
         int ms = 0;
@@ -238,10 +238,37 @@ public class TimingTest {
         LanguageDirector d = new LanguageDirector(null, "en");
         while (!d.heard(100)) { }
         d.detected("en");
+        // silent pauses right after a check are nothing special
         d.channelMayHaveChanged();
         int ms = 0;
         while (!d.heard(100)) ms += 100;
+        assertTrue("" + ms, ms > 8000 && ms <= 12_000);
+        d.detected("en");
+        for (int i = 0; i < 200; i++) d.heard(100);
+        d.channelMayHaveChanged();
+        ms = 0;
+        while (!d.heard(100)) ms += 100;
         assertTrue("" + ms, ms <= 3500);
+    }
+
+    @Test public void fromFrenchToArabic() {
+        LanguageDirector d = new LanguageDirector(null, "en");
+        for (int i = 0; i < 2; i++) {
+            while (!d.heard(100)) { }
+            d.detected("fr");
+        }
+        assertEquals("fr", d.current());
+        d.mode(LanguageDirector.GUESSING);
+        for (int i = 0; i < 300; i++) { if (d.heard(100)) d.detected("fr"); d.sentence(-0.1f, 5); }
+        d.channelMayHaveChanged();
+        int ms = 0;
+        // the small models are always sure of themselves, even when they hear another language
+        while (!d.current().equals("ar") && ms < 60_000) {
+            if (d.heard(100)) d.detected("ar");
+            d.sentence(-0.1f, 5);
+            ms += 100;
+        }
+        assertTrue("" + ms, ms <= 20_000);
     }
 
     @Test public void fixedLanguageNeverChanges() {

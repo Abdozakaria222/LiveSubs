@@ -200,6 +200,7 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
             if (silentMs > 1100 && !gapReported) {
                 gapReported = true;
                 director.channelMayHaveChanged();
+                lidFill = lidPos = 0;               // the old channel has no say in the language of the new one
             }
         }
 
@@ -303,7 +304,8 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
         wantLang = lang;
         language = lang;
         pipeline.language(lang);
-        director.working(!lang.equals("ar") && Langs.find(lang) != null);
+        director.mode(lang.equals("en") ? LanguageDirector.SURE
+                : lang.equals("ar") || Langs.find(lang) == null ? LanguageDirector.IDLE : LanguageDirector.GUESSING);
         if (lang.equals("ar")) {
             drop();
             say("القناة بالعربية", 3500);

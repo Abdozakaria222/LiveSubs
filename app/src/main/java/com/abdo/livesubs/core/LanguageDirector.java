@@ -8,8 +8,10 @@ public final class LanguageDirector {
 
     private static final int FIRST_MS = 3500;       // speech needed for the first look
     private static final int CONFIRM_MS = 4000;     // more speech before the second opinion
-    private static final int ROUTINE_MS = 45_000;   // look again now and then
-    private static final int IDLE_MS = 12_000;      // more often while nothing is being translated
+    /** How often the language is checked again: rarely when the sentences themselves prove that it is right. */
+    private static final int[] ROUTINE_MS = {12_000, 20_000, 45_000};
+    /** Nothing is translated now; listening without knowing how well it goes; listening with proof. */
+    public static final int IDLE = 0, GUESSING = 1, SURE = 2;
     private static final int FRESH_MS = 30_000;     // this long after a change of channel two votes are enough
     private static final int MEMORY_MS = 14_000;    // sentences younger than this show how well listening goes
     public static final int WINDOW_MS = 8000;       // how much recent speech a detection should see
@@ -24,7 +26,8 @@ public final class LanguageDirector {
     private long speechMs;
     private long nextAt = FIRST_MS;
     private int lowConfidence;
-    private boolean working = true;
+    private int mode = SURE;
+    private long confirmedAt = Long.MIN_VALUE / 2;
 
     /** @param fixed language chosen by the viewer, or null to detect it */
     public LanguageDirector(String fixed, String startWith) {
@@ -38,8 +41,11 @@ public final class LanguageDirector {
     /** False until the first detection has confirmed the language: captions wait for this. */
     public synchronized boolean locked() { return locked; }
 
-    /** False while the channel speaks a language that is not translated, Arabic above all. */
-    public synchronized void working(boolean on) { working = on; }
+    /** {@link #IDLE} for Arabic and unknown languages, {@link #SURE} when {@link #sentence} gets honest numbers. */
+    public synchronized void mode(int m) {
+        mode = m;
+        recent.clear();
+    }
 
     /** @return true when the last seconds of speech should be sent to the detector */
     public synchronized boolean heard(int ms) {
@@ -60,23 +66,25 @@ public final class LanguageDirector {
         if (lang.equals(current)) {
             locked = true;
             candidate = null;
-            nextAt = speechMs + (working ? ROUTINE_MS : IDLE_MS);
+            confirmedAt = speechMs;
+            nextAt = speechMs + ROUTINE_MS[mode];
             return false;
         }
         if (locked && understands(-0.85)) {         // clear sentences weigh more than a guess at the sound
             candidate = null;
-            nextAt = speechMs + ROUTINE_MS / 2;
+            nextAt = speechMs + ROUTINE_MS[SURE] / 2;
             return false;
         }
         votes = lang.equals(candidate) ? votes + 1 : 1;
         candidate = lang;
-        if (votes >= (locked && working && speechMs - changedAt > FRESH_MS ? 3 : 2)) {
+        if (votes >= (locked && mode != IDLE && speechMs - changedAt > FRESH_MS ? 3 : 2)) {
             current = lang;
             locked = true;
             candidate = null;
             lowConfidence = 0;
             recent.clear();
-            nextAt = speechMs + ROUTINE_MS;
+            confirmedAt = speechMs;
+            nextAt = speechMs + ROUTINE_MS[GUESSING];
             return true;
         }
         nextAt = speechMs + CONFIRM_MS;
@@ -96,11 +104,11 @@ public final class LanguageDirector {
      * recognizer is listening to the wrong language.
      */
     public synchronized void sentence(float avgLogProb, int words) {
-        if (!automatic || words == 0) return;
+        if (!automatic || words == 0 || mode != SURE) return;
         recent.add(new double[]{speechMs, words, words * (double) avgLogProb});
         if (!locked && understands(-0.55)) {        // no need to wait for the detector
             locked = true;
-            nextAt = Math.max(nextAt, speechMs + ROUTINE_MS);
+            nextAt = Math.max(nextAt, speechMs + ROUTINE_MS[SURE]);
         }
         if (words < 3) return;
         if (avgLogProb < -0.9f) {
@@ -115,7 +123,9 @@ public final class LanguageDirector {
         if (!automatic) return;
         changedAt = speechMs;
         recent.clear();
-        soon();
+        candidate = null;
+        // a film with silent pauses must not be examined after every single one of them
+        nextAt = Math.min(nextAt, Math.max(speechMs + FIRST_MS, confirmedAt + ROUTINE_MS[IDLE]));
     }
 
     private void soon() {
