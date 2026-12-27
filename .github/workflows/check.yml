@@ -7,9 +7,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-concurrency:
-  group: check
-  cancel-in-progress: true
 jobs:
   speech:
     if: contains(github.event.head_commit.message, '[speech]') || github.event_name == 'workflow_dispatch'
@@ -22,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
-      - run: sudo apt-get install -y ffmpeg > /dev/null
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg > /dev/null
       - run: pip install --quiet onnx numpy soundfile sherpa-onnx==2.0.4
       - run: bash scripts/fetch.sh
       - run: python3 scripts/ci/speech.py
@@ -50,7 +47,7 @@ jobs:
           echo "sdk.dir=$SDK" > local.properties
           yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
           yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0" > /dev/null || true
-          sudo apt-get install -y ffmpeg > /dev/null
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg > /dev/null
       - uses: actions/cache@v4
         with:
           path: build/fetch/*.tar.bz2
@@ -81,6 +78,8 @@ jobs:
           disk-size: 6000M
           emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -no-snapshot
           script: bash scripts/ci/emulator.sh
+        env:
+          ONLY: ${{ github.event.head_commit.message }}
       - name: Keep results
         if: always()
         run: |

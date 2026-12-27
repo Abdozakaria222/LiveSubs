@@ -17,6 +17,13 @@ adb shell appops set $P PROJECT_MEDIA allow
 adb shell settings put system user_rotation 0
 adb logcat -c
 
+if [[ "${ONLY:-}" == *"[web]"* ]]; then
+  adb shell dumpsys webviewupdate | head -20
+  adb shell am instrument -w -e class $C.WebTranslateTest $P.test/androidx.test.runner.AndroidJUnitRunner
+  adb logcat -d -s LiveSubs:V chromium:V AndroidRuntime:E > "$OUT/web.log"; cat "$OUT/web.log"
+  exit 0
+fi
+
 echo "=== screens"
 adb shell am start -W -n $P/$C.MainActivity; sleep 4; shot 01-home
 key DPAD_DOWN DPAD_DOWN; shot 02-home-focus
