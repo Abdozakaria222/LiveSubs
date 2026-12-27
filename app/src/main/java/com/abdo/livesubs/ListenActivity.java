@@ -98,7 +98,7 @@ public final class ListenActivity extends Activity implements CaptionBus.Listene
         ip.setText(prefs.peer());
         ip.setTextColor(Kit.TEXT);
         ip.setHintTextColor(Kit.SOFT);
-        ip.setInputType(InputType.TYPE_CLASS_PHONE);
+        ip.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
         ip.setSingleLine(true);
         ip.setTextDirection(android.view.View.TEXT_DIRECTION_FIRST_STRONG_RTL);
         ip.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_GO);

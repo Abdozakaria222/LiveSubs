@@ -7,7 +7,6 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.os.SystemClock;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.SurfaceView;
@@ -28,7 +27,6 @@ import androidx.media3.common.util.UnstableApi;
 import androidx.media3.datasource.DefaultDataSource;
 import androidx.media3.datasource.DefaultHttpDataSource;
 import androidx.media3.exoplayer.DefaultLoadControl;
-import androidx.media3.exoplayer.upstream.DefaultAllocator;
 import androidx.media3.exoplayer.DefaultRenderersFactory;
 import androidx.media3.exoplayer.ExoPlayer;
 import androidx.media3.exoplayer.audio.AudioSink;
@@ -147,19 +145,23 @@ public final class PlayerActivity extends Activity implements Player.Listener {
                                 .setMaxPcmBufferDurationUs(delay * 1000)
                                 .build())
                         .build();
-                sink = new LookaheadSink(big, new LookaheadSink.Tap() {
+                sink = new LookaheadSink(big, delay - 700, e::caughtUp, new LookaheadSink.Tap() {
                     @Override public void pcm(short[] d, int frames, int rate, int ch, long at) { e.feed(d, frames, rate, ch, at); }
                     @Override public void jumped() { e.flush(); track.clear(); }
                 });
                 return sink;
             }
         };
-        final long giveUp = SystemClock.elapsedRealtime() + 40_000;
         DefaultHttpDataSource.Factory http = new DefaultHttpDataSource.Factory()
                 .setAllowCrossProtocolRedirects(true).setConnectTimeoutMs(15000).setReadTimeoutMs(20000);
         player = new ExoPlayer.Builder(this, renderers)
                 .setMediaSourceFactory(new DefaultMediaSourceFactory(new DefaultDataSource.Factory(this, http)))
-                .setLoadControl(new HeadStart(delay, () -> e.caughtUp() || SystemClock.elapsedRealtime() > giveUp))
+                .setLoadControl(new DefaultLoadControl.Builder()
+                        // a live channel arrives no faster than it is played: whatever is not collected
+                        // before the start can never be caught up with later
+                        .setBufferDurationsMs(delay + 12_000, delay + 45_000, delay + 500, delay + 500)
+                        .setPrioritizeTimeOverSizeThresholds(true)
+                        .build())
                 .setAudioAttributes(new AudioAttributes.Builder().setUsage(C.USAGE_MEDIA)
                         .setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build(), true)
                 .build();
@@ -182,24 +184,6 @@ public final class PlayerActivity extends Activity implements Player.Listener {
         captions.show(java.util.Collections.emptyList());
     }
 
-    /**
-     * Holds the picture until enough sound has been collected and understood. A live channel arrives no
-     * faster than it is played, so whatever is missing at the start can never be caught up with later.
-     */
-    private static final class HeadStart extends DefaultLoadControl {
-        private final java.util.function.BooleanSupplier ready;
-
-        HeadStart(int delay, java.util.function.BooleanSupplier ready) {
-            super(new DefaultAllocator(true, C.DEFAULT_BUFFER_SEGMENT_SIZE), delay + 12_000, delay + 45_000,
-                    delay + 500, delay + 500, C.LENGTH_UNSET, true, 0, false);
-            this.ready = ready;
-        }
-
-        @Override public boolean shouldStartPlayback(Parameters p) {
-            return super.shouldStartPlayback(p) && ready.getAsBoolean();
-        }
-    }
-
     /** Follows the sound that is really being played, frame by frame. */
     private final Runnable tick = new Runnable() {
         @Override public void run() {
@@ -207,7 +191,7 @@ public final class PlayerActivity extends Activity implements Player.Listener {
                 long pos = sink.positionMs();
                 if (pos != Long.MIN_VALUE) {
                     captions.show(cues.at(pos));
-                    if (status.startsWith("تجهيز البث") && player != null && player.isPlaying()) say("", 0);
+                    if (status.startsWith("تجهيز البث") && !sink.holding()) say("", 0);
                 }
             }
             main.postDelayed(this, 33);

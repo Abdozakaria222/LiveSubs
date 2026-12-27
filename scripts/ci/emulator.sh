@@ -33,7 +33,8 @@ adb shell am start -W -n $P/$C.MainActivity; sleep 4; shot 01-home
 key DPAD_DOWN DPAD_DOWN; shot 02-home-focus
 adb shell am start -W -n $P/$C.SettingsActivity; sleep 3; shot 03-settings
 key DPAD_DOWN DPAD_DOWN DPAD_CENTER DPAD_CENTER; sleep 1; shot 04-settings-margin
-adb shell am start -W -n $P/$C.CheckActivity; sleep 25; shot 05-check
+adb shell am start -W -n $P/$C.CheckActivity; sleep 45; shot 05-check
+key DPAD_DOWN DPAD_DOWN DPAD_DOWN DPAD_DOWN DPAD_DOWN DPAD_DOWN; sleep 1; shot 05-check-end
 adb forward tcp:8765 tcp:8765; curl -s -m 60 http://127.0.0.1:8765/report.txt > "$OUT/report.txt"; head -40 "$OUT/report.txt"
 adb shell am start -W -n $P/$C.ListenActivity; sleep 2; shot 06-listen
 adb shell am start -W -n $P/$C.OpenActivity; sleep 2; shot 07-open
@@ -66,6 +67,7 @@ adb shell appops set $P SYSTEM_ALERT_WINDOW allow; adb shell am force-stop $P; a
 
 echo "=== player with exact timing"
 adb logcat -c
+adb shell "rm -rf /data/data/$P/files/models/sherpa-onnx-streaming-zipformer-en-kroko* ; sed -i 's/name=.light. value=.true./name=\"light\" value=\"false\"/' /data/data/$P/shared_prefs/livesubs.xml"
 python3 -m http.server 8099 > /dev/null 2>&1 & FILES=$!
 adb shell am start -W -a android.intent.action.VIEW -t video/mp4 -d http://10.0.2.2:8099/clip.mp4 -n $P/$C.PlayerActivity
 for i in $(seq -w 1 25); do sleep 2; shot player-$i; done
