@@ -41,7 +41,8 @@ echo "=== lines that reached the receiver"; cat $OUT/lines.txt
 echo "=== without a receiver, on the phone itself"
 adb shell am force-stop $P; adb shell am start -W -n $P/$C.ListenActivity; sleep 3
 tap "على هذا الهاتف فقط"
-for i in $(seq -w 1 10); do sleep 5; shot alone-$i; done
+kill $TV; sleep 8; python3 scripts/ci/speak.py clip.mp4 > $OUT/speak.txt 2>&1 & TV=$!
+for i in $(seq -w 1 12); do sleep 4; shot alone-$i; done
 adb shell dumpsys media.audio_flinger | grep -A30 "^Input thread" | head -50
 tap "إيقاف"; sleep 2; tail -3 $OUT/speak.txt
 kill $R $TV

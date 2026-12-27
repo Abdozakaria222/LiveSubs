@@ -218,7 +218,12 @@ public final class ListenActivity extends Activity implements CaptionBus.Listene
         });
     }
 
-    @Override public void onStatus(String t, int ms) { main.post(() -> { if (!t.isEmpty()) say(t); }); }
+    @Override public void onStatus(String t, int ms) {
+        main.post(() -> {
+            say(t);
+            if (ms > 0) main.postDelayed(() -> { if (t.contentEquals(message.getText())) say(""); }, ms);
+        });
+    }
 
     @Override public void onClosed() {
         main.post(() -> {

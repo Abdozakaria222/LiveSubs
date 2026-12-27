@@ -302,7 +302,10 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
         loadThread.execute(() -> {
             Process.setThreadPriority(5);                       // the box has its hands full as it is
             try {
-                ModelStore.light(ctx, pct -> { if (pct % 10 == 0) out.status("أنزّل محرّكًا أخف يناسب هذا المعالج: " + pct + "٪", 0); });
+                ModelStore.light(ctx, pct -> {
+                    if (pct == 100) out.status("أجهّز المحرّك الأخف…", 4000);           // unpacking takes a while
+                    else if (pct % 10 == 0) out.status("أنزّل محرّكًا أخف يناسب هذا المعالج: " + pct + "٪", 0);
+                });
                 prefs.put(Prefs.LIGHT, true);
                 changeEnglish = true;
                 out.status("تم التبديل إلى المحرّك الأخف", 3000);

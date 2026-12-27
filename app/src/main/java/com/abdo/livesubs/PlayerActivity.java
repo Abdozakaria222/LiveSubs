@@ -213,6 +213,13 @@ public final class PlayerActivity extends Activity implements Player.Listener {
         status = t;
         main.removeCallbacks(hide);
         note.setText(t);
+        // in the middle while there is nothing to see yet, in the corner while the film is running
+        FrameLayout.LayoutParams p = (FrameLayout.LayoutParams) note.getLayoutParams();
+        boolean running = sink != null && !sink.holding();
+        p.gravity = running ? Gravity.TOP | Gravity.RIGHT : Gravity.CENTER;
+        int m = running ? Kit.dp(this, 24) : 0;
+        p.setMargins(m, m, m, m);
+        note.setLayoutParams(p);
         note.setVisibility(t.isEmpty() ? View.GONE : View.VISIBLE);
         if (ms > 0) main.postDelayed(hide, ms);
     }
