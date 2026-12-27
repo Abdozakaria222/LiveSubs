@@ -36,10 +36,17 @@ public final class ModelStore {
 
     private static File root(Context c) { return new File(c.getFilesDir(), "models"); }
 
+    private static File unpackedMark(Context c, String name) {
+        return new File(new File(root(c), name), ".ok" + BuildConfig.VERSION_CODE);
+    }
+
+    /** False only at the very first start of this version, when {@link #bundled} will take a while. */
+    public static boolean unpacked(Context c, String name) { return unpackedMark(c, name).exists(); }
+
     /** Copies {@code assets/models/<name>} out of the APK. Fast after the first start. */
     public static synchronized File bundled(Context c, String name) throws IOException {
         File dir = new File(root(c), name);
-        File ok = new File(dir, ".ok" + BuildConfig.VERSION_CODE);
+        File ok = unpackedMark(c, name);
         if (ok.exists()) return dir;
         wipe(dir);
         if (!dir.mkdirs()) throw new IOException("mkdir " + dir);

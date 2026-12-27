@@ -34,7 +34,7 @@ public final class RootRecorder {
         try {
             Looper.prepareMainLooper();
             Context ctx = systemContext();
-            AudioRecord r = args.length > 0 && args[0].equals("mix") ? openMix(ctx) : openSource(ctx, Integer.parseInt(args[0]));
+            AudioRecord r = args.length > 0 && args[0].equals("mix") ? openAnyMix(ctx) : openSource(ctx, Integer.parseInt(args[0]));
             r.startRecording();
             if (r.getRecordingState() != AudioRecord.RECORDSTATE_RECORDING) throw new IllegalStateException("not recording");
             pump(r);
@@ -101,8 +101,23 @@ public final class RootRecorder {
         throw last != null ? last : new IllegalStateException("source " + source + " unavailable");
     }
 
+    /**
+     * Privileged capture also includes apps that were built for old Android versions or forbid recording, but the
+     * system only allows it in telephone quality: one channel, 16 kHz. That is exactly what the recognizer needs.
+     */
+    private static AudioRecord openAnyMix(Context ctx) throws Exception {
+        try {
+            return openMix(ctx, true, format(16000, AudioFormat.CHANNEL_OUT_MONO));
+        } catch (Exception e) {
+            Throwable c = e;
+            while (c.getCause() != null) c = c.getCause();
+            System.err.println("recorder: privileged mix: " + c);
+            return openMix(ctx, false, format(48000, AudioFormat.CHANNEL_OUT_STEREO));
+        }
+    }
+
     /** AudioPolicy with one mix: match all media, copy it to us and still play it on the device. */
-    private static AudioRecord openMix(Context ctx) throws Exception {
+    private static AudioRecord openMix(Context ctx, boolean privileged, AudioFormat format) throws Exception {
         String p = "android.media.audiopolicy.";
         Class<?> ruleC = Class.forName(p + "AudioMixingRule"), ruleB = Class.forName(p + "AudioMixingRule$Builder");
         Class<?> mixC = Class.forName(p + "AudioMix"), mixB = Class.forName(p + "AudioMix$Builder");
@@ -122,12 +137,12 @@ public final class RootRecorder {
             }
         }
         try {
-            ruleB.getMethod("allowPrivilegedPlaybackCapture", boolean.class).invoke(rule, true);
+            if (privileged) ruleB.getMethod("allowPrivilegedPlaybackCapture", boolean.class).invoke(rule, true);
         } catch (NoSuchMethodException ignored) { }
         Object mixingRule = ruleB.getMethod("build").invoke(rule);
 
         Object mb = mixB.getConstructor(ruleC).newInstance(mixingRule);
-        mixB.getMethod("setFormat", AudioFormat.class).invoke(mb, format(48000, AudioFormat.CHANNEL_OUT_STEREO));
+        mixB.getMethod("setFormat", AudioFormat.class).invoke(mb, format);
         mixB.getMethod("setRouteFlags", int.class).invoke(mb, mixC.getField("ROUTE_FLAG_LOOP_BACK_RENDER").getInt(null));
         Object mix = mixB.getMethod("build").invoke(mb);
 

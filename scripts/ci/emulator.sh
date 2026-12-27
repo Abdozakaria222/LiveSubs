@@ -60,6 +60,23 @@ for i in $(seq -w 1 45); do sleep 2; shot live-$i; done
 adb logcat -d -s LiveSubs:V AndroidRuntime:E > "$OUT/live.log"
 cat "$OUT/live.log"
 
+echo "=== lines that a phone sends to the receiver"
+adb shell am force-stop $P; adb shell am start -n $P.test/$C.ChannelActivity; sleep 2
+adb shell am start-foreground-service -n $P/$C.CaptionService --ei mode 3; sleep 3; shot link-0
+adb forward tcp:8765 tcp:8765
+python3 - <<'PY' &
+import socket, time
+s = socket.create_connection(('127.0.0.1', 8765), 5)
+say = lambda l: s.sendall((l + '\n').encode())
+say('LIVESUBS/1 Galaxy Test'); print('LINK', s.recv(16))
+time.sleep(4)
+say('P\t1\tأخبرتك ألف مرة'); time.sleep(2)
+say('D\t1\tأخبرتك ألف مرة ألا تفتح هذا الباب، لكنك لا تستمع إليّ أبدًا'); time.sleep(4)
+s.close()
+PY
+sleep 2; shot link-1; sleep 3; shot link-2; sleep 1.5; shot link-3; wait $!; sleep 3; shot link-4
+adb shell am force-stop $P
+
 echo "=== the root helper records what another app plays"
 adb shell am force-stop $P; adb shell am start -n $P.test/$C.ChannelActivity; sleep 3
 APK=$(adb shell pm path $P | head -1 | sed 's/package://' | tr -d '\r')

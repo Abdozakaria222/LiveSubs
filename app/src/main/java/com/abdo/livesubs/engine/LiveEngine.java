@@ -92,6 +92,7 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
     private volatile boolean lidBusy;
     private LangDetector lid;                   // these two belong to lidThread
     private SpeechMeter meter;
+    private boolean quiet;
     private float confidence = -9;
     private String told = "";
 
@@ -311,10 +312,13 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
         }
         prepareTranslation(lang);
         if (ModelStore.has(ctx, l)) {
+            boolean first = realtime && engine == null && english == null;
+            if (first) out.status(ModelStore.unpacked(ctx, "en") ? "أجهّز الترجمة…" : "أول تشغيل: أجهّز الملفات…", 0);
             try {
                 load(lang, lang.equals("en") ? englishModel() : ModelStore.language(ctx, l, null));
                 if (lang.equals("en") && prefs.light() && !ModelStore.hasLight(ctx)) lighter();     // chosen in the settings
                 if (!lang.equals("en")) say("لغة القناة: " + l.name, 3000);
+                else if (first) out.status("الترجمة جاهزة", 1500);
             } catch (Exception e) {
                 fail(e);
             }
@@ -359,6 +363,12 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
             fail(e);
         }
         Journal.add("loaded " + lang + " in " + (SystemClock.elapsedRealtime() - t0) + " ms");
+        // what was said while the model was loading would only appear late, on top of the next sentences
+        if (realtime) for (int left = backlogMs(); left > 1500; ) {
+            Block q = queue.poll();
+            if (q == null) break;
+            left -= q.ms;
+        }
         graceUntil = SystemClock.elapsedRealtime() + 6000;      // time to work off what piled up meanwhile
         tracker.reset();
     }
@@ -401,7 +411,8 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
                 if (meter == null) meter = new SpeechMeter(new File(dir, "vad.onnx"));
                 int speech = meter.speechMs(w);
                 if (speech < 2500) {                    // music, applause, a fight: ask again a little later
-                    Journal.add("only " + speech + " ms of speech, language not asked");
+                    if (!quiet) Journal.add("only " + speech + " ms of speech, language not asked");
+                    quiet = true;
                     director.detected(null);
                     lidBusy = false;
                     return;
@@ -414,6 +425,7 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
             }
             // songs and noise come out as rare languages; such answers are ignored
             boolean plausible = code != null && (code.equals("ar") || Langs.find(code) != null);
+            quiet = false;
             Journal.add("heard language " + code);
             director.detected(plausible ? code : null);
             // the next question comes in three quarters of a minute; until then its memory is better used elsewhere
