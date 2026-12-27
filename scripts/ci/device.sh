@@ -47,6 +47,11 @@ fi
 adb shell am force-stop $P; adb shell am force-stop $P.test
 python3 -m http.server 8099 > /dev/null 2>&1 & FILES=$!
 adb reverse tcp:8099 tcp:8099
+if [ -n "${SLOW:-}" ]; then
+  echo "=== $NAME: from here on with $SLOW% of one processor core"
+  sudo mkdir -p /sys/fs/cgroup/slow && echo "${SLOW}000 100000" | sudo tee /sys/fs/cgroup/slow/cpu.max
+  for p in $(pgrep -f qemu-system); do echo "$p" | sudo tee /sys/fs/cgroup/slow/cgroup.procs; done
+fi
 for clip in clip french; do
   echo "=== $NAME: player, $clip"
   # the container has no working video decoder

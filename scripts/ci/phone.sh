@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# The phone as a microphone: an emulated phone hears the film through its microphone and sends the lines on.
+# phone.sh <name>. The phone as a microphone: an emulated phone hears the film and sends the lines on.
 set -uo pipefail
-P=com.abdo.livesubs.tv C=com.abdo.livesubs OUT=out/phone
+P=com.abdo.livesubs.tv C=com.abdo.livesubs OUT=out/$1
 mkdir -p $OUT
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
 tap() {   # tap <text on the screen, or a class name>
@@ -25,7 +25,7 @@ adb root; sleep 4; adb wait-for-device
 adb install -r -g release-x86.apk
 adb logcat -G 8M; adb logcat -b all -c
 python3 scripts/ci/receiver.py > $OUT/lines.txt 2>&1 & R=$!
-adb emu avd hostmicon
+adb emu avd hostmicon; adb shell getprop | grep -i "audio" | head -20
 python3 scripts/ci/speak.py clip.mp4 > $OUT/speak.txt 2>&1 & TV=$!
 adb shell am start -W -n $P/$C.MainActivity; sleep 4; shot home
 tap "الهاتف كميكروفون"; sleep 3; shot listen
