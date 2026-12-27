@@ -1,0 +1,5 @@
+Android 11, API 30
+x86_64,x86,arm64-v8a,armeabi-v7a,armeabi
+Current WebView Update Service state
+  Current WebView package (name, version): (com.google.android.webview, 83.0.4103.106)
+MemTotal:        4023556 kB

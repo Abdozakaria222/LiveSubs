@@ -1,0 +1,30 @@
+--------- beginning of main
+12-27 21:02:08.092  7196  7220 I LiveSubs: Google online: opening
+12-27 21:02:08.092  7196  7220 I LiveSubs: built-in translator: loading
+12-27 21:02:15.008  7221  7221 I LiveSubs: Google online: ready
+12-27 21:02:15.014  7196  7220 I LiveSubs: Google online: ready
+12-27 21:02:15.294  7196  7220 I LiveSubs: built-in translator: ready, loaded in 4260 ms, one line takes 324 ms
+12-27 21:02:25.783  7196  7237 I LiveSubs: loaded en in 20020 ms
+12-27 21:02:28.292  7196  7345 I LiveSubs: only 0 ms of speech, language not asked
+12-27 21:02:37.499  7196  7237 I LiveSubs: player: 3822 ms skipped, rtf 4.97
+12-27 21:02:37.501  7196  7237 I LiveSubs: asking for the lighter model, rtf 4.974890516107226
+12-27 21:02:59.387  7196  7236 I LiveSubs: [online 1285 ms, 0 ms after speech] I'm not freaked out by it's => لا أشعر بالخوف من ذلك
+12-27 21:02:59.388  7196  7236 I LiveSubs: player: ready -1966 ms before it is needed
+12-27 21:03:01.685  7196  7236 I LiveSubs: [online 97 ms, 0 ms after speech] All right, fine. => حسنًا، لا بأس
+12-27 21:03:01.685  7196  7236 I LiveSubs: player: ready -1375 ms before it is needed
+12-27 21:03:02.493  7196  7236 I LiveSubs: [online 184 ms, 0 ms after speech] I'm freaked out. => أنا مرعوب
+12-27 21:03:02.501  7196  7236 I LiveSubs: player: ready -1201 ms before it is needed
+12-27 21:03:06.877  7196  7237 I LiveSubs: player: 4515 ms skipped, rtf 2.83
+12-27 21:03:21.480  7196  7236 I LiveSubs: [online 170 ms, 0 ms after speech] Robot's memory synced => تمت مزامنة ذاكرة الروبوت
+12-27 21:03:21.480  7196  7236 I LiveSubs: player: ready -661 ms before it is needed
+12-27 21:03:22.679  7196  7236 I LiveSubs: [online 192 ms, 0 ms after speech] And lock => وقفل
+12-27 21:03:22.680  7196  7236 I LiveSubs: player: ready 879 ms before it is needed
+12-27 21:03:40.905  7196  7236 I LiveSubs: [online 198 ms, 0 ms after speech] This is pretty freaky => هذا أمر غريب للغاية
+12-27 21:03:40.905  7196  7236 I LiveSubs: player: ready -926 ms before it is needed
+12-27 21:04:26.492  7196  7237 I LiveSubs: player: ready -1820 ms before it is needed
+12-27 21:04:28.496  7196  7237 I LiveSubs: player: 3087 ms skipped, rtf 4.29
+12-27 21:04:44.996  7196  7345 I LiveSubs: heard language en
+12-27 21:04:56.287  7196  7237 I LiveSubs: loaded en in 22367 ms
+12-27 21:04:56.289  7196  7237 I LiveSubs: player: 11823 ms skipped, rtf 0.56
+12-27 21:05:10.510  7196  7236 I LiveSubs: [online 1730 ms, 0 ms after speech] Should it you be down there => إذا كنت هناك
+12-27 21:05:10.510  7196  7236 I LiveSubs: player: ready 887 ms before it is needed

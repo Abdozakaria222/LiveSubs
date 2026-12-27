@@ -1,0 +1,41 @@
+--------- beginning of main
+12-27 21:05:34.600  7196  7698 I LiveSubs: Google online: opening
+12-27 21:05:34.600  7196  7698 I LiveSubs: built-in translator: loading
+12-27 21:05:37.888  7221  7221 I LiveSubs: Google online: ready
+12-27 21:05:37.995  7196  7698 I LiveSubs: Google online: ready
+12-27 21:05:42.673  7196  7698 I LiveSubs: built-in translator: ready, loaded in 6194 ms, one line takes 297 ms
+12-27 21:05:52.388  7196  7700 I LiveSubs: loaded en in 18614 ms
+12-27 21:06:05.598  7196  7760 I LiveSubs: heard language fr
+12-27 21:06:14.389  7196  7760 I LiveSubs: heard language fr
+12-27 21:06:14.493  7196  7698 I LiveSubs: Google online: opening
+12-27 21:06:20.995  7221  7221 I LiveSubs: Google online: ready
+12-27 21:06:21.090  7196  7698 I LiveSubs: Google online: ready
+12-27 21:07:16.193  7196  7700 I LiveSubs: loaded fr in 1270 ms
+12-27 21:07:18.390  7196  7760 I LiveSubs: heard language fr
+12-27 21:07:25.083  7196  7699 I LiveSubs: [online 295 ms, 0 ms after speech] les aumônes => الصدقات
+12-27 21:07:25.092  7196  7699 I LiveSubs: player: ready -465 ms before it is needed
+12-27 21:07:26.184  7196  7699 I LiveSubs: [online 85 ms, 0 ms after speech] d'hier ne gagne pas les match d'aujourd'hui => لا تضمن مكاسب الأمس الفوز في مباريات اليوم
+12-27 21:07:26.184  7196  7699 I LiveSubs: player: ready -601 ms before it is needed
+12-27 21:07:27.044  7196  7699 I LiveSubs: [online 95 ms, 0 ms after speech] les hommes d'hier ne gagne pas les match d'aujourd'hui => رجال الأمس لا يفوزون بمباريات اليوم
+12-27 21:07:27.045  7196  7699 I LiveSubs: player: ready 944 ms before it is needed
+12-27 21:07:34.281  7196  7699 I LiveSubs: [online 84 ms, 0 ms after speech] les hommes vont d'hier ne gagne pas les match d'aujourd'hui => الرجال الذين لعبوا بالأمس لا يفوزون بمباريات اليوم
+12-27 21:07:34.282  7196  7699 I LiveSubs: player: ready 598 ms before it is needed
+12-27 21:07:36.388  7196  7699 I LiveSubs: [cache 0 ms, 0 ms after speech] les hommes vont d'hier ne gagne pas les match d'aujourd'hui => الرجال الذين لعبوا بالأمس لا يفوزون بمباريات اليوم
+12-27 21:07:36.388  7196  7699 I LiveSubs: player: ready 2073 ms before it is needed
+12-27 21:07:44.308  7196  7699 I LiveSubs: [online 1135 ms, 0 ms after speech] les hormones d'hier ne gagne pas les match d'aujourd'hui => هرمونات الأمس لا تحسم مباريات اليوم
+12-27 21:07:44.308  7196  7699 I LiveSubs: player: ready 1003 ms before it is needed
+12-27 21:07:45.246  7196  7699 I LiveSubs: [online 123 ms, 0 ms after speech] d'aujourd'hui => اليوم
+12-27 21:07:45.247  7196  7699 I LiveSubs: player: ready 2302 ms before it is needed
+12-27 21:07:45.385  7196  7699 I LiveSubs: [online 138 ms, 0 ms after speech] les hommes vont d'hier ne gagne pas les mains => رجال الأمس لا يفوزون في المواجهات
+12-27 21:07:45.386  7196  7699 I LiveSubs: player: ready 3123 ms before it is needed
+12-27 21:07:46.567  7196  7699 I LiveSubs: [online 84 ms, 0 ms after speech] match d'aujourd'hui => مباراة اليوم
+12-27 21:07:46.567  7196  7699 I LiveSubs: player: ready 4741 ms before it is needed
+12-27 21:07:54.785  7196  7699 I LiveSubs: [cache 0 ms, 0 ms after speech] les hommes vont d'hier ne gagne pas les match d'aujourd'hui => الرجال الذين لعبوا بالأمس لا يفوزون بمباريات اليوم
+12-27 21:07:54.785  7196  7699 I LiveSubs: player: ready 806 ms before it is needed
+12-27 21:07:55.980  7196  7760 I LiveSubs: heard language fr
+12-27 21:07:57.125  7196  7699 I LiveSubs: [cache 0 ms, 0 ms after speech] les hormones d'hier ne gagne pas les match d'aujourd'hui => هرمونات الأمس لا تحسم مباريات اليوم
+12-27 21:07:57.125  7196  7699 I LiveSubs: player: ready 2067 ms before it is needed
+12-27 21:08:04.497  7196  7699 I LiveSubs: [cache 0 ms, 0 ms after speech] les hormones d'hier ne gagne pas les match d'aujourd'hui => هرمونات الأمس لا تحسم مباريات اليوم
+12-27 21:08:04.497  7196  7699 I LiveSubs: player: ready 1814 ms before it is needed
+12-27 21:08:08.682  7196  7699 I LiveSubs: [cache 0 ms, 0 ms after speech] les hormones d'hier ne gagne pas les match d'aujourd'hui => هرمونات الأمس لا تحسم مباريات اليوم
+12-27 21:08:08.683  7196  7699 I LiveSubs: player: ready 1240 ms before it is needed

@@ -1,0 +1,13 @@
+--------- beginning of system
+--------- beginning of main
+--------- beginning of kernel
+12-27 20:59:00.494  4300  4978 I LiveSubs: speed: 2 threads, rtf 0.196
+12-27 20:59:06.790  4300  4978 I LiveSubs: speed: 3 threads, rtf 0.199
+12-27 20:59:06.977  5515  5515 E chromium: [ERROR:filesystem_posix.cc(62)] mkdir /data/user/0/com.abdo.livesubs.tv/cache/WebView/Crashpad: No such file or directory (2)
+12-27 20:59:07.078  4300  5514 I LiveSubs: built-in translator: loading
+12-27 20:59:07.660  5515  5627 I LiveSubs: built-in translator: WebAssembly.instantiate(): Compiling function #74 failed: Invalid opcode (enable with --experimental-wasm-threads) @+21043
+12-27 20:59:07.680  4300  5514 I LiveSubs: built-in translator: WebAssembly.instantiate(): Compiling function #74 failed: Invalid opcode (enable with --experimental-wasm-threads) @+21043
+12-27 20:59:08.057  4300  5514 I LiveSubs: Google online: opening
+12-27 20:59:10.035  5515  5515 I LiveSubs: Google online: ready
+12-27 20:59:10.099  4300  5514 I LiveSubs: Google online: ready
+12-27 20:59:10.473  5515  5515 E chromium: [ERROR:aw_browser_terminator.cc(125)] Renderer process (5569) crash detected (code -1).

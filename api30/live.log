@@ -1,0 +1,41 @@
+--------- beginning of main
+--------- beginning of system
+--------- beginning of kernel
+12-27 20:59:54.499  6060  6094 I LiveSubs: Google online: opening
+12-27 20:59:54.500  6060  6094 I LiveSubs: built-in translator: loading
+12-27 20:59:54.725  6140  6140 I LiveSubs: CHANNEL started
+12-27 20:59:57.687  6095  6095 I LiveSubs: Google online: ready
+12-27 20:59:57.698  6060  6094 I LiveSubs: Google online: ready
+12-27 20:59:59.320  6095  6263 I LiveSubs: built-in translator: WebAssembly.instantiate(): Compiling function #74 failed: Invalid opcode (enable with --experimental-wasm-threads) @+21043
+12-27 20:59:59.382  6060  6094 I LiveSubs: built-in translator: WebAssembly.instantiate(): Compiling function #74 failed: Invalid opcode (enable with --experimental-wasm-threads) @+21043
+12-27 21:00:15.236  6060  6120 I LiveSubs: loaded en in 21530 ms
+12-27 21:00:17.072  6060  6119 I LiveSubs: [online 217 ms, 2151 ms after speech] I freaked out. => لقد شعرت بالذعر
+12-27 21:00:22.359  6060  6119 I LiveSubs: [online 331 ms, 4070 ms after speech] I'm having nightmares that I'm being chased by these giant robotic glob. => أعاني من كوابيس حيث أتعرض للمطاردة من قبل هذه الكائنات الآلية العملاقة
+12-27 21:00:26.593  6060  6302 I LiveSubs: heard language en
+12-27 21:00:31.644  6060  6119 I LiveSubs: [online 217 ms, 3741 ms after speech] Robot's memory synced => تمت مزامنة ذاكرة الروبوت
+12-27 21:00:33.760  6060  6119 I LiveSubs: [online 193 ms, 4080 ms after speech] And lock => وقفل
+12-27 21:00:36.180  6060  6120 I LiveSubs: asking for the lighter model, rtf 1.3509514972215115
+12-27 21:00:41.251  6060  6119 I LiveSubs: [online 102 ms, 2810 ms after speech] This is pretty freaky => هذا أمر غريب للغاية
+12-27 21:01:37.942  6060  6119 I LiveSubs: [online 221 ms, 2040 ms after speech] Shouldn't you be down there => ألا يجب أن تكون هناك؟
+12-27 21:01:50.228  6060  6302 I LiveSubs: only 32 ms of speech, language not asked
+12-27 21:01:50.481  6060  6121 I LiveSubs: source 0 ProjectionSource was in use, loudest 0.5542
+12-27 21:01:50.549  6095  6095 E chromium: [ERROR:aw_browser_terminator.cc(125)] Renderer process (6155) crash detected (code -1).
+12-27 21:01:54.297  6060  6120 I LiveSubs: loaded en in 4026 ms
+12-27 21:01:56.288  6060  6456 I LiveSubs: Google online: opening
+12-27 21:01:56.289  6060  6456 I LiveSubs: built-in translator: loading
+12-27 21:01:56.892  6140  6140 I LiveSubs: CHANNEL started
+12-27 21:01:58.258  6095  6263 I LiveSubs: built-in translator: WebAssembly.instantiate(): Compiling function #74 failed: Invalid opcode (enable with --experimental-wasm-threads) @+21043
+12-27 21:01:58.263  6060  6456 I LiveSubs: built-in translator: WebAssembly.instantiate(): Compiling function #74 failed: Invalid opcode (enable with --experimental-wasm-threads) @+21043
+12-27 21:01:58.413  6095  6095 I LiveSubs: Google online: ready
+12-27 21:01:58.512  6060  6456 I LiveSubs: Google online: ready
+12-27 21:02:04.566  6060  6460 I LiveSubs: loaded en in 8777 ms
+12-27 21:02:06.242  6060  6457 I LiveSubs: [online 259 ms, 1331 ms after speech] To follow our passions. => لنتبع شغفنا
+12-27 21:02:08.246  6060  6544 I LiveSubs: heard language en
+12-27 21:02:08.751  6060  6457 I LiveSubs: [online 59 ms, 681 ms after speech] You have your robotics, and I just want to be awesome in space. => لديكم الروبوتات، وأنا أريد فقط أن أكون رائعًا في الفضاء
+12-27 21:02:13.808  6060  6457 I LiveSubs: [online 83 ms, 1570 ms after speech] Why don't you just admit that you're freaked out by my robot hand? => لماذا لا تعترف ببساطة أنك تشعر بالرعب من يدي الآلية؟
+12-27 21:02:15.033  6060  6457 I LiveSubs: [online 61 ms, 1370 ms after speech] I'm not freaked out by it => لا أشعر بالخوف من ذلك
+12-27 21:02:17.612  6060  6457 I LiveSubs: [phrase 0 ms, 1371 ms after speech] Fine. => حسنًا
+12-27 21:02:21.526  6060  6457 I LiveSubs: [online 154 ms, 1110 ms after speech] I'm freaked out I'm having nightmares that I'm being chased by these giant robotic cloth. => أشعر بالرعب، لدي كوابيس بأنني مطارد من قبل هذه الأقمشة الآلية العملاقة
+12-27 21:02:23.990  6060  6457 I LiveSubs: [online 87 ms, 1200 ms after speech] We're done => انتهينا
+12-27 21:02:31.850  6060  6457 I LiveSubs: [online 104 ms, 1621 ms after speech] Robot's memory synced => تمت مزامنة ذاكرة الروبوت
+12-27 21:02:32.936  6060  6457 I LiveSubs: [online 82 ms, 1510 ms after speech] Locked => مُقفل

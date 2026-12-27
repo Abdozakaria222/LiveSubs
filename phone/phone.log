@@ -1,0 +1,41 @@
+--------- beginning of main
+--------- beginning of system
+--------- beginning of kernel
+12-27 20:59:21.669  4846  5568 I LiveSubs: Google online: opening
+12-27 20:59:21.670  4846  5568 I LiveSubs: built-in translator: loading
+12-27 20:59:22.730  5569  5699 I LiveSubs: built-in translator: WebAssembly.instantiate(): Compiling function #74 failed: Invalid opcode (enable with --experimental-wasm-threads) @+21043
+12-27 20:59:22.797  4846  5568 I LiveSubs: built-in translator: WebAssembly.instantiate(): Compiling function #74 failed: Invalid opcode (enable with --experimental-wasm-threads) @+21043
+12-27 20:59:23.397  5569  5569 I LiveSubs: Google online: ready
+12-27 20:59:23.403  4846  5568 I LiveSubs: Google online: ready
+12-27 20:59:30.405  4846  5597 I LiveSubs: loaded en in 7654 ms
+12-27 20:59:32.594  4846  5777 I LiveSubs: only 2464 ms of speech, language not asked
+12-27 20:59:36.451  4846  5596 I LiveSubs: [online 144 ms, 441 ms after speech] You have your robotics and I just want to be awesome in space. => لديكم الروبوتات، وأنا أريد فقط أن أكون مذهلاً في الفضاء
+12-27 20:59:41.778  4846  5596 I LiveSubs: [online 156 ms, 430 ms after speech] Why don't you just admit that you're freaked out by my robot hand? => لماذا لا تعترف ببساطة أنك تشعر بالرعب من يدي الآلية؟
+12-27 20:59:45.041  4846  5596 I LiveSubs: [online 70 ms, 1161 ms after speech] I'm not freaked out by it's => لا أشعر بالخوف من ذلك
+12-27 20:59:47.457  4846  5596 I LiveSubs: [online 78 ms, 710 ms after speech] Right fine. => حسنًا، ممتاز
+12-27 20:59:48.398  4846  5596 I LiveSubs: [online 75 ms, 660 ms after speech] I'm freaked out. => أنا مرعوب
+12-27 20:59:52.808  4846  5596 I LiveSubs: [online 142 ms, 640 ms after speech] I'm having nightmares that I'm being chased by his dying robotic gloss. => أُعاني من كوابيس حيث يطاردني طلاء أظافره الآلي المحتضر
+12-27 20:59:56.089  4846  5596 I LiveSubs: [online 75 ms, 650 ms after speech] We're done. => انتهينا
+12-27 21:00:05.249  4846  5596 I LiveSubs: [online 143 ms, 1081 ms after speech] Robox memories sink => روبوكس ميموريز ماسنس
+12-27 21:00:06.664  4846  5596 I LiveSubs: [online 78 ms, 1050 ms after speech] And => و
+12-27 21:00:19.159  4846  5596 I LiveSubs: [online 79 ms, 471 ms after speech] This is pretty freaky. => هذا أمر غريب للغاية
+12-27 21:00:36.560  4846  5598 I LiveSubs: source 0 MicSource was in use, loudest 0.4077
+12-27 21:00:45.876  6215  6277 I LiveSubs: Google online: opening
+12-27 21:00:45.877  6215  6277 I LiveSubs: built-in translator: loading
+12-27 21:00:46.429  6278  6376 I LiveSubs: built-in translator: WebAssembly.instantiate(): Compiling function #74 failed: Invalid opcode (enable with --experimental-wasm-threads) @+21043
+12-27 21:00:46.478  6215  6277 I LiveSubs: built-in translator: WebAssembly.instantiate(): Compiling function #74 failed: Invalid opcode (enable with --experimental-wasm-threads) @+21043
+12-27 21:00:47.488  6278  6278 I LiveSubs: Google online: ready
+12-27 21:00:47.557  6215  6277 I LiveSubs: Google online: ready
+12-27 21:00:50.835  6215  6301 I LiveSubs: loaded en in 5139 ms
+12-27 21:00:56.833  6215  6509 I LiveSubs: only 0 ms of speech, language not asked
+12-27 21:01:05.947  6215  6509 I LiveSubs: heard language en
+12-27 21:01:08.206  6215  6300 I LiveSubs: [online 86 ms, 469 ms after speech] You have your robotics and I just want to be awesome in space. => لديكم الروبوتات، وأنا أريد فقط أن أكون مذهلاً في الفضاء
+12-27 21:01:13.955  6215  6300 I LiveSubs: [online 85 ms, 780 ms after speech] Why don't you just admit that you're freaked out by my robot hand? => لماذا لا تعترف ببساطة أنك تشعر بالرعب من يدي الآلية؟
+12-27 21:01:16.843  6215  6300 I LiveSubs: [online 71 ms, 1239 ms after speech] I'm not freaked out, but it's => لستُ خائفاً، لكن الأمر
+12-27 21:01:19.261  6215  6300 I LiveSubs: [online 78 ms, 659 ms after speech] Right, fine. => حسنًا، لا بأس
+12-27 21:01:20.190  6215  6300 I LiveSubs: [online 74 ms, 609 ms after speech] I'm freaked out. => أنا مرعوب
+12-27 21:01:24.577  6215  6300 I LiveSubs: [online 171 ms, 579 ms after speech] I'm having nightmares that I'm being chased by these dying robotic gloss. => أعاني من كوابيس حيث تطاردني هذه الروبوتات اللامعة المحتضرة
+12-27 21:01:27.823  6215  6300 I LiveSubs: [online 69 ms, 389 ms after speech] We're done. => انتهينا
+12-27 21:01:37.003  6215  6300 I LiveSubs: [online 72 ms, 949 ms after speech] Robot's memory sink => مخزن ذاكرة الروبوت
+12-27 21:01:38.441  6215  6300 I LiveSubs: [online 84 ms, 1039 ms after speech] And => و
+12-27 21:01:46.481  6215  6302 I LiveSubs: source 0 MicSource was in use, loudest 0.2339

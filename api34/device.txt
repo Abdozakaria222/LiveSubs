@@ -1,0 +1,5 @@
+Android 14, API 34
+x86_64,arm64-v8a
+Current WebView Update Service state
+  Current WebView package (name, version): (com.google.android.webview, 113.0.5672.136)
+MemTotal:        4016092 kB

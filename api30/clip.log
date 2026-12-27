@@ -1,0 +1,37 @@
+--------- beginning of main
+12-27 21:02:31.850  6060  6457 I LiveSubs: [online 104 ms, 1621 ms after speech] Robot's memory synced => تمت مزامنة ذاكرة الروبوت
+12-27 21:02:32.936  6060  6457 I LiveSubs: [online 82 ms, 1510 ms after speech] Locked => مُقفل
+--------- beginning of kernel
+--------- beginning of system
+12-27 21:02:35.283  6601  6631 I LiveSubs: Google online: opening
+12-27 21:02:35.284  6601  6631 I LiveSubs: built-in translator: loading
+12-27 21:02:36.866  6632  6632 I LiveSubs: Google online: ready
+12-27 21:02:36.921  6632  6745 I LiveSubs: built-in translator: WebAssembly.instantiate(): Compiling function #74 failed: Invalid opcode (enable with --experimental-wasm-threads) @+21043
+12-27 21:02:36.977  6601  6631 I LiveSubs: Google online: ready
+12-27 21:02:36.978  6601  6631 I LiveSubs: built-in translator: WebAssembly.instantiate(): Compiling function #74 failed: Invalid opcode (enable with --experimental-wasm-threads) @+21043
+12-27 21:02:39.522  6601  6655 I LiveSubs: loaded en in 4633 ms
+12-27 21:02:39.773  6601  6762 I LiveSubs: only 0 ms of speech, language not asked
+12-27 21:02:42.102  6601  6654 I LiveSubs: [online 126 ms, 0 ms after speech] Celia, we have to follow our passions. => سيليا، علينا أن نتبع شغفنا
+12-27 21:02:42.102  6601  6654 I LiveSubs: player: ready 2748 ms before it is needed
+12-27 21:02:45.832  6601  6654 I LiveSubs: [online 144 ms, 0 ms after speech] You have your robotics and I just want to be awesome in space. => لديكم الروبوتات، وأنا أريد فقط أن أكون مذهلاً في الفضاء
+12-27 21:02:45.841  6601  6654 I LiveSubs: player: ready 1880 ms before it is needed
+12-27 21:02:49.767  6601  6654 I LiveSubs: [online 88 ms, 0 ms after speech] Why don't you just admit that you're freaked out by my robot hand? => لماذا لا تعترف ببساطة أنك تشعر بالرعب من يدي الآلية؟
+12-27 21:02:49.768  6601  6654 I LiveSubs: player: ready 1233 ms before it is needed
+12-27 21:02:52.081  6601  6654 I LiveSubs: [online 90 ms, 0 ms after speech] I'm not freaked out by it => لا أشعر بالخوف من ذلك
+12-27 21:02:52.081  6601  6654 I LiveSubs: player: ready 2991 ms before it is needed
+12-27 21:02:53.336  6601  6654 I LiveSubs: [phrase 0 ms, 0 ms after speech] Fine. => حسنًا
+12-27 21:02:53.337  6601  6654 I LiveSubs: player: ready 5102 ms before it is needed
+12-27 21:02:54.784  6601  6654 I LiveSubs: [online 115 ms, 0 ms after speech] I'm freaked out. => أنا مرعوب
+12-27 21:02:54.784  6601  6654 I LiveSubs: player: ready 4214 ms before it is needed
+12-27 21:02:58.803  6601  6654 I LiveSubs: [online 155 ms, 0 ms after speech] I'm having nightmares that I'm being chased by his giant robotic cloth. => أُعاني من كوابيس حيث يطاردني قماشه الآلي العملاق
+12-27 21:02:58.804  6601  6654 I LiveSubs: player: ready 978 ms before it is needed
+12-27 21:03:01.164  6601  6654 I LiveSubs: [online 119 ms, 0 ms after speech] We're done => انتهينا
+12-27 21:03:01.164  6601  6654 I LiveSubs: player: ready 3556 ms before it is needed
+12-27 21:03:08.909  6601  6654 I LiveSubs: [online 125 ms, 0 ms after speech] Robot's memory synced => تمت مزامنة ذاكرة الروبوت
+12-27 21:03:08.909  6601  6654 I LiveSubs: player: ready 1452 ms before it is needed
+12-27 21:03:10.075  6601  6654 I LiveSubs: [online 86 ms, 0 ms after speech] Locked => مُقفل
+12-27 21:03:10.075  6601  6654 I LiveSubs: player: ready 3645 ms before it is needed
+12-27 21:03:17.975  6601  6654 I LiveSubs: [online 127 ms, 0 ms after speech] This is pretty freaking => هذا أمرٌ مُرعبٌ للغاية
+12-27 21:03:17.975  6601  6654 I LiveSubs: player: ready 3341 ms before it is needed
+12-27 21:04:14.186  6601  6654 I LiveSubs: [online 147 ms, 0 ms after speech] Should it you be down there => إذا كنت هناك
+12-27 21:04:14.187  6601  6654 I LiveSubs: player: ready 3624 ms before it is needed

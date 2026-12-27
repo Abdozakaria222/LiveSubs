@@ -1,0 +1,65 @@
+LiveSubs 3.0
+Google sdk_gphone64_x86_64 (emu64x) board=goldfish_x86_64 hardware=ranchu
+Android 13 SDK 33  build sdk_gphone64_x86_64-userdebug 13 TE1A.240213.009 12342917 dev-keys
+ABIs x86_64  cores 4  max ?
+RAM 3913 MB, free 2102 MB
+root program: false   overlay allowed: true   projection screen: true
+root in use: false
+web view: com.google.android.webview 109.0.5414.123
+engine: 
+
+== audio inputs and outputs ==
+out type 2  sdk_gphone64_x86_64
+out type 18  sdk_gphone64_x86_64
+in  type 15  sdk_gphone64_x86_64
+in  type 18  sdk_gphone64_x86_64
+in  type 25  sdk_gphone64_x86_64
+in  type 16  sdk_gphone64_x86_64
+
+== television apps ==
+com.abdo.livesubs.tv  3.0  target 34
+com.google.android.overlay.googlewebview  1.0  target 33
+com.abdo.livesubs.tv.test  null  target 34
+com.google.android.webview  109.0.5414.123  target 33
+com.google.android.gms  23.18.18 (190800-535401451)  target 33
+com.google.android.tts  googletts.google-speech-apk_20230123.02_p3.506463867  target 33
+com.android.wallpaper.livepicker  13  target 33
+com.google.android.gms.supervision  0.1.453788429  target 33
+
+== journal ==
+21:00:14.425  speed: 2 threads, rtf 0.303
+21:00:22.948  speed: 3 threads, rtf 0.342
+21:00:23.611  built-in translator: loading
+21:00:25.302  built-in translator: ready, loaded in 1313 ms, one line takes 75 ms
+21:00:25.784  Google online: opening
+21:00:27.707  Google online: ready
+
+== system ==
+-- sound cards
+cat: /proc/asound/cards: Permission denied
+cat: /proc/asound/pcm: Permission denied
+-- devices
+ls: /dev: Permission denied
+-- vendor status
+-- capture tools
+-- audio policy
+/system/etc/audio_effects.conf
+/vendor/etc/a2dp_in_audio_policy_configuration_7_0.xml
+/vendor/etc/audio_effects.xml
+/vendor/etc/audio_policy_configuration.xml
+/vendor/etc/audio_policy_volumes.xml
+/vendor/etc/bluetooth_audio_policy_configuration_7_0.xml
+/vendor/etc/media_codecs_google_audio.xml
+/vendor/etc/primary_audio_policy_configuration.xml
+/vendor/etc/r_submix_audio_policy_configuration.xml
+        <!-- Remote Submix Audio HAL -->
+        <xi:include href="r_submix_audio_policy_configuration.xml"/>
+-- audio libraries
+android.hardware.audio.effect@7.0-impl.so
+android.hardware.audio.legacy@7.1-impl.ranchu.so
+android.hardware.audio@7.1-impl.ranchu.so
+android.hardware.bluetooth.audio@2.1-impl.so
+audio.bluetooth.default.so
+audio.primary.default.so
+audio.r_submix.default.so
+

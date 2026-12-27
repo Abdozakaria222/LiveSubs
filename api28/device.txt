@@ -1,0 +1,5 @@
+Android 9, API 28
+x86_64,x86
+Current WebView Update Service state
+  Current WebView package (name, version): (com.android.chrome, 69.0.3497.100)
+MemTotal:        4042008 kB

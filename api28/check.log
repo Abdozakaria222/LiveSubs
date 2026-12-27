@@ -1,0 +1,10 @@
+--------- beginning of main
+--------- beginning of system
+12-27 20:58:30.938  4904  5012 I LiveSubs: speed: 2 threads, rtf 0.116
+12-27 20:58:34.734  4904  5012 I LiveSubs: speed: 3 threads, rtf 0.156
+12-27 20:58:34.948  4904  5216 I LiveSubs: built-in translator: loading
+12-27 20:58:35.462  5217  5322 I LiveSubs: built-in translator: AsyncCompile: Wasm decoding failed: unexpected section: Code @+16749
+12-27 20:58:35.554  4904  5216 I LiveSubs: built-in translator: AsyncCompile: Wasm decoding failed: unexpected section: Code @+16749
+12-27 20:58:35.926  4904  5216 I LiveSubs: Google online: opening
+12-27 20:58:36.532  5217  5217 I LiveSubs: Google online: ready
+12-27 20:58:36.634  4904  5216 I LiveSubs: Google online: ready

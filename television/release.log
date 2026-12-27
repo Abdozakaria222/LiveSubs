@@ -1,0 +1,22 @@
+--------- beginning of main
+12-27 21:11:31.271 10961 11008 I LiveSubs: Google online: opening
+12-27 21:11:31.274 10961 11008 I LiveSubs: built-in translator: loading
+12-27 21:11:31.416 11037 11037 I LiveSubs: CHANNEL started
+12-27 21:11:35.115 11009 11009 I LiveSubs: Google online: ready
+12-27 21:11:35.215 10961 11008 I LiveSubs: Google online: ready
+12-27 21:11:35.577 10961 11008 I LiveSubs: built-in translator: ready, loaded in 2845 ms, one line takes 167 ms
+12-27 21:11:40.050 10961 11028 I LiveSubs: loaded en in 6739 ms
+12-27 21:11:42.996 10961 11209 I LiveSubs: heard language en
+12-27 21:11:43.891 10961 11027 I LiveSubs: [online 109 ms, 930 ms after speech] You have your robotics and I just want to be awesome in space. => لديكم الروبوتات، وأنا أريد فقط أن أكون مذهلاً في الفضاء
+12-27 21:11:47.755 10961 11027 I LiveSubs: [online 73 ms, 700 ms after speech] Why don't you just admit that you're freaked out by my robot hand? => لماذا لا تعترف ببساطة أنك تشعر بالرعب من يدي الآلية؟
+12-27 21:11:50.423 10961 11027 I LiveSubs: [online 45 ms, 1310 ms after speech] I'm not freaked out by it's => لا أشعر بالخوف من ذلك
+12-27 21:11:51.623 10961 11027 I LiveSubs: [online 75 ms, 700 ms after speech] All right, fine. => حسنًا، لا بأس
+12-27 21:11:52.430 10961 11027 I LiveSubs: [online 73 ms, 650 ms after speech] I'm freaked out. => أنا مرعوب
+12-27 21:11:55.733 10961 11027 I LiveSubs: [online 77 ms, 611 ms after speech] I'm having nightmares that I'm being chased by his dying robotic gloss. => أُعاني من كوابيس حيث يطاردني طلاء أظافره الآلي المحتضر
+12-27 21:11:57.146 10961 11027 I LiveSubs: [online 68 ms, 480 ms after speech] We're done. => انتهينا
+12-27 21:11:58.567 10961 11027 I LiveSubs: [cache 0 ms, 781 ms after speech] We're done. => انتهينا
+12-27 21:12:05.259 10961 11027 I LiveSubs: [online 54 ms, 840 ms after speech] Robots' me synced => تمت مزامنة الروبوتات
+12-27 21:12:06.379 10961 11027 I LiveSubs: [online 98 ms, 1140 ms after speech] And => و
+12-27 21:12:07.708 10961 11027 I LiveSubs: [online 58 ms, 570 ms after speech] Locked. => مُقفل
+12-27 21:12:15.877 10961 11027 I LiveSubs: [online 60 ms, 920 ms after speech] This is pretty freaky => هذا أمر غريب للغاية
+12-27 21:12:28.220 10961 11209 I LiveSubs: only 0 ms of speech, language not asked

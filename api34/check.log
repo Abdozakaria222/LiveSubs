@@ -1,0 +1,39 @@
+--------- beginning of main
+12-27 20:58:51.374  4440  4531 I LiveSubs: speed: 2 threads, rtf 0.413
+12-27 20:58:55.624  4440  4648 I LiveSubs: speed: 2 threads, rtf 0.249
+12-27 20:59:03.134  4440  4648 I LiveSubs: speed: 3 threads, rtf 0.177
+12-27 20:59:03.572  4440  5300 I LiveSubs: built-in translator: loading
+12-27 20:59:06.016  4440  5300 I LiveSubs: built-in translator: ready, loaded in 2023 ms, one line takes 62 ms
+12-27 20:59:06.617  4440  5300 I LiveSubs: Google online: opening
+12-27 20:59:07.531  5301  5301 I LiveSubs: Google online: ready
+12-27 20:59:07.577  4440  5300 I LiveSubs: Google online: ready
+12-27 20:59:07.689  4440  4440 I LiveSubs: translation pages restart
+--------- beginning of crash
+12-27 20:59:40.411  6172  6172 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-27 20:59:40.411  6172  6172 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys'
+12-27 20:59:40.411  6172  6172 F DEBUG   : Revision: '0'
+12-27 20:59:40.411  6172  6172 F DEBUG   : ABI: 'x86_64'
+12-27 20:59:40.411  6172  6172 F DEBUG   : Timestamp: 2026-12-27 20:59:40.392109643+0000
+12-27 20:59:40.411  6172  6172 F DEBUG   : Process uptime: 1s
+12-27 20:59:40.411  6172  6172 F DEBUG   : Cmdline: grep -ihE module name|r_submix|remote /vendor/etc/audio_policy_configuration.xml
+12-27 20:59:40.411  6172  6172 F DEBUG   : pid: 6168, tid: 6168, name: grep  >>> grep <<<
+12-27 20:59:40.411  6172  6172 F DEBUG   : uid: 10193
+12-27 20:59:40.411  6172  6172 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x00007f9d5f41f95c
+12-27 20:59:40.411  6172  6172 F DEBUG   :     rax 000000001ffffffc  rbx 00007f9c2f419430  rcx 00007f9d3f41f960  rdx 00007f9def73d87d
+12-27 20:59:40.411  6172  6172 F DEBUG   :     r8  00000000ffffffe2  r9  00007f9c2f419fe0  r10 00000000ffffffe2  r11 000000000000ffe2
+12-27 20:59:40.411  6172  6172 F DEBUG   :     r12 0000000000000002  r13 00007f9d8f41a570  r14 00007f9def6c108c  r15 0000000000000020
+12-27 20:59:40.411  6172  6172 F DEBUG   :     rdi 000000000000ffe0  rsi 00000000ffffffe2
+12-27 20:59:40.411  6172  6172 F DEBUG   :     rbp 0000000000000002  rsp 00007ffe37fb1700  rip 00007f9def73d8e2
+12-27 20:59:40.411  6172  6172 F DEBUG   : 11 total frames
+12-27 20:59:40.411  6172  6172 F DEBUG   : backtrace:
+12-27 20:59:40.411  6172  6172 F DEBUG   :       #00 pc 00000000000a38e2  /apex/com.android.runtime/lib64/bionic/libc.so (mstep+754) (BuildId: fa337969c798946280caa45e2d71a2e7)
+12-27 20:59:40.411  6172  6172 F DEBUG   :       #01 pc 00000000000a2a40  /apex/com.android.runtime/lib64/bionic/libc.so (mwalk+1344) (BuildId: fa337969c798946280caa45e2d71a2e7)
+12-27 20:59:40.411  6172  6172 F DEBUG   :       #02 pc 00000000000a1d76  /apex/com.android.runtime/lib64/bionic/libc.so (regexec+2806) (BuildId: fa337969c798946280caa45e2d71a2e7)
+12-27 20:59:40.411  6172  6172 F DEBUG   :       #03 pc 0000000000036068  /system/bin/toybox (regexec0+61) (BuildId: 89e7895a5eb9f7e37a6eae8422392fc3)
+12-27 20:59:40.411  6172  6172 F DEBUG   :       #04 pc 0000000000049be8  /system/bin/toybox (do_grep+930) (BuildId: 89e7895a5eb9f7e37a6eae8422392fc3)
+12-27 20:59:40.411  6172  6172 F DEBUG   :       #05 pc 0000000000034af4  /system/bin/toybox (loopfiles_rw+131) (BuildId: 89e7895a5eb9f7e37a6eae8422392fc3)
+12-27 20:59:40.411  6172  6172 F DEBUG   :       #06 pc 000000000004977e  /system/bin/toybox (grep_main+1432) (BuildId: 89e7895a5eb9f7e37a6eae8422392fc3)
+12-27 20:59:40.411  6172  6172 F DEBUG   :       #07 pc 000000000003a3e6  /system/bin/toybox (toy_exec_which+60) (BuildId: 89e7895a5eb9f7e37a6eae8422392fc3)
+12-27 20:59:40.411  6172  6172 F DEBUG   :       #08 pc 0000000000039ce9  /system/bin/toybox (toybox_main+122) (BuildId: 89e7895a5eb9f7e37a6eae8422392fc3)
+12-27 20:59:40.411  6172  6172 F DEBUG   :       #09 pc 000000000003a44a  /system/bin/toybox (main+94) (BuildId: 89e7895a5eb9f7e37a6eae8422392fc3)
+12-27 20:59:40.411  6172  6172 F DEBUG   :       #10 pc 00000000000529ef  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+95) (BuildId: fa337969c798946280caa45e2d71a2e7)

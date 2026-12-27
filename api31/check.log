@@ -1,0 +1,8 @@
+--------- beginning of main
+12-27 20:59:10.021  3714  3884 I LiveSubs: speed: 1 threads, rtf 0.298
+12-27 20:59:19.960  3714  3884 I LiveSubs: speed: 2 threads, rtf 0.304
+12-27 20:59:20.280  3714  4691 I LiveSubs: built-in translator: loading
+12-27 20:59:24.880  3714  4691 I LiveSubs: built-in translator: ready, loaded in 3944 ms, one line takes 395 ms
+12-27 20:59:26.296  3714  4691 I LiveSubs: Google online: opening
+12-27 20:59:28.137  4695  4695 I LiveSubs: Google online: ready
+12-27 20:59:28.246  3714  4691 I LiveSubs: Google online: ready

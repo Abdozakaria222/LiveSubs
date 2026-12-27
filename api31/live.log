@@ -1,0 +1,31 @@
+--------- beginning of main
+12-27 21:00:04.326  6521  6521 I LiveSubs: CHANNEL started
+12-27 21:00:04.534  6458  6490 I LiveSubs: Google online: opening
+12-27 21:00:04.553  6458  6490 I LiveSubs: built-in translator: loading
+12-27 21:00:08.638  6491  6491 I LiveSubs: Google online: ready
+12-27 21:00:08.687  6458  6490 I LiveSubs: Google online: ready
+12-27 21:00:13.443  6458  6490 I LiveSubs: built-in translator: ready, loaded in 6801 ms, one line takes 471 ms
+12-27 21:00:23.585  6458  6509 I LiveSubs: loaded en in 20284 ms
+12-27 21:00:25.628  6458  6508 I LiveSubs: [online 141 ms, 830 ms after speech] I'm freaked out. => أنا مرعوب
+12-27 21:00:30.468  6458  6508 I LiveSubs: [online 268 ms, 2341 ms after speech] I'm having nightmares that I'm being chased by these giant robotic glass => أُعاني من كوابيس حيث أُطارد من قِبل هذه الزجاجيات الآلية العملاقة
+12-27 21:00:33.999  6458  6508 I LiveSubs: [online 117 ms, 2970 ms after speech] We're done. => انتهينا
+12-27 21:00:40.244  6458  6508 I LiveSubs: [online 156 ms, 2020 ms after speech] Robots memories synced => مزامنة ذاكرات الروبوتات
+12-27 21:00:40.942  6458  6508 I LiveSubs: [online 120 ms, 751 ms after speech] Locked. => مُقفل
+12-27 21:00:48.826  6458  6508 I LiveSubs: [online 94 ms, 890 ms after speech] This is pretty freaky => هذا أمر غريب للغاية
+12-27 21:01:10.367  6458  7015 I LiveSubs: only 0 ms of speech, language not asked
+12-27 21:01:23.131  6458  6510 I LiveSubs: source 0 ProjectionSource was in use, loudest 0.5732
+12-27 21:01:29.218  6458  7076 I LiveSubs: Google online: opening
+12-27 21:01:29.218  6458  7076 I LiveSubs: built-in translator: loading
+12-27 21:01:29.651  6521  6521 I LiveSubs: CHANNEL started
+12-27 21:01:30.792  6491  6491 I LiveSubs: Google online: ready
+12-27 21:01:30.898  6458  7076 I LiveSubs: Google online: ready
+12-27 21:01:34.784  6458  7076 I LiveSubs: built-in translator: ready, loaded in 4118 ms, one line takes 415 ms
+12-27 21:01:43.805  6458  7078 I LiveSubs: loaded en in 14994 ms
+12-27 21:01:46.178  6458  7077 I LiveSubs: [online 153 ms, 870 ms after speech] You're freaked out by my robot hand. => أنت مرعوب من يدي الآلية
+12-27 21:01:46.784  6458  7152 I LiveSubs: heard language en
+12-27 21:01:48.473  6458  7077 I LiveSubs: [online 96 ms, 970 ms after speech] I'm not freaked out by it's => لا أشعر بالخوف من ذلك
+12-27 21:01:49.862  6458  7077 I LiveSubs: [online 90 ms, 630 ms after speech] All right, fine. => حسنًا، لا بأس
+12-27 21:01:50.891  6458  7077 I LiveSubs: [online 81 ms, 831 ms after speech] I'm freaked out. => أنا مرعوب
+12-27 21:01:54.333  6458  7077 I LiveSubs: [online 102 ms, 940 ms after speech] I'm having nightmares that I'm being chased by these giant robotic glove. => أعاني من كوابيس حيث أتعرض للمطاردة بواسطة قفازات آلية عملاقة
+12-27 21:01:55.767  6458  7077 I LiveSubs: [online 125 ms, 731 ms after speech] We're done. => انتهينا
+12-27 21:01:56.526  6458  7077 I LiveSubs: [cache 0 ms, 420 ms after speech] We're done. => انتهينا

@@ -1,0 +1,63 @@
+LiveSubs 3.0
+Google sdk_gphone64_x86_64 (emulator64_x86_64_arm64) board=goldfish_x86_64 hardware=ranchu
+Android 12 SDK 31  build sdk_gphone64_x86_64-userdebug 12 SE1A.220826.008 10564458 dev-keys
+ABIs x86_64, arm64-v8a  cores 2  max ?
+RAM 3916 MB, free 2491 MB
+root program: false   overlay allowed: true   projection screen: true
+root in use: false
+web view: com.google.android.webview 91.0.4472.114
+engine: 
+
+== audio inputs and outputs ==
+out type 2  sdk_gphone64_x86_64
+out type 18  sdk_gphone64_x86_64
+in  type 15  sdk_gphone64_x86_64
+in  type 18  sdk_gphone64_x86_64
+in  type 25  sdk_gphone64_x86_64
+in  type 16  sdk_gphone64_x86_64
+
+== television apps ==
+com.abdo.livesubs.tv  3.0  target 34
+com.google.android.overlay.googlewebview  1.0  target 31
+com.abdo.livesubs.tv.test  null  target 34
+com.google.android.webview  91.0.4472.114  target 31
+com.google.android.gms  22.50.14 (190800-499278674)  target 33
+com.google.android.tts  googletts.google-speech-apk_20210729.00_p0.387528199.tnt  target 31
+com.android.wallpaper.livepicker  12  target 31
+
+== journal ==
+20:59:10.022  speed: 1 threads, rtf 0.298
+20:59:19.960  speed: 2 threads, rtf 0.304
+20:59:20.282  built-in translator: loading
+20:59:24.881  built-in translator: ready, loaded in 3944 ms, one line takes 395 ms
+20:59:26.296  Google online: opening
+20:59:28.246  Google online: ready
+
+== system ==
+-- sound cards
+cat: /proc/asound/cards: Permission denied
+cat: /proc/asound/pcm: Permission denied
+-- devices
+ls: /dev: Permission denied
+-- vendor status
+-- capture tools
+-- audio policy
+/system/etc/audio_effects.conf
+/vendor/etc/audio_effects.xml
+/vendor/etc/audio_policy_configuration.xml
+/vendor/etc/audio_policy_volumes.xml
+/vendor/etc/media_codecs_google_audio.xml
+/vendor/etc/primary_audio_policy_configuration.xml
+/vendor/etc/r_submix_audio_policy_configuration.xml
+        <!-- Remote Submix Audio HAL -->
+        <xi:include href="r_submix_audio_policy_configuration.xml"/>
+-- audio libraries
+android.hardware.audio.effect@6.0-impl.so
+android.hardware.audio.legacy@6.0-impl.ranchu.so
+android.hardware.audio@6.0-impl.ranchu.so
+android.hardware.bluetooth.audio@2.1-impl.so
+audio.a2dp.default.so
+audio.hearing_aid.default.so
+audio.primary.default.so
+audio.r_submix.default.so
+

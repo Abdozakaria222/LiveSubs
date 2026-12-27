@@ -1,0 +1,5 @@
+Android 12, API 31
+x86_64,arm64-v8a
+Current WebView Update Service state
+  Current WebView package (name, version): (com.google.android.webview, 91.0.4472.114)
+MemTotal:        4010952 kB

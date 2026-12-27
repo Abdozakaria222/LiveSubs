@@ -1,0 +1,92 @@
+--------- beginning of main
+12-27 21:01:14.780  7530  7530 I LiveSubs: CHANNEL started
+12-27 21:01:18.352  7530  7530 I LiveSubs: CHANNEL started
+12-27 21:01:18.679  7621  7693 I LiveSubs: page: GET nullnull
+12-27 21:01:18.732  7621  7693 I LiveSubs: page: GET livesubs.example/translate/index.html
+12-27 21:01:18.735  7582  7620 I LiveSubs: Google online: opening
+12-27 21:01:18.737  7582  7620 I LiveSubs: built-in translator: loading
+12-27 21:01:18.952  7621  7684 I LiveSubs: page: GET translate.google.com/translate_a/element.js
+12-27 21:01:19.054  7621  7692 I LiveSubs: page: GET livesubs.example/favicon.ico
+12-27 21:01:19.083  7621  7684 I LiveSubs: page: GET livesubs.example/translate/worker.js
+12-27 21:01:19.230  7621  7692 I LiveSubs: page: GET livesubs.example/translate/bergamot.wasm
+12-27 21:01:19.232  7621  7684 I LiveSubs: page: GET livesubs.example/translate/model.bin
+12-27 21:01:19.232  7621  7693 I LiveSubs: page: GET livesubs.example/translate/lex.bin
+12-27 21:01:19.232  7621  7691 I LiveSubs: page: GET livesubs.example/translate/vocab.spm
+12-27 21:01:19.838  7621  7677 I LiveSubs: page: GET www.gstatic.com/_/translate_http/_/ss/k=translate_http.tr.jbBVqqVyQY0.L.B1.O/am=AgAAAAM/d=0/rs=AN8SPfqOxr8lGxx-s2YVuT3pSKxQ9w0LbQ/m=el_main_css
+12-27 21:01:19.839  7621  7677 I LiveSubs: page: GET translate.googleapis.com/_/translate_http/_/js/k=translate_http.tr.en_US.zG1sT-91jaM.O/am=AgAAAAM/d=1/ed=1/rs=AN8SPfpjcjd8mxFw_lzhOQVjbIj0zpaSQA/m=el_main
+12-27 21:01:19.947  7621  7692 I LiveSubs: page: GET translate-pa.googleapis.com/v1/supportedLanguages
+12-27 21:01:19.949  7621  7677 I LiveSubs: page: GET www.gstatic.com/images/branding/productlogos/translate_2026/v1/web-24dp/logo_translate_2026_color_2x_web_24dp.png
+12-27 21:01:19.951  7621  7684 I LiveSubs: page: GET www.gstatic.com/images/branding/googlelogo/1x/googlelogo_color_42x16dp.png
+12-27 21:01:19.977  7621  7691 I LiveSubs: page: GET livesubs.example/favicon.ico
+12-27 21:01:20.392  7621  7692 I LiveSubs: page: GET livesubs.example/translate/bergamot.js
+12-27 21:01:20.595  7621  7692 I LiveSubs: page: GET livesubs.example/
+12-27 21:01:20.608  7621  7684 I LiveSubs: page: GET www.gstatic.com/_/translate_http/_/ss/k=translate_http.tr.jbBVqqVyQY0.L.B1.O/am=AgAAAAM/d=0/rs=AN8SPfqOxr8lGxx-s2YVuT3pSKxQ9w0LbQ/m=el_main_css
+12-27 21:01:20.616  7621  7692 I LiveSubs: page: GET www.gstatic.com/images/branding/googlelogo/1x/googlelogo_color_68x28dp.png
+12-27 21:01:20.618  7621  7692 I LiveSubs: page: GET www.google.com/images/cleardot.gif
+12-27 21:01:20.619  7621  7684 I LiveSubs: page: GET translate.googleapis.com/translate_static/img/loading.gif
+12-27 21:01:20.651  7621  7692 I LiveSubs: page: GET www.gstatic.com/_/translate_http/_/ss/k=translate_http.tr.jbBVqqVyQY0.L.B1.O/am=AgAAAAM/d=0/rs=AN8SPfqOxr8lGxx-s2YVuT3pSKxQ9w0LbQ/m=el_main_css
+12-27 21:01:20.657  7621  7692 I LiveSubs: page: GET www.gstatic.com/_/translate_http/_/ss/k=translate_http.tr.jbBVqqVyQY0.L.B1.O/am=AgAAAAM/d=0/rs=AN8SPfqOxr8lGxx-s2YVuT3pSKxQ9w0LbQ/m=el_main_css
+12-27 21:01:20.658  7621  7692 I LiveSubs: page: GET www.google.com/images/cleardot.gif
+12-27 21:01:20.727  7621  7684 I LiveSubs: page: GET translate.googleapis.com/translate_static/img/te_bk.gif
+12-27 21:01:20.730  7621  7684 I LiveSubs: page: GET translate.googleapis.com/translate_static/img/te_ctrl3.gif
+12-27 21:01:20.809  7621  7684 I LiveSubs: page: OPTIONS translate-pa.googleapis.com/v1/translateHtml
+12-27 21:01:20.838  7621  7684 I LiveSubs: page: POST translate-pa.googleapis.com/v1/translateHtml
+12-27 21:01:20.997  7621  7621 I LiveSubs: Google online: ready
+12-27 21:01:20.999  7621  7749 I LiveSubs: page: left after 1761, network 129, shown after 62 ms, 8 requests, visible
+12-27 21:01:20.999  7582  7620 I LiveSubs: Google online: ready
+12-27 21:01:21.002  7621  7684 I LiveSubs: page: GET translate.google.com/gen204
+12-27 21:01:21.099  7621  7749 I LiveSubs: page: after 2 s: cookie googtrans=/en/ar; googtrans=/en/ar, google _protoConfig,m,TranslateElement, visible, صباح الخير يا صديقي. هذه الرسالة رقم 140845. | translate.google.com/gen204:2370+41
+12-27 21:01:22.085  7582  7620 I LiveSubs: built-in translator: ready, loaded in 2735 ms, one line takes 90 ms
+12-27 21:01:25.103  7621  7749 I LiveSubs: page: after 6 s: cookie googtrans=/en/ar; googtrans=/en/ar, google _protoConfig,m,TranslateElement, visible,  | translate.google.com/gen204:2370+41
+12-27 21:01:26.698  7582  7639 I LiveSubs: loaded en in 8844 ms
+12-27 21:01:30.016  7621  7684 I LiveSubs: page: OPTIONS translate.googleapis.com/element/log
+12-27 21:01:30.632  7621  7692 I LiveSubs: page: POST translate.googleapis.com/element/log
+12-27 21:01:30.814  7621  7692 I LiveSubs: page: POST translate.googleapis.com/element/log
+12-27 21:01:31.053  7621  7692 I LiveSubs: page: POST translate-pa.googleapis.com/v1/translateHtml
+12-27 21:01:31.083  7582  7773 I LiveSubs: heard language en
+12-27 21:01:31.129  7621  7749 I LiveSubs: page: after 12 s: cookie googtrans=/en/ar; googtrans=/en/ar, google _protoConfig,m,TranslateElement, visible, You have your robotics and I just want to be aweso | translate.google.com/gen204:2370+41 translate.googleapis.com/element/log:11374+662 translate.googleapis.com/element/log:12181+22 translate-pa.googleapis.com/v1/translateHtml:12422+40
+12-27 21:01:31.146  7582  7638 I LiveSubs: [online 170 ms, 1340 ms after speech] You have your robotics and I just want to be awesome in space. => لديكم الروبوتات، وأنا أريد فقط أن أكون مذهلاً في الفضاء
+12-27 21:01:31.149  7621  7749 I LiveSubs: page: left after 71, network 40, shown after 56 ms, 4 requests, visible
+12-27 21:01:35.285  7621  7692 I LiveSubs: page: POST translate-pa.googleapis.com/v1/translateHtml
+12-27 21:01:35.363  7621  7749 I LiveSubs: page: left after 339, network 73, shown after 10 ms, 1 requests, visible
+12-27 21:01:35.380  7582  7638 I LiveSubs: [online 461 ms, 1461 ms after speech] Why don't you just admit that you're freaked out by my robot hand? => لماذا لا تعترف ببساطة أنك تشعر بالرعب من يدي الآلية؟
+12-27 21:01:37.243  7621  7692 I LiveSubs: page: POST translate-pa.googleapis.com/v1/translateHtml
+12-27 21:01:37.284  7621  7749 I LiveSubs: page: left after 256, network 38, shown after 4 ms, 1 requests, visible
+12-27 21:01:37.284  7582  7638 I LiveSubs: [online 300 ms, 1241 ms after speech] I'm not freaked out by it's => لا أشعر بالخوف من ذلك
+12-27 21:01:39.105  7621  7692 I LiveSubs: page: POST translate-pa.googleapis.com/v1/translateHtml
+12-27 21:01:39.229  7621  7749 I LiveSubs: page: left after 246, network 54, shown after 74 ms, 1 requests, visible
+12-27 21:01:39.357  7582  7638 I LiveSubs: [online 511 ms, 1470 ms after speech] All right, fine. => حسنًا، لا بأس
+12-27 21:01:39.851  7621  7692 I LiveSubs: page: POST translate-pa.googleapis.com/v1/translateHtml
+12-27 21:01:39.907  7621  7749 I LiveSubs: page: left after 178, network 57, shown after 6 ms, 1 requests, visible
+12-27 21:01:39.907  7582  7638 I LiveSubs: [online 259 ms, 1221 ms after speech] I'm freaked out. => أنا مرعوب
+12-27 21:01:41.054  7621  7692 I LiveSubs: page: POST translate.googleapis.com/element/log
+12-27 21:01:43.327  7621  7692 I LiveSubs: page: POST translate-pa.googleapis.com/v1/translateHtml
+12-27 21:01:43.389  7582  7638 I LiveSubs: [online 176 ms, 1380 ms after speech] I'm having nightmares that I'm being chased by these giant robotic glove. => أعاني من كوابيس حيث أتعرض للمطاردة بواسطة قفازات آلية عملاقة
+12-27 21:01:43.389  7621  7749 I LiveSubs: page: left after 77, network 55, shown after 19 ms, 2 requests, visible
+12-27 21:01:45.323  7621  7692 I LiveSubs: page: POST translate-pa.googleapis.com/v1/translateHtml
+12-27 21:01:45.362  7582  7638 I LiveSubs: [online 211 ms, 660 ms after speech] We're done. => انتهينا
+12-27 21:01:45.362  7621  7749 I LiveSubs: page: left after 166, network 35, shown after 5 ms, 1 requests, visible
+12-27 21:01:45.402  7621  7692 I LiveSubs: page: POST translate.googleapis.com/element/log
+12-27 21:01:52.597  7621  7692 I LiveSubs: page: POST translate-pa.googleapis.com/v1/translateHtml
+12-27 21:01:52.645  7621  7749 I LiveSubs: page: left after 201, network 59, shown after 6 ms, 2 requests, visible
+12-27 21:01:52.645  7582  7638 I LiveSubs: [online 267 ms, 1400 ms after speech] Robot's memories synced => تمت مزامنة ذكريات الروبوت
+12-27 21:01:53.319  7621  7692 I LiveSubs: page: POST translate.googleapis.com/element/log
+12-27 21:01:54.439  7621  7692 I LiveSubs: page: POST translate-pa.googleapis.com/v1/translateHtml
+12-27 21:01:54.474  7621  7749 I LiveSubs: page: left after 202, network 32, shown after 4 ms, 2 requests, visible
+12-27 21:01:54.474  7582  7638 I LiveSubs: [online 239 ms, 1121 ms after speech] And locked => ومغلق
+12-27 21:02:03.781  7621  7692 I LiveSubs: page: POST translate-pa.googleapis.com/v1/translateHtml
+12-27 21:02:03.846  7582  7638 I LiveSubs: [online 588 ms, 2151 ms after speech] This is pretty freaky => هذا أمر غريب للغاية
+12-27 21:02:03.847  7621  7749 I LiveSubs: page: left after 506, network 50, shown after 23 ms, 1 requests, visible
+12-27 21:02:04.441  7621  7692 I LiveSubs: page: POST translate.googleapis.com/element/log
+12-27 21:02:15.633  7582  7773 I LiveSubs: only 0 ms of speech, language not asked
+12-27 21:02:59.013  7582  7638 I LiveSubs: [device 450 ms, 790 ms after speech] You be down there? => هل أنت هناك؟
+12-27 21:02:59.143  7621  7692 I LiveSubs: page: POST translate-pa.googleapis.com/v1/translateHtml
+12-27 21:02:59.246  7621  7749 I LiveSubs: page: left after 562, network 101, shown after 5 ms, 2 requests, visible
+12-27 21:03:09.148  7621  7692 I LiveSubs: page: POST translate.googleapis.com/element/log
+12-27 21:03:24.097  7582  7641 I LiveSubs: source 0 ProjectionSource was in use, loudest 0.5642
+12-27 21:03:27.801  7582  7641 I LiveSubs: source 0 ProjectionSource silent, loudest 0.0000
+12-27 21:03:31.445  7582  7641 I LiveSubs: source 1 MicSource silent, loudest 0.0001
+12-27 21:03:35.522  7582  7641 I LiveSubs: source 0 ProjectionSource silent, loudest 0.0000
+12-27 21:03:39.117  7582  7641 I LiveSubs: source 1 MicSource silent, loudest 0.0001
+12-27 21:03:43.193  7582  7641 I LiveSubs: source 0 ProjectionSource silent, loudest 0.0000
+12-27 21:03:46.792  7582  7641 I LiveSubs: source 1 MicSource silent, loudest 0.0001

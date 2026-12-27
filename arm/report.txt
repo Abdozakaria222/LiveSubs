@@ -1,0 +1,52 @@
+LiveSubs 3.0
+redroid redroid13_arm64_only (redroid_arm64_only) board=unknown hardware=redroid
+Android 13 SDK 33  build redroid_arm64_only-userdebug 13 TQ3A.230805.001.S1 eng.frank.20240527.134411 test-keys
+ABIs arm64-v8a  cores 4  max ?
+RAM 15941 MB, free 14118 MB
+root program: false   overlay allowed: true   projection screen: true
+root in use: false
+web view: com.android.webview 125.0.6422.113
+engine: 
+
+== audio inputs and outputs ==
+out type 2  redroid13_arm64_only
+in  type 15  redroid13_arm64_only
+in  type 25  redroid13_arm64_only
+
+== television apps ==
+com.abdo.livesubs.tv  3.0  target 34
+com.abdo.livesubs.tv.test  null  target 34
+com.android.webview  125.0.6422.113  target 34
+org.chromium.webview_shell  1.0  target 29
+com.android.wallpaper.livepicker  13  target 33
+
+== journal ==
+20:58:14.166  speed: 2 threads, rtf 0.065
+20:58:18.827  speed: 3 threads, rtf 0.103
+20:58:18.968  built-in translator: loading
+20:58:19.690  built-in translator: ready, loaded in 578 ms, one line takes 51 ms
+20:58:20.169  Google online: opening
+20:58:20.530  Google online: ready
+
+== system ==
+-- sound cards
+cat: /proc/asound/cards: No such file or directory
+cat: /proc/asound/pcm: No such file or directory
+-- devices
+-- vendor status
+-- capture tools
+-- audio policy
+/system/etc/audio_effects.conf
+/vendor/etc/audio_effects.xml
+/vendor/etc/audio_policy_configuration.xml
+/vendor/etc/audio_policy_volumes.xml
+/vendor/etc/primary_audio_policy_configuration.xml
+/vendor/etc/r_submix_audio_policy_configuration.xml
+        <!-- Remote Submix Audio HAL -->
+        <xi:include href="r_submix_audio_policy_configuration.xml"/>
+-- audio libraries
+android.hardware.audio.effect@7.0-impl.so
+android.hardware.audio@7.0-impl.so
+audio.primary.default.so
+audio.r_submix.default.so
+

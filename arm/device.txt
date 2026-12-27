@@ -1,0 +1,5 @@
+Android 13, API 33
+arm64-v8a
+Current WebView Update Service state
+  Current WebView package (name, version): (com.android.webview, 125.0.6422.113)
+MemTotal:       16324080 kB

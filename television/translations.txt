@@ -1,0 +1,302 @@
+I told you a thousand times not to open that door, but you never listen.
+  raw   أخبرتك ألف مرة ألا تفتح ذلك الباب، لكنك لا تستمع أبداً.
+  plain I told you a thousand times not to open that door, but you never listen.
+  shown أخبرتك ألف مرة ألا تفتح ذلك الباب، لكنك لا تستمع أبداً
+
+You've got to be kidding me!
+  raw   يجب أن تمزح معي!
+  plain (ready line)
+  shown لا بد أنك تمزح!
+
+He kicked the bucket last winter.
+  raw   لقد ركل الدلو في الشتاء الماضي
+  plain He died last winter.
+  shown توفي في الشتاء الماضي
+
+Don't freak out, but there's a guy behind you with a gun.
+  raw   لا تفزع، ولكن هناك رجل خلفك مع بندقية.
+  plain Don't freak out, but there's a guy behind you with a gun.
+  shown لا تفزع، ولكن هناك رجل خلفك مع بندقية
+
+We need to get out of here before the cops show up.
+  raw   يجب أن نخرج من هنا قبل أن تظهر الشرطة
+  plain We need to get out of here before the police show up.
+  shown يجب أن نخرج من هنا قبل أن تظهر الشرطة
+
+She's been giving me the cold shoulder all week.
+  raw   لقد كانت تعطيني الكتف البارد طوال الأسبوع
+  plain She's been ignoring me all week.
+  shown لقد كانت تتجاهلني طوال الأسبوع
+
+I'm gonna make him pay for what he did to my family.
+  raw   سأجعله يدفع ثمن ما فعله بعائلتي
+  plain I'm going to make him pay for what he did to my family.
+  shown سأجعله يدفع ثمن ما فعله لعائلتي
+
+You think you can just walk in here and take whatever you want?
+  raw   هل تعتقد أنه يمكنك الدخول إلى هنا وأخذ ما تريد؟
+  plain You think you can just walk in here and take whatever you want?
+  shown هل تعتقد أنه يمكنك الدخول إلى هنا وأخذ ما تريد؟
+
+Look, I don't give a damn about your money.
+  raw   انظر، أنا لا أهتم بأموالك
+  plain I don't care about your money.
+  shown أنا لا أهتم بأموالك
+
+What the hell were you thinking?
+  raw   بماذا كنت تفكر بحق الجحيم؟
+  plain What the hell were you thinking?
+  shown بماذا كنت تفكر بحق الجحيم؟
+
+If anything happens to her, I will never forgive you.
+  raw   إذا حدث أي شيء لها، لن أسامحك أبداً
+  plain If anything happens to her, I will never forgive you.
+  shown إذا حدث أي شيء لها، لن أسامحك أبداً
+
+He's a pain in the neck, but he's the best detective we have.
+  raw   إنه ألم في الرقبة، لكنه أفضل محقق لدينا.
+  plain He's very annoying, but he's the best detective we have.
+  shown إنه مزعج جداً، لكنه أفضل محقق لدينا
+
+We ran out of time. The bomb is going to explode.
+  raw   لقد نفد الوقت. القنبلة ستنفجر
+  plain We ran out of time. The bomb is going to explode.
+  shown لقد نفد الوقت. القنبلة ستنفجر
+
+That's not what I meant, and you know it.
+  raw   هذا ليس ما قصدته، وأنت تعرف ذلك.
+  plain That's not what I meant, and you know it.
+  shown هذا ليس ما قصدته، وأنت تعرف ذلك
+
+I've been working on this case for three years.
+  raw   لقد كنت أعمل على هذه القضية لمدة ثلاث سنوات
+  plain I've been working on this case for three years.
+  shown لقد كنت أعمل على هذه القضية لمدة ثلاث سنوات
+
+Stop beating around the bush and tell me the truth.
+  raw   توقف عن الضرب حول الأدغال وأخبرني الحقيقة
+  plain Stop avoiding the subject and tell me the truth.
+  shown توقف عن تجنب الموضوع وأخبرني الحقيقة
+
+Are you out of your mind? They will kill you.
+  raw   هل خرجت عن عقلك؟ سوف يقتلونك.
+  plain Are you crazy? They will kill you.
+  shown هل أنت مجنون؟ سوف يقتلونك
+
+She stood me up again last night.
+  raw   لقد وقفت معي مرة أخرى الليلة الماضية
+  plain She failed to meet me again last night.
+  shown لقد فشلت في مقابلتي مرة أخرى الليلة الماضية
+
+It's gonna be a long night, boys.
+  raw   ستكون ليلة طويلة يا أولاد
+  plain It's going to be a long night, boys.
+  shown ستكون ليلة طويلة يا أولاد
+
+You let me down when I needed you the most.
+  raw   لقد خذلتني عندما كنت في أمس الحاجة إليك
+  plain You let me down when I needed you the most.
+  shown لقد خذلتني عندما كنت في أمس الحاجة إليك
+
+Where were you on the night of the murder?
+  raw   أين كنت ليلة الجريمة؟
+  plain Where were you on the night of the murder?
+  shown أين كنت ليلة الجريمة؟
+
+The deal is off. Tell your boss I'm not interested.
+  raw   الصفقة مُتّبَعة. أخبر رئيسك أنني لست مهتماً
+  plain The deal is cancelled. Tell your boss I'm not interested.
+  shown الصفقة ملغاة. أخبر رئيسك أنني لست مهتماً
+
+I can't take this anymore.
+  raw   لا أستطيع تحمل هذا بعد الآن
+  plain I can't take this anymore.
+  shown لا أستطيع تحمل هذا بعد الآن
+
+Take care of your little brother while I'm gone.
+  raw   اعتني بأخيك الصغير بينما أنا رحل
+  plain Take care of your little brother while I am away.
+  shown اعتني بأخيك الصغير بينما أنا بعيد
+
+Come on, pick up the phone!
+  raw   هيا، التقط الهاتف!
+  plain Come on, answer the phone!
+  shown هيا، أجب على الهاتف!
+
+They set me up. I didn't kill anyone.
+  raw   لقد أقاموا بي. أنا لم أقتل أحداً
+  plain They tricked me. I didn't kill anyone.
+  shown لقد خدعوني. أنا لم أقتل أحداً
+
+Your Honor, the witness is lying.
+  raw   حضرة القاضي، الشاهد يكذب
+  plain Your Honor, the witness is lying.
+  shown حضرة القاضي، الشاهد يكذب
+
+How long have you two been seeing each other?
+  raw   منذ متى وأنتما تواعدان بعضكما البعض؟
+  plain How long have you two been seeing each other?
+  shown منذ متى وأنتما تواعدان بعضكما البعض؟
+
+I'd rather die than work for you.
+  raw   أفضّل الموت على أن أعمل لديك
+  plain I'd rather die than work for you.
+  shown أفضّل الموت على أن أعمل لديك
+
+Hang on, I think someone is following us.
+  raw   انتظر، أعتقد أن هناك من يتبعنا.
+  plain Hang on, I think someone is following us.
+  shown انتظر، أعتقد أن هناك من يتبعنا
+
+We've got company.
+  raw   لدينا شركة.
+  plain (ready line)
+  shown لسنا وحدنا
+
+Get your hands off me or I'll call the police.
+  raw   أبعد يديك عني وإلا سأتصل بالشرطة
+  plain Get your hands off me or I'll call the police.
+  shown أبعد يديك عني وإلا سأتصل بالشرطة
+
+He got away with murder.
+  raw   لقد أفلت من جريمة قتل
+  plain He got away with murder.
+  shown لقد أفلت من جريمة قتل
+
+I'm fed up with your excuses.
+  raw   لقد سئمت من أعذارك
+  plain I'm fed up with your excuses.
+  shown لقد سئمت من أعذارك
+
+Let's call it a day. We'll start again tomorrow morning.
+  raw   دعنا نسميها يوماً. سنبدأ من جديد صباح الغد
+  plain Let's stop working for today. We'll start again tomorrow morning.
+  shown دعنا نتوقف عن العمل لهذا اليوم. سنبدأ من جديد صباح الغد
+
+The doctor said she will be fine, but she needs to rest.
+  raw   وقالت الطبيبة إنها ستكون بخير، لكنها تحتاج إلى الراحة.
+  plain The doctor said she will be fine, but she needs to rest.
+  shown وقالت الطبيبة إنها ستكون بخير، لكنها تحتاج إلى الراحة
+
+You look like you've seen a ghost.
+  raw   تبدو وكأنك رأيت شبحاً
+  plain You look like you've seen a ghost.
+  shown تبدو وكأنك رأيت شبحاً
+
+I owe you one.
+  raw   أنا مدين لك بواحدة
+  plain (ready line)
+  shown أنا مدين لك بمعروف
+
+What's in it for me?
+  raw   ماذا في ذلك بالنسبة لي؟
+  plain (ready line)
+  shown وما الذي سأستفيده؟
+
+It serves him right.
+  raw   إنه يخدمه بشكل صحيح.
+  plain (ready line)
+  shown إنه يستحق ذلك
+
+Long story short, we lost the money.
+  raw   قصة قصيرة طويلة، فقدنا المال.
+  plain In short, we lost the money.
+  shown باختصار، خسرنا المال
+
+There's something you should know about your father.
+  raw   هناك شيء يجب أن تعرفه عن والدك
+  plain There's something you should know about your father.
+  shown هناك شيء يجب أن تعرفه عن والدك
+
+Did you hear that? It came from the basement.
+  raw   هل سمعت ذلك؟ جاء من الطابق السفلي.
+  plain Did you hear that? It came from the basement.
+  shown هل سمعت ذلك؟ جاء من الطابق السفلي
+
+I swear I had nothing to do with it.
+  raw   أقسم أنه لم يكن لي علاقة بذلك.
+  plain I swear I had nothing to do with it.
+  shown أقسم أنه لم يكن لي علاقة بذلك
+
+Break it up, you two!
+  raw   انفصلا، أنتما الاثنان!
+  plain (ready line)
+  shown كفى شجارًا!
+
+We'll cross that bridge when we come to it.
+  raw   سنعبر ذلك الجسر عندما نأتي إليه
+  plain We'll deal with that problem when it happens.
+  shown سنتعامل مع هذه المشكلة عندما تحدث
+
+My car broke down in the middle of nowhere.
+  raw   تعطلت سيارتي في منتصف اللامكان.
+  plain My car broke down in a remote place.
+  shown تعطلت سيارتي في مكان بعيد
+
+I'm on your side, whether you like it or not.
+  raw   أنا في جانبك، سواء أحببت ذلك أم لا.
+  plain I'm on your side, whether you like it or not.
+  shown أنا في جانبك، سواء أحببت ذلك أم لا
+
+You're the one who started this war.
+  raw   أنت من بدأ هذه الحرب
+  plain You're the one who started this war.
+  shown أنت من بدأ هذه الحرب
+
+Tell her I love her.
+  raw   أخبرها أنني أحبها
+  plain Tell her I love her.
+  shown أخبرها أنني أحبها
+
+Nobody leaves this room until I say so.
+  raw   لا أحد يغادر هذه الغرفة حتى أقول ذلك.
+  plain Nobody leaves this room until I say so.
+  shown لا أحد يغادر هذه الغرفة حتى أقول ذلك
+
+He turned himself in this morning.
+  raw   لقد سلم نفسه هذا الصباح
+  plain He turned himself in this morning.
+  shown لقد سلم نفسه هذا الصباح
+
+Can you keep a secret?
+  raw   هل يمكنك أن تخفي سراً؟
+  plain Can you keep a secret?
+  shown هل يمكنك أن تخفي سراً؟
+
+I should have listened to you.
+  raw   كان يجب أن أستمع إليك
+  plain I should have listened to you.
+  shown كان يجب أن أستمع إليك
+
+The storm is getting closer. We must reach the harbor before dark.
+  raw   العاصفة تقترب أكثر. يجب أن نصل إلى الميناء قبل حلول الظلام
+  plain The storm is getting closer. We must reach the harbor before dark.
+  shown العاصفة تقترب أكثر. يجب أن نصل إلى الميناء قبل حلول الظلام
+
+He's got a gun!
+  raw   لديه سلاح!
+  plain (ready line)
+  shown معه مسدس!
+
+You have no idea what you're dealing with.
+  raw   ليس لديك أدنى فكرة عما تتعامل معه
+  plain You have no idea what you're dealing with.
+  shown ليس لديك أدنى فكرة عما تتعامل معه
+
+Do me a favor and shut the door on your way out.
+  raw   اسدي لي معروفاً وأغلق الباب في طريقك للخروج
+  plain Do me a favor and shut the door on your way out.
+  shown اسدي لي معروفاً وأغلق الباب في طريقك للخروج
+
+It's now or never.
+  raw   إنه الآن أو أبداً
+  plain (ready line)
+  shown إما الآن أو أبدًا
+
+I'm just doing my job.
+  raw   أنا أقوم بعملي فحسب
+  plain I'm just doing my job.
+  shown أنا أقوم بعملي فحسب
+
+average 24670 us per line
+fr ready after 7195 ms: أنا لا أعرف أين هو، لكنني سأجدها.

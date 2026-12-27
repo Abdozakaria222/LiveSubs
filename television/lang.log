@@ -1,0 +1,174 @@
+--------- beginning of main
+12-27 21:03:49.930  8187  8277 I LiveSubs: page: GET livesubs.example/translate/index.html
+12-27 21:03:49.989  8215  8215 I LiveSubs: CHANNEL started
+12-27 21:03:49.990  8187  8273 I LiveSubs: page: GET nullnull
+12-27 21:03:50.033  8150  8185 I LiveSubs: Google online: opening
+12-27 21:03:50.034  8150  8185 I LiveSubs: built-in translator: loading
+12-27 21:03:50.540  8187  8274 I LiveSubs: page: GET translate.google.com/translate_a/element.js
+12-27 21:03:50.614  8187  8273 I LiveSubs: page: GET livesubs.example/translate/worker.js
+12-27 21:03:50.626  8187  8274 I LiveSubs: page: GET livesubs.example/favicon.ico
+12-27 21:03:50.702  8187  8274 I LiveSubs: page: GET livesubs.example/translate/bergamot.wasm
+12-27 21:03:50.720  8187  8266 I LiveSubs: page: GET livesubs.example/translate/model.bin
+12-27 21:03:50.721  8187  8266 I LiveSubs: page: GET livesubs.example/translate/lex.bin
+12-27 21:03:50.723  8187  8267 I LiveSubs: page: GET livesubs.example/translate/vocab.spm
+12-27 21:03:51.192  8187  8267 I LiveSubs: page: GET www.gstatic.com/_/translate_http/_/ss/k=translate_http.tr.jbBVqqVyQY0.L.B1.O/am=AgAAAAM/d=0/rs=AN8SPfqOxr8lGxx-s2YVuT3pSKxQ9w0LbQ/m=el_main_css
+12-27 21:03:51.194  8187  8274 I LiveSubs: page: GET translate.googleapis.com/_/translate_http/_/js/k=translate_http.tr.en_US.zG1sT-91jaM.O/am=AgAAAAM/d=1/ed=1/rs=AN8SPfpjcjd8mxFw_lzhOQVjbIj0zpaSQA/m=el_main
+12-27 21:03:51.444  8187  8273 I LiveSubs: page: GET translate-pa.googleapis.com/v1/supportedLanguages
+12-27 21:03:51.447  8187  8273 I LiveSubs: page: GET www.gstatic.com/images/branding/productlogos/translate_2026/v1/web-24dp/logo_translate_2026_color_2x_web_24dp.png
+12-27 21:03:51.448  8187  8277 I LiveSubs: page: GET www.gstatic.com/images/branding/googlelogo/1x/googlelogo_color_42x16dp.png
+12-27 21:03:51.470  8187  8277 I LiveSubs: page: GET livesubs.example/favicon.ico
+12-27 21:03:52.019  8364  8364 I LiveSubs: CHANNEL started
+12-27 21:03:52.302  8187  8273 I LiveSubs: page: GET livesubs.example/
+12-27 21:03:52.326  8187  8273 I LiveSubs: page: GET www.gstatic.com/_/translate_http/_/ss/k=translate_http.tr.jbBVqqVyQY0.L.B1.O/am=AgAAAAM/d=0/rs=AN8SPfqOxr8lGxx-s2YVuT3pSKxQ9w0LbQ/m=el_main_css
+12-27 21:03:52.339  8187  8274 I LiveSubs: page: GET www.gstatic.com/images/branding/googlelogo/1x/googlelogo_color_68x28dp.png
+12-27 21:03:52.348  8187  8267 I LiveSubs: page: GET www.google.com/images/cleardot.gif
+12-27 21:03:52.364  8187  8267 I LiveSubs: page: GET translate.googleapis.com/translate_static/img/loading.gif
+12-27 21:03:52.422  8187  8274 I LiveSubs: page: GET www.gstatic.com/_/translate_http/_/ss/k=translate_http.tr.jbBVqqVyQY0.L.B1.O/am=AgAAAAM/d=0/rs=AN8SPfqOxr8lGxx-s2YVuT3pSKxQ9w0LbQ/m=el_main_css
+12-27 21:03:52.446  8187  8274 I LiveSubs: page: GET www.google.com/images/cleardot.gif
+12-27 21:03:52.488  8187  8274 I LiveSubs: page: GET www.gstatic.com/_/translate_http/_/ss/k=translate_http.tr.jbBVqqVyQY0.L.B1.O/am=AgAAAAM/d=0/rs=AN8SPfqOxr8lGxx-s2YVuT3pSKxQ9w0LbQ/m=el_main_css
+12-27 21:03:52.492  8187  8274 I LiveSubs: page: GET livesubs.example/translate/bergamot.js
+12-27 21:03:52.699  8187  8274 I LiveSubs: page: GET translate.googleapis.com/translate_static/img/te_bk.gif
+12-27 21:03:52.700  8187  8274 I LiveSubs: page: GET translate.googleapis.com/translate_static/img/te_ctrl3.gif
+12-27 21:03:52.850  8187  8406 I LiveSubs: page: after 2 s: cookie googtrans=/en/ar; googtrans=/en/ar, google _protoConfig,m,TranslateElement, visible, Good morning, my friend. This is message number 29 | translate.google.com/translate_a/element.js:561+603 www.gstatic.com/_/translate_http:1175+53 translate.googleapis.com/_/translate_http:1176+60 translate-pa.googleapis.com/v1/supportedLanguages:1463+757 www.gstatic.com/images/branding:1466+23 www.gstatic.com/images/branding:1466+23 livesubs.example/favicon.ico:1491+28
+12-27 21:03:52.868  8187  8274 I LiveSubs: page: OPTIONS translate-pa.googleapis.com/v1/translateHtml
+12-27 21:03:52.975  8187  8274 I LiveSubs: page: POST translate-pa.googleapis.com/v1/translateHtml
+12-27 21:03:53.094  8187  8187 I LiveSubs: Google online: ready
+12-27 21:03:53.110  8187  8406 I LiveSubs: page: left after 2241, network 209, shown after 24 ms, 8 requests, visible
+12-27 21:03:53.132  8187  8274 I LiveSubs: page: GET translate.google.com/gen204
+12-27 21:03:53.217  8150  8185 I LiveSubs: Google online: ready
+12-27 21:03:54.430  8150  8185 I LiveSubs: built-in translator: ready, loaded in 3550 ms, one line takes 107 ms
+12-27 21:03:56.871  8187  8406 I LiveSubs: page: after 6 s: cookie googtrans=/en/ar; googtrans=/en/ar, google _protoConfig,m,TranslateElement, visible,  | translate.google.com/gen204:3141+117
+12-27 21:03:57.805  8150  8206 I LiveSubs: loaded en in 8725 ms
+12-27 21:04:00.828  8150  8421 I LiveSubs: heard language fr
+12-27 21:04:01.448  8187  8274 I LiveSubs: page: OPTIONS translate.googleapis.com/element/log
+12-27 21:04:02.021  8187  8274 I LiveSubs: page: POST translate.googleapis.com/element/log
+12-27 21:04:02.795  8187  8406 I LiveSubs: page: after 12 s: cookie googtrans=/en/ar; googtrans=/en/ar, google _protoConfig,m,TranslateElement, visible,  | translate.google.com/gen204:3141+117 translate.googleapis.com/element/log:11468+596
+12-27 21:04:02.884  8187  8274 I LiveSubs: page: POST translate.googleapis.com/element/log
+12-27 21:04:05.546  8150  8421 I LiveSubs: heard language fr
+12-27 21:04:05.612  8187  8274 I LiveSubs: page: GET nullnull
+12-27 21:04:05.701  8150  8185 I LiveSubs: Google online: opening
+12-27 21:04:05.732  8187  8274 I LiveSubs: page: GET translate.google.com/translate_a/element.js
+12-27 21:04:05.784  8187  8270 I LiveSubs: page: GET www.gstatic.com/_/translate_http/_/ss/k=translate_http.tr.jbBVqqVyQY0.L.B1.O/am=AgAAAAM/d=0/rs=AN8SPfqOxr8lGxx-s2YVuT3pSKxQ9w0LbQ/m=el_main_css
+12-27 21:04:05.784  8187  8274 I LiveSubs: page: GET translate.googleapis.com/_/translate_http/_/js/k=translate_http.tr.en_US.zG1sT-91jaM.O/am=AgAAAAM/d=1/ed=1/rs=AN8SPfpjcjd8mxFw_lzhOQVjbIj0zpaSQA/m=el_main
+12-27 21:04:05.834  8187  8274 I LiveSubs: page: GET translate-pa.googleapis.com/v1/supportedLanguages
+12-27 21:04:05.839  8187  8270 I LiveSubs: page: GET www.gstatic.com/images/branding/productlogos/translate_2026/v1/web-24dp/logo_translate_2026_color_2x_web_24dp.png
+12-27 21:04:05.840  8187  8270 I LiveSubs: page: GET www.gstatic.com/images/branding/googlelogo/1x/googlelogo_color_42x16dp.png
+12-27 21:04:05.860  8187  8270 I LiveSubs: page: GET livesubs.example/favicon.ico
+12-27 21:04:05.884  8187  8270 I LiveSubs: page: GET livesubs.example/
+12-27 21:04:05.910  8187  8270 I LiveSubs: page: GET www.gstatic.com/_/translate_http/_/ss/k=translate_http.tr.jbBVqqVyQY0.L.B1.O/am=AgAAAAM/d=0/rs=AN8SPfqOxr8lGxx-s2YVuT3pSKxQ9w0LbQ/m=el_main_css
+12-27 21:04:05.910  8187  8274 I LiveSubs: page: GET www.gstatic.com/images/branding/googlelogo/1x/googlelogo_color_68x28dp.png
+12-27 21:04:05.912  8187  8267 I LiveSubs: page: GET www.google.com/images/cleardot.gif
+12-27 21:04:05.912  8187  8273 I LiveSubs: page: GET translate.googleapis.com/translate_static/img/loading.gif
+12-27 21:04:05.934  8187  8266 I LiveSubs: page: GET www.gstatic.com/_/translate_http/_/ss/k=translate_http.tr.jbBVqqVyQY0.L.B1.O/am=AgAAAAM/d=0/rs=AN8SPfqOxr8lGxx-s2YVuT3pSKxQ9w0LbQ/m=el_main_css
+12-27 21:04:05.942  8187  8266 I LiveSubs: page: GET www.gstatic.com/_/translate_http/_/ss/k=translate_http.tr.jbBVqqVyQY0.L.B1.O/am=AgAAAAM/d=0/rs=AN8SPfqOxr8lGxx-s2YVuT3pSKxQ9w0LbQ/m=el_main_css
+12-27 21:04:05.942  8187  8273 I LiveSubs: page: GET www.google.com/images/cleardot.gif
+12-27 21:04:05.960  8187  8273 I LiveSubs: page: GET translate.googleapis.com/translate_static/img/te_bk.gif
+12-27 21:04:05.962  8187  8273 I LiveSubs: page: GET translate.googleapis.com/translate_static/img/te_ctrl3.gif
+12-27 21:04:05.996  8187  8273 I LiveSubs: page: POST translate-pa.googleapis.com/v1/translateHtml
+12-27 21:04:06.198  8187  8187 I LiveSubs: Google online: ready
+12-27 21:04:06.200  8187  8406 I LiveSubs: page: left after 241, network 176, shown after 32 ms, 8 requests, visible
+12-27 21:04:06.205  8187  8273 I LiveSubs: page: GET translate.google.com/gen204
+12-27 21:04:06.305  8150  8185 I LiveSubs: Google online: ready
+12-27 21:04:07.811  8187  8406 I LiveSubs: page: after 2 s: cookie googtrans=/fr/ar; googtrans=/fr/ar, google _protoConfig,m,TranslateElement, visible, صباح الخير يا صديقي. هذه الرسالة رقم 308433. | translate.google.com/gen204:616+35
+12-27 21:04:11.794  8187  8406 I LiveSubs: page: after 6 s: cookie googtrans=/fr/ar; googtrans=/fr/ar, google _protoConfig,m,TranslateElement, visible,  | translate.google.com/gen204:616+35
+12-27 21:04:13.734  8150  8206 I LiveSubs: loaded fr in 915 ms
+12-27 21:04:14.953  8187  8273 I LiveSubs: page: POST translate-pa.googleapis.com/v1/translateHtml
+12-27 21:04:15.001  8150  8205 I LiveSubs: [online 238 ms, 1480 ms after speech] aujourd'hui => اليوم
+12-27 21:04:15.002  8187  8406 I LiveSubs: page: left after 183, network 41, shown after 9 ms, 2 requests, visible
+12-27 21:04:15.836  8187  8273 I LiveSubs: page: POST translate.googleapis.com/element/log
+12-27 21:04:15.994  8187  8273 I LiveSubs: page: POST translate.googleapis.com/element/log
+12-27 21:04:17.797  8187  8406 I LiveSubs: page: after 12 s: cookie googtrans=/fr/ar; googtrans=/fr/ar, google _protoConfig,m,TranslateElement, visible,  | translate.googleapis.com/element/log:10249+30 translate.googleapis.com/element/log:10406+33
+12-27 21:04:18.039  8187  8273 I LiveSubs: page: POST translate-pa.googleapis.com/v1/translateHtml
+12-27 21:04:18.077  8187  8406 I LiveSubs: page: left after 19, network 35, shown after 5 ms, 3 requests, visible
+12-27 21:04:18.077  8150  8205 I LiveSubs: [online 63 ms, 980 ms after speech] les hommes vont d'hier ne gagne pas les match d'aujourd'hui => الرجال الذين لعبوا بالأمس لا يفوزون بمباريات اليوم
+12-27 21:04:21.619  8150  8205 I LiveSubs: [cache 1 ms, 930 ms after speech] les hommes vont d'hier ne gagne pas les match d'aujourd'hui => الرجال الذين لعبوا بالأمس لا يفوزون بمباريات اليوم
+12-27 21:04:25.395  8187  8273 I LiveSubs: page: POST translate-pa.googleapis.com/v1/translateHtml
+12-27 21:04:25.438  8187  8406 I LiveSubs: page: left after 191, network 41, shown after 6 ms, 1 requests, visible
+12-27 21:04:25.438  8150  8205 I LiveSubs: [online 244 ms, 1130 ms after speech] les hommes d'hier ne gagne pas les match d'aujourd'hui => رجال الأمس لا يفوزون بمباريات اليوم
+12-27 21:04:27.787  8150  8421 I LiveSubs: heard language fr
+12-27 21:04:28.040  8187  8273 I LiveSubs: page: POST translate.googleapis.com/element/log
+12-27 21:04:28.777  8150  8205 I LiveSubs: [cache 0 ms, 880 ms after speech] les hommes vont d'hier ne gagne pas les match d'aujourd'hui => الرجال الذين لعبوا بالأمس لا يفوزون بمباريات اليوم
+12-27 21:04:32.832  8187  8273 I LiveSubs: page: POST translate-pa.googleapis.com/v1/translateHtml
+12-27 21:04:32.887  8187  8406 I LiveSubs: page: left after 396, network 55, shown after 7 ms, 2 requests, visible
+12-27 21:04:32.908  8150  8205 I LiveSubs: [online 491 ms, 1630 ms after speech] les hormones d'hier ne gagne pas les match d'aujourd'hui => هرمونات الأمس لا تحسم مباريات اليوم
+12-27 21:04:33.226  8187  8273 I LiveSubs: page: POST translate-pa.googleapis.com/v1/translateHtml
+12-27 21:04:33.331  8150  8205 I LiveSubs: [online 132 ms, 2190 ms after speech] match d'aujourd'hui => مباراة اليوم
+12-27 21:04:33.338  8187  8406 I LiveSubs: page: left after 23, network 102, shown after 11 ms, 1 requests, visible
+12-27 21:04:33.665  8187  8273 I LiveSubs: page: POST translate-pa.googleapis.com/v1/translateHtml
+12-27 21:04:33.714  8187  8406 I LiveSubs: page: left after 307, network 42, shown after 7 ms, 1 requests, visible
+12-27 21:04:33.732  8150  8205 I LiveSubs: [online 399 ms, 1170 ms after speech] les hommes lundi => رجال يوم الاثنين
+12-27 21:04:36.303  8187  8273 I LiveSubs: page: POST translate-pa.googleapis.com/v1/translateHtml
+12-27 21:04:36.354  8187  8406 I LiveSubs: page: left after 279, network 51, shown after 7 ms, 1 requests, visible
+12-27 21:04:36.380  8150  8205 I LiveSubs: [online 380 ms, 1530 ms after speech] on ne gagne pas les match d'aujourd'hui => لن نفوز بمباريات اليوم
+12-27 21:04:39.389  8150  8205 I LiveSubs: [cache 1 ms, 930 ms after speech] les hommes vont d'hier ne gagne pas les match d'aujourd'hui => الرجال الذين لعبوا بالأمس لا يفوزون بمباريات اليوم
+12-27 21:04:42.834  8187  8273 I LiveSubs: page: POST translate.googleapis.com/element/log
+12-27 21:04:42.990  8150  8205 I LiveSubs: [cache 0 ms, 930 ms after speech] les hommes vont d'hier ne gagne pas les match d'aujourd'hui => الرجال الذين لعبوا بالأمس لا يفوزون بمباريات اليوم
+12-27 21:04:46.589  8150  8205 I LiveSubs: [cache 0 ms, 930 ms after speech] les hommes vont d'hier ne gagne pas les match d'aujourd'hui => الرجال الذين لعبوا بالأمس لا يفوزون بمباريات اليوم
+12-27 21:04:50.109  8150  8421 I LiveSubs: heard language fr
+12-27 21:04:50.167  8150  8205 I LiveSubs: [cache 0 ms, 930 ms after speech] les hommes vont d'hier ne gagne pas les match d'aujourd'hui => الرجال الذين لعبوا بالأمس لا يفوزون بمباريات اليوم
+12-27 21:04:53.511  8187  8266 I LiveSubs: page: POST translate-pa.googleapis.com/v1/translateHtml
+12-27 21:04:53.643  8187  8406 I LiveSubs: page: left after 190, network 130, shown after 6 ms, 2 requests, visible
+12-27 21:04:53.714  8150  8205 I LiveSubs: [online 405 ms, 1110 ms after speech] hommes vont d'hier ne gagne pas les match d'aujourd'hui => الرجال الذين لعبوا بالأمس لا يفوزون بمباريات اليوم
+12-27 21:04:57.386  8150  8205 I LiveSubs: [cache 1 ms, 930 ms after speech] les hommes vont d'hier ne gagne pas les match d'aujourd'hui => الرجال الذين لعبوا بالأمس لا يفوزون بمباريات اليوم
+12-27 21:05:00.991  8150  8205 I LiveSubs: [cache 1 ms, 930 ms after speech] les hormones d'hier ne gagne pas les match d'aujourd'hui => هرمونات الأمس لا تحسم مباريات اليوم
+12-27 21:05:03.518  8187  8266 I LiveSubs: page: POST translate.googleapis.com/element/log
+12-27 21:05:04.578  8150  8205 I LiveSubs: [cache 0 ms, 930 ms after speech] les hommes vont d'hier ne gagne pas les match d'aujourd'hui => الرجال الذين لعبوا بالأمس لا يفوزون بمباريات اليوم
+12-27 21:05:08.177  8150  8205 I LiveSubs: [cache 1 ms, 930 ms after speech] les hommes vont d'hier ne gagne pas les match d'aujourd'hui => الرجال الذين لعبوا بالأمس لا يفوزون بمباريات اليوم
+12-27 21:05:11.945  8150  8205 I LiveSubs: [cache 0 ms, 1080 ms after speech] les hormones d'hier ne gagne pas les match d'aujourd'hui => هرمونات الأمس لا تحسم مباريات اليوم
+12-27 21:05:12.455  8150  8421 I LiveSubs: heard language fr
+12-27 21:05:13.873  8187  8266 I LiveSubs: page: POST translate-pa.googleapis.com/v1/translateHtml
+12-27 21:05:13.915  8187  8406 I LiveSubs: page: left after 418, network 43, shown after 6 ms, 2 requests, visible
+12-27 21:05:13.915  8150  8205 I LiveSubs: [online 474 ms, 3400 ms after speech] d'aujourd'hui => اليوم
+12-27 21:05:14.366  8150  8205 I LiveSubs: [device 451 ms, 1060 ms after speech] les hommes vont d'hier ne gagne pas => الرجال يذهبون من أمس لا يفوز
+12-27 21:05:14.532  8187  8266 I LiveSubs: page: POST translate-pa.googleapis.com/v1/translateHtml
+12-27 21:05:14.566  8187  8406 I LiveSubs: page: left after 609, network 31, shown after 4 ms, 1 requests, visible
+12-27 21:05:15.873  8187  8266 I LiveSubs: page: POST translate-pa.googleapis.com/v1/translateHtml
+12-27 21:05:15.915  8187  8406 I LiveSubs: page: left after 467, network 39, shown after 4 ms, 1 requests, visible
+12-27 21:05:15.915  8150  8205 I LiveSubs: [online 515 ms, 1680 ms after speech] les match d'aujourd'hui => مباريات اليوم
+12-27 21:05:18.748  8150  8205 I LiveSubs: [cache 0 ms, 880 ms after speech] les hommes vont d'hier ne gagne pas les match d'aujourd'hui => الرجال الذين لعبوا بالأمس لا يفوزون بمباريات اليوم
+12-27 21:05:20.710  8187  8266 I LiveSubs: page: POST translate-pa.googleapis.com/v1/translateHtml
+12-27 21:05:20.756  8187  8406 I LiveSubs: page: left after 510, network 40, shown after 8 ms, 1 requests, visible
+12-27 21:05:20.760  8150  8205 I LiveSubs: [online 567 ms, 1480 ms after speech] les hormones => الهرمونات
+12-27 21:05:22.850  8187  8266 I LiveSubs: page: POST translate-pa.googleapis.com/v1/translateHtml
+12-27 21:05:22.907  8187  8406 I LiveSubs: page: left after 517, network 53, shown after 8 ms, 1 requests, visible
+12-27 21:05:22.908  8150  8205 I LiveSubs: [online 590 ms, 1430 ms after speech] d'hier ne gagne pas les match d'aujourd'hui => لا تضمن مكاسب الأمس الفوز في مباريات اليوم
+12-27 21:05:23.868  8187  8266 I LiveSubs: page: POST translate.googleapis.com/element/log
+12-27 21:05:25.918  8150  8205 I LiveSubs: [cache 0 ms, 880 ms after speech] les hommes d'hier ne gagne pas les match d'aujourd'hui => رجال الأمس لا يفوزون بمباريات اليوم
+12-27 21:05:29.572  8150  8205 I LiveSubs: [cache 0 ms, 930 ms after speech] les hommes vont d'hier ne gagne pas les match d'aujourd'hui => الرجال الذين لعبوا بالأمس لا يفوزون بمباريات اليوم
+12-27 21:05:33.148  8150  8205 I LiveSubs: [cache 0 ms, 880 ms after speech] les hommes vont d'hier ne gagne pas les match d'aujourd'hui => الرجال الذين لعبوا بالأمس لا يفوزون بمباريات اليوم
+12-27 21:05:33.685  8150  8205 I LiveSubs: [cache 0 ms, 1750 ms after speech] d'aujourd'hui => اليوم
+12-27 21:05:34.139  8150  8205 I LiveSubs: [device 453 ms, 970 ms after speech] les hommes => الرجال
+12-27 21:05:34.220  8187  8266 I LiveSubs: page: POST translate-pa.googleapis.com/v1/translateHtml
+12-27 21:05:34.297  8187  8406 I LiveSubs: page: left after 478, network 84, shown after 17 ms, 2 requests, visible
+12-27 21:05:34.939  8150  8421 I LiveSubs: heard language fr
+12-27 21:05:37.260  8187  8266 I LiveSubs: page: POST translate-pa.googleapis.com/v1/translateHtml
+12-27 21:05:37.324  8187  8406 I LiveSubs: page: left after 528, network 57, shown after 8 ms, 1 requests, visible
+12-27 21:05:37.327  8150  8205 I LiveSubs: [online 604 ms, 1480 ms after speech] hier ne gagne pas les match d'aujourd'hui => لا تضمن انتصارات الأمس انتصارات اليوم
+12-27 21:05:40.322  8150  8205 I LiveSubs: [cache 0 ms, 880 ms after speech] les hormones d'hier ne gagne pas les match d'aujourd'hui => هرمونات الأمس لا تحسم مباريات اليوم
+12-27 21:05:43.948  8150  8205 I LiveSubs: [cache 0 ms, 4830 ms after speech] d'aujourd'hui => اليوم
+12-27 21:05:43.949  8150  8205 I LiveSubs: [cache 0 ms, 1260 ms after speech] les hommes vont d'hier ne gagne pas les match d'aujourd'hui => الرجال الذين لعبوا بالأمس لا يفوزون بمباريات اليوم
+12-27 21:05:44.240  8187  8266 I LiveSubs: page: POST translate.googleapis.com/element/log
+12-27 21:05:48.515  8187  8266 I LiveSubs: page: POST translate-pa.googleapis.com/v1/translateHtml
+12-27 21:05:48.557  8187  8406 I LiveSubs: page: left after 386, network 40, shown after 6 ms, 2 requests, visible
+12-27 21:05:48.557  8150  8205 I LiveSubs: [online 443 ms, 1880 ms after speech] nageurs rockefeller => سباحو روكفلر
+12-27 21:05:50.227  8187  8266 I LiveSubs: page: POST translate-pa.googleapis.com/v1/translateHtml
+12-27 21:05:50.355  8150  8205 I LiveSubs: [online 212 ms, 1280 ms after speech] à l'arrière damidot halal quoi => داميدوت حلال، ما الذي يحدث في الخلف؟
+12-27 21:05:50.356  8187  8406 I LiveSubs: page: left after 70, network 123, shown after 12 ms, 1 requests, visible
+12-27 21:05:51.084  8150  8421 I LiveSubs: heard language ar
+12-27 21:05:51.909  8187  8266 I LiveSubs: page: POST translate-pa.googleapis.com/v1/translateHtml
+12-27 21:05:51.946  8187  8406 I LiveSubs: page: left after 478, network 34, shown after 4 ms, 1 requests, visible
+12-27 21:05:51.947  8150  8205 I LiveSubs: [online 518 ms, 1480 ms after speech] ah oui solar => أجل، الطاقة الشمسية
+12-27 21:05:52.757  8187  8266 I LiveSubs: page: POST translate-pa.googleapis.com/v1/translateHtml
+12-27 21:05:52.805  8150  8205 I LiveSubs: [online 201 ms, 1130 ms after speech] ballard halal estimera => ستقوم شركة بالارد حلال بتقدير التكلفة
+12-27 21:05:52.805  8187  8406 I LiveSubs: page: left after 147, network 35, shown after 15 ms, 1 requests, visible
+12-27 21:05:55.322  8187  8266 I LiveSubs: page: POST translate-pa.googleapis.com/v1/translateHtml
+12-27 21:05:55.385  8187  8406 I LiveSubs: page: left after 267, network 55, shown after 14 ms, 1 requests, visible
+12-27 21:05:55.428  8150  8205 I LiveSubs: [online 391 ms, 1830 ms after speech] malaria nageurs rockefeller => سباحون مصابون بالملاريا، روكفلر
+12-27 21:05:56.236  8150  8421 I LiveSubs: heard language ar
+12-27 21:05:58.513  8187  8266 I LiveSubs: page: POST translate.googleapis.com/element/log
+12-27 21:06:21.494  8150  8421 I LiveSubs: heard language ar
+12-27 21:06:36.567  8150  8421 I LiveSubs: heard language ar
+12-27 21:07:00.496  8150  8208 I LiveSubs: source 0 ProjectionSource was in use, loudest 0.2468
+12-27 21:07:04.180  8150  8208 I LiveSubs: source 0 ProjectionSource silent, loudest 0.0000
+12-27 21:07:07.837  8150  8208 I LiveSubs: source 1 MicSource silent, loudest 0.0001
+12-27 21:07:11.908  8150  8208 I LiveSubs: source 0 ProjectionSource silent, loudest 0.0000

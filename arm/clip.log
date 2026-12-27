@@ -1,0 +1,34 @@
+--------- beginning of main
+12-27 21:00:42.786  2932  2955 I LiveSubs: Google online: opening
+12-27 21:00:42.786  2932  2955 I LiveSubs: built-in translator: loading
+12-27 21:00:43.290  2956  2956 I LiveSubs: Google online: ready
+12-27 21:00:43.378  2932  2955 I LiveSubs: Google online: ready
+12-27 21:00:43.618  2932  2955 I LiveSubs: built-in translator: ready, loaded in 667 ms, one line takes 52 ms
+12-27 21:00:45.868  2932  2976 I LiveSubs: loaded en in 3241 ms
+12-27 21:00:46.106  2932  3084 I LiveSubs: only 0 ms of speech, language not asked
+12-27 21:00:48.576  2932  2975 I LiveSubs: [online 85 ms, 0 ms after speech] Look, Celia, we have to follow our passions. => اسمعي يا سيليا، علينا أن نتبع شغفنا
+12-27 21:00:48.576  2932  2975 I LiveSubs: player: ready 2568 ms before it is needed
+12-27 21:00:51.543  2932  2975 I LiveSubs: [online 186 ms, 0 ms after speech] You have your robotics and I just want to be awesome in space. => لديكم الروبوتات، وأنا أريد فقط أن أكون مذهلاً في الفضاء
+12-27 21:00:51.544  2932  2975 I LiveSubs: player: ready 2398 ms before it is needed
+12-27 21:00:56.037  2932  2975 I LiveSubs: [online 370 ms, 0 ms after speech] Why don't you just admit that you're freaked out by my robot hand? => لماذا لا تعترف ببساطة أنك تشعر بالرعب من يدي الآلية؟
+12-27 21:00:56.038  2932  2975 I LiveSubs: player: ready 1346 ms before it is needed
+12-27 21:00:58.544  2932  2975 I LiveSubs: [online 458 ms, 0 ms after speech] I'm not freaked out by it's => لا أشعر بالخوف من ذلك
+12-27 21:00:58.545  2932  2975 I LiveSubs: player: ready 2859 ms before it is needed
+12-27 21:00:59.942  2932  2975 I LiveSubs: [online 439 ms, 0 ms after speech] All right, fine. => حسنًا، لا بأس
+12-27 21:00:59.942  2932  2975 I LiveSubs: player: ready 4302 ms before it is needed
+12-27 21:01:00.877  2932  2975 I LiveSubs: [online 391 ms, 0 ms after speech] I'm freaked out. => أنا مرعوب
+12-27 21:01:00.877  2932  2975 I LiveSubs: player: ready 4326 ms before it is needed
+12-27 21:01:03.909  2932  2975 I LiveSubs: [online 57 ms, 0 ms after speech] I'm having nightmares that I'm being chased by this giant robotic gloves. => أعاني من كوابيس حيث أتعرض للمطاردة بواسطة قفازات آلية عملاقة
+12-27 21:01:03.909  2932  2975 I LiveSubs: player: ready 2093 ms before it is needed
+12-27 21:01:05.505  2932  2975 I LiveSubs: [online 233 ms, 0 ms after speech] We're done. => انتهينا
+12-27 21:01:05.506  2932  2975 I LiveSubs: player: ready 5219 ms before it is needed
+12-27 21:01:06.232  2932  2975 I LiveSubs: [cache 0 ms, 0 ms after speech] We're done. => انتهينا
+12-27 21:01:06.232  2932  2975 I LiveSubs: player: ready 4773 ms before it is needed
+12-27 21:01:13.781  2932  2975 I LiveSubs: [online 325 ms, 0 ms after speech] Robots' me synced => تمت مزامنة الروبوتات
+12-27 21:01:13.781  2932  2975 I LiveSubs: player: ready 2857 ms before it is needed
+12-27 21:01:15.715  2932  2975 I LiveSubs: [online 340 ms, 0 ms after speech] And locked => ومغلق
+12-27 21:01:15.715  2932  2975 I LiveSubs: player: ready 3645 ms before it is needed
+12-27 21:01:24.078  2932  2975 I LiveSubs: [online 67 ms, 0 ms after speech] This is pretty freaky => هذا أمر غريب للغاية
+12-27 21:01:24.078  2932  2975 I LiveSubs: player: ready 3521 ms before it is needed
+12-27 21:02:20.294  2932  2975 I LiveSubs: [online 621 ms, 0 ms after speech] Shouldn't you be down there? => ألا يجب أن تكون هناك؟
+12-27 21:02:20.294  2932  2975 I LiveSubs: player: ready 3948 ms before it is needed

@@ -1,0 +1,29 @@
+--------- beginning of main
+12-27 20:59:11.033  2577  2577 I LiveSubs: CHANNEL started
+12-27 20:59:11.095  2509  2544 I LiveSubs: Google online: opening
+12-27 20:59:11.098  2509  2544 I LiveSubs: built-in translator: loading
+12-27 20:59:11.475  2545  2545 I LiveSubs: Google online: ready
+12-27 20:59:11.577  2509  2544 I LiveSubs: Google online: ready
+12-27 20:59:11.938  2509  2544 I LiveSubs: built-in translator: ready, loaded in 635 ms, one line takes 50 ms
+12-27 20:59:13.927  2509  2566 I LiveSubs: loaded en in 3034 ms
+12-27 20:59:15.997  2509  2727 I LiveSubs: only 928 ms of speech, language not asked
+12-27 20:59:19.511  2509  2565 I LiveSubs: [online 187 ms, 660 ms after speech] Look, Celia, we have to follow our passions. => اسمعي يا سيليا، علينا أن نتبع شغفنا
+12-27 20:59:23.070  2509  2565 I LiveSubs: [online 396 ms, 950 ms after speech] You have your robotics and I just want to be awesome in space. => لديكم الروبوتات، وأنا أريد فقط أن أكون مذهلاً في الفضاء
+12-27 20:59:26.878  2509  2565 I LiveSubs: [online 365 ms, 591 ms after speech] Why don't you just admit that you're freaked out by my robot hand? => لماذا لا تعترف ببساطة أنك تشعر بالرعب من يدي الآلية؟
+12-27 20:59:29.707  2509  2565 I LiveSubs: [online 335 ms, 1401 ms after speech] I'm not freaked out by it's => لا أشعر بالخوف من ذلك
+12-27 20:59:31.174  2509  2565 I LiveSubs: [online 351 ms, 950 ms after speech] All right, fine. => حسنًا، لا بأس
+12-27 20:59:31.679  2509  2565 I LiveSubs: [online 364 ms, 650 ms after speech] I'm freaked out. => أنا مرعوب
+12-27 20:59:34.703  2509  2565 I LiveSubs: [online 40 ms, 441 ms after speech] I'm having nightmares that I'm being chased by this giant robotic glove. => أعاني من كوابيس أرى فيها أنني مطارد من قبل قفاز آلي عملاق
+12-27 20:59:37.775  2509  2565 I LiveSubs: [online 211 ms, 770 ms after speech] We're done. => انتهينا
+12-27 20:59:45.344  2509  2565 I LiveSubs: [online 120 ms, 880 ms after speech] Robots' me synced => تمت مزامنة الروبوتات
+12-27 20:59:55.377  2509  2565 I LiveSubs: [online 554 ms, 1250 ms after speech] This is pretty freaky => هذا أمر غريب للغاية
+12-27 21:00:11.946  2509  2567 I LiveSubs: source 0 ProjectionSource was in use, loudest 0.5705
+12-27 21:00:11.952  2545  2545 E chromium: [ERROR:aw_browser_terminator.cc(154)] Renderer process (2615) crash detected (code -1).
+12-27 21:00:12.046  2509  2509 I LiveSubs: projection stopped
+12-27 21:00:16.274  2509  2822 I LiveSubs: Google online: opening
+12-27 21:00:16.274  2509  2822 I LiveSubs: built-in translator: loading
+12-27 21:00:16.495  2545  2545 I LiveSubs: Google online: ready
+12-27 21:00:16.516  2509  2822 I LiveSubs: Google online: ready
+12-27 21:00:16.996  2509  2822 I LiveSubs: built-in translator: ready, loaded in 627 ms, one line takes 55 ms
+12-27 21:00:19.879  2509  2824 I LiveSubs: loaded en in 3725 ms
+12-27 21:00:21.840  2509  2882 I LiveSubs: only 0 ms of speech, language not asked

@@ -1,0 +1,40 @@
+--------- beginning of main
+12-27 21:01:40.977  6871  6921 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.abdo.livesubs.tv/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-27 21:01:40.978  6871  6921 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-27 21:01:40.978  6871  6921 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.abdo.livesubs.tv/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-27 21:01:40.978  6871  6921 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-27 21:01:41.108  6844  6870 I LiveSubs: Google online: opening
+12-27 21:01:41.128  6844  6870 I LiveSubs: built-in translator: loading
+12-27 21:01:43.132  6871  6871 I LiveSubs: Google online: ready
+12-27 21:01:43.148  6844  6870 I LiveSubs: Google online: ready
+12-27 21:01:43.629  6844  6870 I LiveSubs: built-in translator: ready, loaded in 1680 ms, one line takes 55 ms
+12-27 21:01:45.760  6844  6889 I LiveSubs: loaded en in 4999 ms
+12-27 21:01:46.366  6844  7009 I LiveSubs: only 0 ms of speech, language not asked
+12-27 21:01:49.550  6844  6888 I LiveSubs: [online 313 ms, 0 ms after speech] Look, Celia, we have to follow our passions. => اسمعي يا سيليا، علينا أن نتبع شغفنا
+12-27 21:01:49.551  6844  6888 I LiveSubs: player: ready 2059 ms before it is needed
+12-27 21:01:51.708  6844  7009 I LiveSubs: heard language en
+12-27 21:01:52.011  6844  6888 I LiveSubs: [online 83 ms, 0 ms after speech] You have your robotics and I just want to be awesome in space. => لديكم الروبوتات، وأنا أريد فقط أن أكون مذهلاً في الفضاء
+12-27 21:01:52.011  6844  6888 I LiveSubs: player: ready 2393 ms before it is needed
+12-27 21:01:56.839  6844  6888 I LiveSubs: [online 618 ms, 0 ms after speech] Why don't you just admit that you're freaked out by my robot hand? => لماذا لا تعترف ببساطة أنك تشعر بالرعب من يدي الآلية؟
+12-27 21:01:56.840  6844  6888 I LiveSubs: player: ready 1010 ms before it is needed
+12-27 21:01:58.792  6844  6888 I LiveSubs: [online 139 ms, 0 ms after speech] I'm not freaked out by it's => لا أشعر بالخوف من ذلك
+12-27 21:01:58.792  6844  6888 I LiveSubs: player: ready 3054 ms before it is needed
+12-27 21:02:00.504  6844  6888 I LiveSubs: [online 302 ms, 0 ms after speech] All right, fine. => حسنًا، لا بأس
+12-27 21:02:00.505  6844  6888 I LiveSubs: player: ready 4179 ms before it is needed
+12-27 21:02:01.178  6844  6888 I LiveSubs: [online 110 ms, 0 ms after speech] I'm freaked out. => أنا مرعوب
+12-27 21:02:01.179  6844  6888 I LiveSubs: player: ready 4470 ms before it is needed
+12-27 21:02:05.097  6844  6888 I LiveSubs: [online 644 ms, 0 ms after speech] I'm having nightmares that I'm being chased by this giant robotic gloves. => أعاني من كوابيس حيث أطارد بواسطة قفازات آلية عملاقة
+12-27 21:02:05.098  6844  6888 I LiveSubs: player: ready 1347 ms before it is needed
+12-27 21:02:06.085  6844  6888 I LiveSubs: [online 195 ms, 0 ms after speech] We're done. => انتهينا
+12-27 21:02:06.089  6844  6888 I LiveSubs: player: ready 5086 ms before it is needed
+12-27 21:02:06.987  6844  6888 I LiveSubs: [cache 0 ms, 0 ms after speech] We're done. => انتهينا
+12-27 21:02:06.993  6844  6888 I LiveSubs: player: ready 4467 ms before it is needed
+12-27 21:02:14.277  6844  6888 I LiveSubs: [online 177 ms, 0 ms after speech] Robots' me synced => تمت مزامنة الروبوتات
+12-27 21:02:14.277  6844  6888 I LiveSubs: player: ready 2810 ms before it is needed
+12-27 21:02:16.170  6844  6888 I LiveSubs: [online 229 ms, 0 ms after speech] And locked => ومغلق
+12-27 21:02:16.171  6844  6888 I LiveSubs: player: ready 3637 ms before it is needed
+12-27 21:02:24.930  6844  6888 I LiveSubs: [online 267 ms, 0 ms after speech] This is pretty freaky => هذا أمر غريب للغاية
+12-27 21:02:24.930  6844  6888 I LiveSubs: player: ready 3115 ms before it is needed
+12-27 21:02:37.517  6844  7009 I LiveSubs: only 0 ms of speech, language not asked
+12-27 21:03:21.242  6844  6888 I LiveSubs: [online 904 ms, 0 ms after speech] Shouldn't you be down there? => ألا يجب أن تكون هناك؟
+12-27 21:03:21.242  6844  6888 I LiveSubs: player: ready 3444 ms before it is needed

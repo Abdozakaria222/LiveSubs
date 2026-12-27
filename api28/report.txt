@@ -1,0 +1,57 @@
+LiveSubs 3.0
+Google Android SDK built for x86_64 (generic_x86_64) board=goldfish_x86_64 hardware=ranchu
+Android 9 SDK 28  build sdk_gphone_x86_64-userdebug 9 PSR1.180720.122 6736742 dev-keys
+ABIs x86_64, x86  cores 4  max ?
+RAM 3947 MB, free 3151 MB
+root program: true   overlay allowed: true   projection screen: false
+root in use: false
+web view: com.android.chrome 69.0.3497.100
+engine: 
+
+== audio inputs and outputs ==
+out type 2  Android SDK built for x86_64
+in  type 15  Android SDK built for x86_64
+
+== television apps ==
+com.abdo.livesubs.tv  3.0  target 34
+com.abdo.livesubs.tv.test  null  target 34
+com.google.android.webview  69.0.3497.100  target 28
+com.google.android.gms  20.24.14 (040800-319035315)  target 30
+com.google.android.tts  3.15.16.197398873  target 28
+org.chromium.webview_shell  1.0  target 24
+com.android.wallpaper.livepicker  9  target 28
+
+== journal ==
+20:58:30.938  speed: 2 threads, rtf 0.116
+20:58:34.734  speed: 3 threads, rtf 0.156
+20:58:34.948  built-in translator: loading
+20:58:35.554  built-in translator: AsyncCompile: Wasm decoding failed: unexpected section: Code @+16749
+20:58:35.926  Google online: opening
+20:58:36.634  Google online: ready
+
+== system ==
+-- sound cards
+cat: /proc/asound/cards: Permission denied
+cat: /proc/asound/pcm: Permission denied
+-- devices
+ls: /dev: Permission denied
+-- vendor status
+-- capture tools
+-- audio policy
+/system/etc/audio_effects.conf
+/system/etc/audio_policy_configuration.xml
+/system/etc/audio_policy_volumes.xml
+/system/etc/primary_audio_policy_configuration.xml
+/system/etc/r_submix_audio_policy_configuration.xml
+/vendor/etc/audio_effects.xml
+/vendor/etc/audio_policy.conf
+/vendor/etc/audio_policy_configuration.xml
+/vendor/etc/audio_policy_volumes.xml
+/vendor/etc/media_codecs_google_audio.xml
+/vendor/etc/primary_audio_policy_configuration.xml
+/vendor/etc/r_submix_audio_policy_configuration.xml
+        <!-- Remote Submix Audio HAL -->
+        <xi:include href="r_submix_audio_policy_configuration.xml"/>
+-- audio libraries
+audio.a2dp.default.so
+

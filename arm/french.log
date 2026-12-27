@@ -1,0 +1,84 @@
+--------- beginning of main
+12-27 21:02:27.155  2956  2956 E chromium: [ERROR:aw_browser_terminator.cc(154)] Renderer process (3018) crash detected (code -1).
+12-27 21:02:27.280  2932  3210 I LiveSubs: Google online: opening
+12-27 21:02:27.282  2932  3210 I LiveSubs: built-in translator: loading
+12-27 21:02:27.517  2956  2956 I LiveSubs: Google online: ready
+12-27 21:02:27.519  2932  3210 I LiveSubs: Google online: ready
+12-27 21:02:27.999  2932  3210 I LiveSubs: built-in translator: ready, loaded in 591 ms, one line takes 53 ms
+12-27 21:02:30.686  2932  3212 I LiveSubs: loaded en in 3534 ms
+12-27 21:02:31.363  2932  3257 I LiveSubs: heard language fr
+12-27 21:02:36.041  2932  3257 I LiveSubs: heard language fr
+12-27 21:02:36.163  2932  3210 I LiveSubs: Google online: opening
+12-27 21:02:36.927  2956  2956 I LiveSubs: Google online: ready
+12-27 21:02:37.004  2932  3210 I LiveSubs: Google online: ready
+12-27 21:02:42.187  2932  3212 I LiveSubs: loaded fr in 279 ms
+12-27 21:02:43.820  2932  3211 I LiveSubs: [online 275 ms, 0 ms after speech] c'est aujourd'hui => إنه اليوم
+12-27 21:02:43.821  2932  3211 I LiveSubs: player: ready 4654 ms before it is needed
+12-27 21:02:47.252  2932  3211 I LiveSubs: [online 147 ms, 0 ms after speech] les hommes vont d'hier ne gagne pas les match d'aujourd'hui => الرجال الذين لعبوا بالأمس لا يفوزون بمباريات اليوم
+12-27 21:02:47.252  2932  3211 I LiveSubs: player: ready 2176 ms before it is needed
+12-27 21:02:50.914  2932  3211 I LiveSubs: [online 432 ms, 0 ms after speech] les hommes d'hier ne gagne pas les match d'aujourd'hui => رجال الأمس لا يفوزون بمباريات اليوم
+12-27 21:02:50.914  2932  3211 I LiveSubs: player: ready 2119 ms before it is needed
+12-27 21:02:54.048  2932  3211 I LiveSubs: [cache 0 ms, 0 ms after speech] les hommes vont d'hier ne gagne pas les match d'aujourd'hui => الرجال الذين لعبوا بالأمس لا يفوزون بمباريات اليوم
+12-27 21:02:54.048  2932  3211 I LiveSubs: player: ready 2361 ms before it is needed
+12-27 21:02:58.197  2932  3257 I LiveSubs: heard language fr
+12-27 21:02:58.213  2932  3211 I LiveSubs: [online 543 ms, 0 ms after speech] les hormones d'hier ne gagne pas les match d'aujourd'hui => هرمونات الأمس لا تحسم مباريات اليوم
+12-27 21:02:58.213  2932  3211 I LiveSubs: player: ready 1777 ms before it is needed
+12-27 21:03:01.262  2932  3211 I LiveSubs: [cache 0 ms, 0 ms after speech] les hormones d'hier ne gagne pas les match d'aujourd'hui => هرمونات الأمس لا تحسم مباريات اليوم
+12-27 21:03:01.262  2932  3211 I LiveSubs: player: ready 2335 ms before it is needed
+12-27 21:03:02.715  2932  3211 I LiveSubs: [online 422 ms, 0 ms after speech] les match d'aujourd'hui => مباريات اليوم
+12-27 21:03:02.715  2932  3211 I LiveSubs: player: ready 2693 ms before it is needed
+12-27 21:03:03.314  2932  3211 I LiveSubs: [online 598 ms, 0 ms after speech] les hommes d'hier => رجال الأمس
+12-27 21:03:03.314  2932  3211 I LiveSubs: player: ready 3632 ms before it is needed
+12-27 21:03:05.111  2932  3211 I LiveSubs: [online 257 ms, 0 ms after speech] ne gagne pas les match d'aujourd'hui => لا تفوز بمباريات اليوم
+12-27 21:03:05.111  2932  3211 I LiveSubs: player: ready 3520 ms before it is needed
+12-27 21:03:08.461  2932  3211 I LiveSubs: [cache 1 ms, 0 ms after speech] les hommes vont d'hier ne gagne pas les match d'aujourd'hui => الرجال الذين لعبوا بالأمس لا يفوزون بمباريات اليوم
+12-27 21:03:08.461  2932  3211 I LiveSubs: player: ready 2346 ms before it is needed
+12-27 21:03:12.050  2932  3211 I LiveSubs: [cache 0 ms, 0 ms after speech] les hormones d'hier ne gagne pas les match d'aujourd'hui => هرمونات الأمس لا تحسم مباريات اليوم
+12-27 21:03:12.050  2932  3211 I LiveSubs: player: ready 2340 ms before it is needed
+12-27 21:03:15.668  2932  3211 I LiveSubs: [cache 0 ms, 0 ms after speech] les hommes vont d'hier ne gagne pas les match d'aujourd'hui => الرجال الذين لعبوا بالأمس لا يفوزون بمباريات اليوم
+12-27 21:03:15.668  2932  3211 I LiveSubs: player: ready 2333 ms before it is needed
+12-27 21:03:19.263  2932  3211 I LiveSubs: [cache 0 ms, 0 ms after speech] les hommes vont d'hier ne gagne pas les match d'aujourd'hui => الرجال الذين لعبوا بالأمس لا يفوزون بمباريات اليوم
+12-27 21:03:19.263  2932  3211 I LiveSubs: player: ready 2345 ms before it is needed
+12-27 21:03:20.341  2932  3257 I LiveSubs: heard language fr
+12-27 21:03:22.378  2932  3211 I LiveSubs: [cache 0 ms, 0 ms after speech] les hommes vont d'hier ne gagne pas les match d'aujourd'hui => الرجال الذين لعبوا بالأمس لا يفوزون بمباريات اليوم
+12-27 21:03:22.379  2932  3211 I LiveSubs: player: ready 2443 ms before it is needed
+12-27 21:03:26.451  2932  3211 I LiveSubs: [cache 0 ms, 0 ms after speech] les hommes d'hier ne gagne pas les match d'aujourd'hui => رجال الأمس لا يفوزون بمباريات اليوم
+12-27 21:03:26.451  2932  3211 I LiveSubs: player: ready 2340 ms before it is needed
+12-27 21:03:29.835  2932  3211 I LiveSubs: [cache 0 ms, 0 ms after speech] les hommes vont d'hier ne gagne pas les match d'aujourd'hui => الرجال الذين لعبوا بالأمس لا يفوزون بمباريات اليوم
+12-27 21:03:29.835  2932  3211 I LiveSubs: player: ready 2563 ms before it is needed
+12-27 21:03:33.400  2932  3211 I LiveSubs: [cache 0 ms, 0 ms after speech] les hommes vont d'hier ne gagne pas les match d'aujourd'hui => الرجال الذين لعبوا بالأمس لا يفوزون بمباريات اليوم
+12-27 21:03:33.401  2932  3211 I LiveSubs: player: ready 2373 ms before it is needed
+12-27 21:03:37.013  2932  3211 I LiveSubs: [cache 0 ms, 0 ms after speech] les hormones d'hier ne gagne pas les match d'aujourd'hui => هرمونات الأمس لا تحسم مباريات اليوم
+12-27 21:03:37.013  2932  3211 I LiveSubs: player: ready 2335 ms before it is needed
+12-27 21:03:40.608  2932  3211 I LiveSubs: [cache 0 ms, 0 ms after speech] les hommes vont d'hier ne gagne pas les match d'aujourd'hui => الرجال الذين لعبوا بالأمس لا يفوزون بمباريات اليوم
+12-27 21:03:40.608  2932  3211 I LiveSubs: player: ready 2351 ms before it is needed
+12-27 21:03:42.464  2932  3257 I LiveSubs: heard language fr
+12-27 21:03:43.399  2932  3211 I LiveSubs: [online 840 ms, 0 ms after speech] d'aujourd'hui => اليوم
+12-27 21:03:43.400  2932  3211 I LiveSubs: player: ready 1941 ms before it is needed
+12-27 21:03:44.437  2932  3211 I LiveSubs: [online 1037 ms, 0 ms after speech] les hommes vont d'hier ne gagne pas les => لن يفوز الرجال كما فعلوا بالأمس
+12-27 21:03:44.437  2932  3211 I LiveSubs: player: ready 1866 ms before it is needed
+12-27 21:03:45.246  2932  3211 I LiveSubs: [online 809 ms, 0 ms after speech] match d'aujourd'hui => مباراة اليوم
+12-27 21:03:45.246  2932  3211 I LiveSubs: player: ready 3710 ms before it is needed
+12-27 21:03:47.820  2932  3211 I LiveSubs: [cache 0 ms, 0 ms after speech] les hormones d'hier ne gagne pas les match d'aujourd'hui => هرمونات الأمس لا تحسم مباريات اليوم
+12-27 21:03:47.820  2932  3211 I LiveSubs: player: ready 2344 ms before it is needed
+12-27 21:03:51.416  2932  3211 I LiveSubs: [cache 0 ms, 0 ms after speech] les hommes d'hier ne gagne pas les match d'aujourd'hui => رجال الأمس لا يفوزون بمباريات اليوم
+12-27 21:03:51.416  2932  3211 I LiveSubs: player: ready 2340 ms before it is needed
+12-27 21:03:55.020  2932  3211 I LiveSubs: [cache 0 ms, 0 ms after speech] les hommes vont d'hier ne gagne pas les match d'aujourd'hui => الرجال الذين لعبوا بالأمس لا يفوزون بمباريات اليوم
+12-27 21:03:55.020  2932  3211 I LiveSubs: player: ready 2332 ms before it is needed
+12-27 21:03:58.616  2932  3211 I LiveSubs: [cache 0 ms, 0 ms after speech] les hommes vont d'hier ne gagne pas les match d'aujourd'hui => الرجال الذين لعبوا بالأمس لا يفوزون بمباريات اليوم
+12-27 21:03:58.616  2932  3211 I LiveSubs: player: ready 2347 ms before it is needed
+12-27 21:04:02.210  2932  3211 I LiveSubs: [cache 0 ms, 0 ms after speech] les hormones d'hier ne gagne pas les match d'aujourd'hui => هرمونات الأمس لا تحسم مباريات اليوم
+12-27 21:04:02.210  2932  3211 I LiveSubs: player: ready 2356 ms before it is needed
+12-27 21:04:02.754  2932  3211 I LiveSubs: [cache 0 ms, 0 ms after speech] match d'aujourd'hui => مباراة اليوم
+12-27 21:04:02.755  2932  3211 I LiveSubs: player: ready 3618 ms before it is needed
+12-27 21:04:03.544  2932  3211 I LiveSubs: [online 789 ms, 0 ms after speech] les hommes lundi => رجال يوم الاثنين
+12-27 21:04:03.545  2932  3211 I LiveSubs: player: ready 4242 ms before it is needed
+12-27 21:04:04.576  2932  3257 I LiveSubs: heard language fr
+12-27 21:04:06.811  2932  3211 I LiveSubs: [online 995 ms, 0 ms after speech] hier ne gagne pas les match d'aujourd'hui => لا تضمن انتصارات الأمس انتصارات اليوم
+12-27 21:04:06.811  2932  3211 I LiveSubs: player: ready 2552 ms before it is needed
+12-27 21:04:07.913  2932  3211 I LiveSubs: [online 887 ms, 0 ms after speech] les hommes vont => الرجال سوف
+12-27 21:04:07.913  2932  3211 I LiveSubs: player: ready 3841 ms before it is needed
+12-27 21:04:10.112  2932  3211 I LiveSubs: [online 936 ms, 0 ms after speech] d'hier ne gagne pas les match d'aujourd'hui => لا تضمن مكاسب الأمس الفوز في مباريات اليوم
+12-27 21:04:10.112  2932  3211 I LiveSubs: player: ready 2842 ms before it is needed
+12-27 21:04:12.773  2932  3211 I LiveSubs: [cache 0 ms, 0 ms after speech] les hormones d'hier ne gagne pas les match d'aujourd'hui => هرمونات الأمس لا تحسم مباريات اليوم
+12-27 21:04:12.773  2932  3211 I LiveSubs: player: ready 2355 ms before it is needed

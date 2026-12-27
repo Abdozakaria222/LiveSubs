@@ -1,0 +1,62 @@
+LiveSubs 3.0
+Google sdk_gphone_x86_64 (generic_x86_64_arm64) board=goldfish_x86_64 hardware=ranchu
+Android 11 SDK 30  build sdk_gphone_x86_64-userdebug 11 RSR1.240422.006 12134477 dev-keys
+ABIs x86_64, x86, arm64-v8a, armeabi-v7a, armeabi  cores 4  max ?
+RAM 3929 MB, free 2754 MB
+root program: true   overlay allowed: true   projection screen: true
+root in use: false
+web view: com.google.android.webview 83.0.4103.106
+engine: 
+
+== audio inputs and outputs ==
+out type 2  sdk_gphone_x86_64
+out type 18  sdk_gphone_x86_64
+in  type 25  sdk_gphone_x86_64
+in  type 18  sdk_gphone_x86_64
+in  type 16  sdk_gphone_x86_64
+in  type 15  sdk_gphone_x86_64
+
+== television apps ==
+com.abdo.livesubs.tv  3.0  target 34
+com.google.android.overlay.googlewebview  1.0  target 30
+com.abdo.livesubs.tv.test  null  target 34
+com.google.android.webview  83.0.4103.106  target 30
+com.google.android.gms  20.18.17 (040800-311416286)  target 30
+com.google.android.tts  22.10.313224691  target 29
+com.android.wallpaper.livepicker  11  target 30
+
+== journal ==
+20:59:00.494  speed: 2 threads, rtf 0.196
+20:59:06.790  speed: 3 threads, rtf 0.199
+20:59:07.078  built-in translator: loading
+20:59:07.680  built-in translator: WebAssembly.instantiate(): Compiling function #74 failed: Invalid opcode (enable with --experimental-wasm-threads) @+21043
+20:59:08.057  Google online: opening
+20:59:10.099  Google online: ready
+
+== system ==
+-- sound cards
+cat: /proc/asound/cards: Permission denied
+cat: /proc/asound/pcm: Permission denied
+-- devices
+ls: /dev: Permission denied
+-- vendor status
+-- capture tools
+-- audio policy
+/system/etc/audio_effects.conf
+/vendor/etc/audio_effects.xml
+/vendor/etc/audio_policy_configuration.xml
+/vendor/etc/audio_policy_volumes.xml
+/vendor/etc/media_codecs_google_audio.xml
+/vendor/etc/primary_audio_policy_configuration.xml
+/vendor/etc/r_submix_audio_policy_configuration.xml
+        <!-- Remote Submix Audio HAL -->
+        <xi:include href="r_submix_audio_policy_configuration.xml"/>
+-- audio libraries
+android.hardware.audio.effect@6.0-impl.so
+android.hardware.audio@6.0-impl.so
+android.hardware.bluetooth.audio@2.0-impl.so
+audio.a2dp.default.so
+audio.hearing_aid.default.so
+audio.primary.default.so
+audio.r_submix.default.so
+
