@@ -3,8 +3,11 @@ package com.abdo.livesubs;
 import android.Manifest;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.hardware.display.DisplayManager;
+import android.media.projection.MediaProjectionConfig;
 import android.media.projection.MediaProjectionManager;
 import android.net.Uri;
 import android.os.Build;
@@ -12,6 +15,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
+import android.view.Display;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -41,8 +45,12 @@ public final class MainActivity extends Activity implements CaptionBus.Listener 
     private boolean starting;
     private boolean overlayAsked;
 
-    static boolean isPhone(android.content.Context c) {
-        return c.getPackageManager().hasSystemFeature(PackageManager.FEATURE_TELEPHONY);
+    /** Some receivers are built from telephone firmware and claim to be one. Their picture is never upright, though. */
+    static boolean isPhone(Context c) {
+        PackageManager m = c.getPackageManager();
+        Display.Mode d = c.getSystemService(DisplayManager.class).getDisplay(Display.DEFAULT_DISPLAY).getMode();
+        return m.hasSystemFeature(PackageManager.FEATURE_TELEPHONY) && !m.hasSystemFeature(PackageManager.FEATURE_LEANBACK)
+                && d.getPhysicalWidth() < d.getPhysicalHeight() && !DeviceReport.installed(c, T21_CHANNELS);
     }
 
     @Override protected void onCreate(Bundle b) {
@@ -94,6 +102,13 @@ public final class MainActivity extends Activity implements CaptionBus.Listener 
         setContentView(scroll);
         (phone ? listen : start).requestFocus();
         if (b == null && getIntent().getBooleanExtra(START_NOW, false) && CaptionService.mode == CaptionService.OFF) toggle();
+    }
+
+    /** The on/off icon was pressed while this page is still open behind the channel. */
+    @Override protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        setIntent(i);
+        if (i.getBooleanExtra(START_NOW, false) && CaptionService.mode == CaptionService.OFF) toggle();
     }
 
     private void grid(LinearLayout page, List<View> cards, boolean narrow) {
@@ -174,7 +189,10 @@ public final class MainActivity extends Activity implements CaptionBus.Listener 
         boolean wantsDevice = source == SourcePicker.AUTO || source == SourcePicker.DEVICE;
         if (Build.VERSION.SDK_INT >= 29 && wantsDevice) {
             try {
-                startActivityForResult(getSystemService(MediaProjectionManager.class).createScreenCaptureIntent(), REQ_PROJECTION);
+                MediaProjectionManager m = getSystemService(MediaProjectionManager.class);
+                // Android 14 and later would first ask for one single app to record
+                startActivityForResult(Build.VERSION.SDK_INT < 34 ? m.createScreenCaptureIntent()
+                        : m.createScreenCaptureIntent(MediaProjectionConfig.createConfigForDefaultDisplay()), REQ_PROJECTION);
                 return;
             } catch (ActivityNotFoundException e) {
                 // this firmware lacks the consent screen: the other sources remain

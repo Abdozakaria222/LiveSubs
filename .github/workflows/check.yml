@@ -1,12 +1,13 @@
-# Tries everything out before it reaches main: model comparison, build, and a walk through the app on an
-# Android 13 television emulator. Results go to the "results" branch.
+# Tries everything out before it reaches main: builds the app, walks through it on an Android 13 television emulator,
+# tries it on older and newer Android versions and on an ARM processor like the one in receivers.
+# APK, pictures and logs go to the "results" branch. "[speech]" in the commit message compares speech models.
 name: Check
 on:
   push:
     branches: [v3]
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   speech:
     if: contains(github.event.head_commit.message, '[speech]') || github.event_name == 'workflow_dispatch'
@@ -34,17 +35,14 @@ jobs:
             echo "== $m $f"; java -Dsherpa_onnx.native.path=$(ls -d sherpa-onnx-v2.0.4-$A-jni/lib) -cp cls com.abdo.livesubs.core.Replay $m $f 2 app/src/main/assets/models/lid || true
           done; done
 
-  emulator:
-    if: ${{ !contains(github.event.head_commit.message, '[arm]') }}
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
-      - name: Android SDK and KVM
+      - name: Android SDK
         run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
           echo "sdk.dir=$SDK" > local.properties
           yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
@@ -57,28 +55,67 @@ jobs:
             build/fetch/*.tgz
             build/fetch/*.onnx
           key: fetch-${{ hashFiles('scripts/fetch.sh', 'scripts/checksums.txt') }}
-      - name: Models and film clip
+      - name: Models and clips
         run: |
           pip install --quiet onnx numpy
           bash scripts/fetch.sh
+          x264="-c:v libx264 -preset veryfast -profile:v baseline -pix_fmt yuv420p -c:a aac -ar 48000 -ac 2 -movflags +faststart"
           curl -fL -sS -o film.mov https://download.blender.org/demo/movies/ToS/tears_of_steel_720p.mov
-          ffmpeg -nostdin -loglevel error -y -ss ${CLIP_FROM:-20} -t 110 -i film.mov -vf scale=1280:-2 -c:v libx264 -preset veryfast -profile:v baseline -pix_fmt yuv420p -c:a aac -ar 48000 -ac 2 -movflags +faststart clip.mp4
-          cp clip.mp4 app/src/androidTest/assets/clip.mp4; ls -la clip.mp4
-          # a French channel that is changed to an Arabic one
+          ffmpeg -nostdin -loglevel error -y -ss ${CLIP_FROM:-20} -t 110 -i film.mov -vf scale=1280:-2 $x264 clip.mp4
+          # a French film, and a French channel that is changed to an Arabic one
           curl -fL -sS https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/spoken-language-identification-test-wavs.tar.bz2 | tar xj
-          D=spoken-language-identification-test-wavs; ls $D | tr '\n' ' '
+          D=spoken-language-identification-test-wavs
           for l in fr ar; do ffmpeg -nostdin -loglevel error -y -stream_loop 30 -i $(ls $D/$l-*.wav | head -1) -t $([ $l = fr ] && echo 150 || echo 60) -ar 48000 -ac 2 $l.wav; done
-          ffmpeg -nostdin -loglevel error -y -i fr.wav -f lavfi -t 2 -i anullsrc=r=48000:cl=stereo -i ar.wav -f lavfi -i color=c=0x203040:s=1280x720:r=25 \
-            -filter_complex "[0:a][1:a][2:a]concat=n=3:v=0:a=1[a]" -map 3:v -map "[a]" -shortest -c:v libx264 -preset veryfast -profile:v baseline -pix_fmt yuv420p -c:a aac \
-            app/src/androidTest/assets/languages.mp4; ls -la app/src/androidTest/assets
+          blue="-f lavfi -i color=c=0x203040:s=1280x720:r=25"
+          ffmpeg -nostdin -loglevel error -y -i fr.wav $blue -map 1:v -map 0:a -shortest $x264 french.mp4
+          ffmpeg -nostdin -loglevel error -y -i fr.wav -f lavfi -t 2 -i anullsrc=r=48000:cl=stereo -i ar.wav $blue \
+            -filter_complex "[0:a][1:a][2:a]concat=n=3:v=0:a=1[a]" -map 3:v -map "[a]" -shortest $x264 app/src/androidTest/assets/languages.mp4
+          cp clip.mp4 app/src/androidTest/assets/clip.mp4; ls -la *.mp4 app/src/androidTest/assets
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "8.7" }
       - run: gradle testReleaseUnitTest assembleRelease -Pabis=arm64-v8a,armeabi-v7a --no-daemon
       - run: |
-          cp app/build/outputs/apk/release/app-release.apk LiveSubs.apk; ls -la LiveSubs.apk
+          cp app/build/outputs/apk/release/app-release.apk LiveSubs.apk; ls -la LiveSubs.apk; sha256sum LiveSubs.apk
           gradle assembleDebug assembleDebugAndroidTest assembleRelease -Pabis=x86_64 --no-daemon
           cp app/build/outputs/apk/release/app-release.apk release-x86.apk
           cp app/build/outputs/apk/debug/app-debug.apk app.apk; cp app/build/outputs/apk/androidTest/debug/*.apk test.apk
+      - name: Does it only use what Android 8 already has?
+        run: |
+          gradle lintRelease -Pabis=x86_64 --no-daemon > lint.log 2>&1 || tail -20 lint.log
+          python3 - <<'PY'
+          import glob, xml.etree.ElementTree as E
+          for f in glob.glob('app/build/reports/lint-results-*.xml'):
+              n = {}
+              for i in E.parse(f).getroot():
+                  n[i.get('id')] = n.get(i.get('id'), 0) + 1
+                  if i.get('id') in ('NewApi', 'InlinedApi', 'Override', 'MissingPermission', 'WrongConstant', 'ForegroundServiceType', 'ForegroundServicePermission') or i.get('severity') in ('Error', 'Fatal'):
+                      l = i.find('location'); print(i.get('severity'), i.get('id'), l.get('file').split('/app/')[-1], l.get('line'), i.get('message'))
+              print(f, n)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apks
+          path: |
+            LiveSubs.apk
+            release-x86.apk
+            app.apk
+            test.apk
+            clip.mp4
+            french.mp4
+          compression-level: 0
+          retention-days: 1
+
+  television:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apks }
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg > /dev/null
       - name: Android 13 television emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -90,16 +127,98 @@ jobs:
           ram-size: 4096M
           disk-size: 6000M
           emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -no-snapshot
-          script: bash scripts/ci/emulator.sh
+          script: OUT=out/television bash scripts/ci/emulator.sh
         env:
           ONLY: ${{ github.event.head_commit.message }}
-      - name: Keep results
-        if: always()
+      - if: always()
+        run: bash scripts/ci/smaller.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: out-television, path: out, retention-days: 1 }
+
+  versions:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [28, 30, 34]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apks }
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg > /dev/null
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: tv_1080p
+          cores: 4
+          ram-size: 4096M
+          disk-size: 6000M
+          emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -no-snapshot
+          script: bash scripts/ci/device.sh api${{ matrix.api }} release-x86.apk
+      - if: always()
+        run: bash scripts/ci/smaller.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "out-api${{ matrix.api }}", path: out, retention-days: 1 }
+
+  # The APK that people install, on a real ARM processor. GitHub's ARM machines cannot run an emulator, so Android
+  # runs in a container (redroid). This job gets no write access to anything.
+  arm:
+    needs: build
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@v4
+        with: { name: apks }
+      - name: What Android needs from the kernel
         run: |
-          mkdir -p out && cp -r shots out/ 2>/dev/null || true
-          for f in out/shots/*.png; do ffmpeg -nostdin -loglevel error -y -i "$f" -vf scale=1280:-2 -q:v 4 "${f%.png}.jpg" && rm "$f"; done
-          split -b 90M -d LiveSubs.apk out/LiveSubs.apk.part 2>/dev/null || true
-          echo "The pictures show Tears of Steel, (CC) Blender Foundation, mango.blender.org, CC BY 3.0, with subtitles drawn by the app." > out/README.txt
-          cd out && git init -q -b results && git config user.name github-actions && git config user.email actions@github.com
+          uname -r; lscpu | head -12
+          sudo apt-get update -qq
+          sudo apt-get install -y adb ffmpeg > /dev/null
+          sudo modprobe binder_linux devices="binder,hwbinder,vndbinder" || {
+            sudo apt-get install -y "linux-modules-extra-$(uname -r)" > /dev/null
+            sudo modprobe binder_linux devices="binder,hwbinder,vndbinder"; }
+          grep binder /proc/filesystems; ls -la /dev/*binder* || true
+      - name: Android on ARM
+        run: |
+          docker run -d --privileged --name android -v "$HOME/data:/data" -p 127.0.0.1:5555:5555 redroid/redroid:${{ vars.REDROID || '13.0.0_64only-latest' }} \
+            androidboot.redroid_width=1280 androidboot.redroid_height=720 androidboot.redroid_dpi=213 androidboot.redroid_fps=30 \
+            androidboot.redroid_gpu_mode=guest androidboot.use_memfd=1
+          export ANDROID_SERIAL=127.0.0.1:5555
+          for i in $(seq 60); do
+            adb connect $ANDROID_SERIAL > /dev/null 2>&1
+            [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 3
+          done
+          docker ps -a; [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] || { docker logs android | tail -50; sudo dmesg -T | tail -40; exit 1; }
+          bash scripts/ci/device.sh arm LiveSubs.apk
+      - if: always()
+        run: bash scripts/ci/smaller.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: out-arm, path: out, retention-days: 1 }
+
+  results:
+    needs: [build, television, versions, arm]
+    if: always() && needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: apks, path: apks }
+      - uses: actions/download-artifact@v4
+        with: { pattern: out-*, path: results, merge-multiple: true }
+      - run: |
+          split -b 90M -d apks/LiveSubs.apk results/LiveSubs.apk.part
+          echo "The pictures show Tears of Steel, (CC) Blender Foundation, mango.blender.org, CC BY 3.0, with subtitles drawn by the app." > results/README.txt
+          cd results && git init -q -b results && git config user.name github-actions && git config user.email actions@github.com
           git add -A && git commit -qm "Results of ${GITHUB_SHA}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" results
