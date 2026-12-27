@@ -12,6 +12,7 @@ import android.provider.Settings;
 import android.text.InputType;
 import android.view.Gravity;
 import android.view.WindowManager;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
@@ -166,6 +167,8 @@ public final class ListenActivity extends Activity implements CaptionBus.Listene
             return;
         }
         if (!host.isEmpty()) prefs.put(Prefs.PEER, host);
+        getSystemService(InputMethodManager.class).hideSoftInputFromWindow(getWindow().getDecorView().getWindowToken(), 0);
+        action.requestFocus();
         found.removeAllViews();
         CaptionService.startListen(this, host);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);

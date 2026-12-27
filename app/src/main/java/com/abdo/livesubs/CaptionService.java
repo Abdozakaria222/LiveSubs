@@ -190,11 +190,17 @@ public final class CaptionService extends Service {
         picker = new SourcePicker(this, SourcePicker.MIC, null, false, new SourcePicker.Listener() {
             @Override public void pcm(short[] d, int frames, int rate, int ch) { e.feed(d, frames, rate, ch); }
             @Override public void trying(String label, int i, int n, int round) { }
-            @Override public void found(String label) { sourceLabel = label; }
+            @Override public void found(String label) {
+                sourceLabel = label;
+                say("أسمع التلفزيون", 2500);
+            }
             @Override public void nothing(int round) { }
             @Override public void failed(String why) { say("تعذّر فتح الميكروفون", 0); }
         });
         picker.start();
+        main.postDelayed(() -> {
+            if (sourceLabel.isEmpty()) say("لا أسمع صوتًا بعد. قرّب الهاتف من سماعة التلفزيون", 0);
+        }, 12_000);
     }
 
     private void beginScreen() throws IOException {
