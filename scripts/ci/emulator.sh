@@ -64,7 +64,7 @@ echo "=== a French channel, then an Arabic one"
 adb shell am force-stop $P; adb shell am force-stop $P.test; adb logcat -c
 adb shell am start -W -n $P/$C.MainActivity --ez start_now true; sleep 3
 adb shell am start -S -n $P.test/$C.ChannelActivity --es clip languages.mp4
-for i in $(seq -w 1 24); do sleep 5; shot lang-$i; done
+for i in $(seq -w 1 38); do sleep 5; shot lang-$i; done
 adb logcat -d -s LiveSubs:V AndroidRuntime:E > "$OUT/lang.log"; grep -v page: "$OUT/lang.log" | cut -c1-260
 
 echo "=== lines that a phone sends to the receiver"
@@ -125,14 +125,14 @@ for i in $(seq -w 1 22); do sleep 2; shot stream-$i; done
 adb logcat -d -s LiveSubs:V AndroidRuntime:E ExoPlayerImplInternal:W > "$OUT/stream.log"; cat "$OUT/stream.log"
 kill $FILES $LIVE 2>/dev/null
 
-echo "=== the release build, freshly installed"
+echo "=== the release build, freshly installed; it must return to the channel by itself"
 adb shell am force-stop $P.test
 adb uninstall $P > /dev/null; adb install -r -g release-x86.apk
 adb shell appops set $P SYSTEM_ALERT_WINDOW allow; adb shell appops set $P PROJECT_MEDIA allow
 adb shell "mkdir -p /data/data/$P/shared_prefs && echo '<?xml version=\"1.0\" encoding=\"utf-8\"?><map><string name=\"channels_app\">$P.test</string></map>' > /data/data/$P/shared_prefs/livesubs.xml && chown -R \$(stat -c %u:%g /data/data/$P) /data/data/$P/shared_prefs && restorecon -R /data/data/$P/shared_prefs"
 adb logcat -c
 adb shell am start -W -n $P/$C.MainActivity --ez start_now true
-for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14; do sleep 2; shot release-$i; done
+for i in $(seq -w 1 18); do sleep 2; shot release-$i; done
 adb logcat -d -s LiveSubs:V AndroidRuntime:E > "$OUT/release.log"; cut -c1-250 "$OUT/release.log"
 
 echo "=== crashes"

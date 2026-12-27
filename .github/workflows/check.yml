@@ -66,7 +66,7 @@ jobs:
           # a French channel that is changed to an Arabic one
           curl -fL -sS https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/spoken-language-identification-test-wavs.tar.bz2 | tar xj
           D=spoken-language-identification-test-wavs; ls $D | tr '\n' ' '
-          for l in fr ar; do ffmpeg -nostdin -loglevel error -y -stream_loop 9 -i $(ls $D/$l-*.wav | head -1) -t $([ $l = fr ] && echo 75 || echo 45) -ar 48000 -ac 2 $l.wav; done
+          for l in fr ar; do ffmpeg -nostdin -loglevel error -y -stream_loop 30 -i $(ls $D/$l-*.wav | head -1) -t $([ $l = fr ] && echo 150 || echo 60) -ar 48000 -ac 2 $l.wav; done
           ffmpeg -nostdin -loglevel error -y -i fr.wav -f lavfi -t 2 -i anullsrc=r=48000:cl=stereo -i ar.wav -f lavfi -i color=c=0x203040:s=1280x720:r=25 \
             -filter_complex "[0:a][1:a][2:a]concat=n=3:v=0:a=1[a]" -map 3:v -map "[a]" -shortest -c:v libx264 -preset veryfast -profile:v baseline -pix_fmt yuv420p -c:a aac \
             app/src/androidTest/assets/languages.mp4; ls -la app/src/androidTest/assets
@@ -98,6 +98,7 @@ jobs:
           mkdir -p out && cp -r shots out/ 2>/dev/null || true
           for f in out/shots/*.png; do ffmpeg -nostdin -loglevel error -y -i "$f" -vf scale=1280:-2 -q:v 4 "${f%.png}.jpg" && rm "$f"; done
           split -b 90M -d LiveSubs.apk out/LiveSubs.apk.part 2>/dev/null || true
+          echo "The pictures show Tears of Steel, (CC) Blender Foundation, mango.blender.org, CC BY 3.0, with subtitles drawn by the app." > out/README.txt
           cd out && git init -q -b results && git config user.name github-actions && git config user.email actions@github.com
           git add -A && git commit -qm "Results of ${GITHUB_SHA}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" results

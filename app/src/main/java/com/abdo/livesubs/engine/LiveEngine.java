@@ -79,6 +79,7 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
     private String wantLang = "";
     private volatile File readyModel;           // finished download
     private volatile String readyLang = "", failedLang = "";
+    private volatile long retryAt;
     private long silentMs;
     private boolean gapReported;
     private long graceUntil;
@@ -205,6 +206,10 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
         String lang = director.current();
         if (!lang.equals(wantLang)) use(lang);
         if (readyModel != null && readyLang.equals(wantLang)) load(readyLang, readyModel);
+        if (engine == null && lang.equals(failedLang) && SystemClock.elapsedRealtime() > retryAt) {
+            failedLang = "";                    // perhaps the internet is back
+            use(lang);
+        }
         if (changeEnglish) changeEnglish();
         if (wantLighter) { wantLighter = false; lighter(); }
 
@@ -340,6 +345,7 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
                 out.status("تم تجهيز " + l.name, 2500);
             } catch (Exception e) {
                 failedLang = l.code;
+                retryAt = SystemClock.elapsedRealtime() + 60_000;
                 error = "download " + l.code + ": " + e;
                 out.status("تعذّر تنزيل حزمة " + l.name + "، تحقق من الإنترنت", 6000);
             }

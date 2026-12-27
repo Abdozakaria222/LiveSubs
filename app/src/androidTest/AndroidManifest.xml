@@ -4,6 +4,11 @@
         <!-- stands in for the satellite app: a separate app that plays a film full screen -->
         <activity android:name="com.abdo.livesubs.ChannelActivity" android:exported="true"
             android:screenOrientation="landscape"
-            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"/>
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
     </application>
 </manifest>
