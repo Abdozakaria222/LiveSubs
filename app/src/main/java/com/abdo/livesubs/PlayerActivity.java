@@ -191,6 +191,7 @@ public final class PlayerActivity extends Activity implements Player.Listener {
             if (sink != null && cues != null) {
                 long pos = sink.positionMs();
                 if (pos != Long.MIN_VALUE) {
+                    if (engine != null && !sink.holding()) engine.playingAt(pos);
                     captions.show(cues.at(pos));
                     if (status.startsWith("تجهيز البث") && !sink.holding()) say("", 0);
                 }

@@ -44,6 +44,8 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
     /** Below this, one to three words are nearly always music or shouting that sounded like speech. */
     private static final float NOISE = -1.3f;
     private static final int LID_RATE = 16000;
+    /** In the player: how late the recognizer may be, and how far ahead of the picture it continues after that. */
+    private static final int LATE_MS = 2000, AHEAD_MS = 2000;
 
     private static final class Block {
         final float[] pcm; final double level; final long at; final int ms;
@@ -53,7 +55,7 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
     private final Context ctx;
     private final Prefs prefs;
     private final Output out;
-    private final boolean realtime;             // false in the player: never drop anything
+    private final boolean realtime;             // false in the player, which runs a few seconds behind
     private final Pages pages;
     private final DeviceTranslator device;
     private final Pages.Remote web;             // null when the viewer wants everything on the device
@@ -88,6 +90,7 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
     private boolean lighterAsked;
     private volatile boolean hearing, wantLighter;
     private volatile boolean changeEnglish;     // the lighter model has arrived
+    private volatile long playing = Long.MIN_VALUE;
     private final float[] lidRing = new float[LID_RATE * LanguageDirector.WINDOW_MS / 1000];
     private int lidPos, lidFill;
     private volatile boolean lidBusy;
@@ -148,10 +151,14 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
 
     /** The picture jumped (seek, new channel in the player): forget everything heard so far. */
     public void flush() {
+        playing = Long.MIN_VALUE;
         queue.clear();
         queue.add(new Block(null, 0, 0, 0));
         pipeline.clear();
     }
+
+    /** In the player: what is on the screen now, on the clock that {@link #feed(short[], int, int, int, long)} gets. */
+    public void playingAt(long ms) { playing = ms; }
 
     // ------------------------------------------------------------------ recognition thread
 
@@ -190,6 +197,7 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
             return;
         }
         if (realtime) dropWhenLate();
+        else if (tooLate(b)) return;
 
         if (b.level > SOUND) {
             silentMs = 0;
@@ -250,6 +258,26 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
         }
     }
 
+    /**
+     * In the player: a voice that was heard seconds ago needs no subtitle any more. Without this, a box that is
+     * a little too slow would fall further behind all the time and never show a line in time again.
+     */
+    private boolean tooLate(Block b) {
+        long now = playing;
+        if (now == Long.MIN_VALUE || b.at > now - LATE_MS) return false;
+        int skipped = b.ms;
+        for (Block q; (q = queue.peek()) != null && q.pcm != null && q.at < now + AHEAD_MS; ) {
+            queue.poll();
+            skipped += q.ms;
+        }
+        dropped += skipped;
+        Journal.add("player: " + skipped + " ms skipped, rtf " + Math.round(rtf * 100) / 100.0);
+        if (engine != null) engine.reset();
+        tracker.reset();
+        if (SystemClock.elapsedRealtime() > graceUntil && ++lagged >= 2) lighter();
+        return true;
+    }
+
     private int backlogMs() {
         int ms = 0;
         for (Block q : queue) ms += q.ms;
@@ -271,6 +299,7 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
         if (prefs.light() && ModelStore.hasLight(ctx)) return;                 // already using it
         Journal.add("asking for the lighter model, rtf " + rtf);
         loadThread.execute(() -> {
+            Process.setThreadPriority(5);                       // the box has its hands full as it is
             try {
                 ModelStore.light(ctx, pct -> { if (pct % 10 == 0) out.status("أنزّل محرّكًا أخف يناسب هذا المعالج: " + pct + "٪", 0); });
                 prefs.put(Prefs.LIGHT, true);
@@ -280,6 +309,8 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
                 error = "lighter model: " + e;
                 Journal.add("lighter model", e);
                 out.status(BUSY, 5000);
+            } finally {
+                Process.setThreadPriority(Process.THREAD_PRIORITY_DEFAULT);
             }
         });
     }

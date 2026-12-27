@@ -147,6 +147,9 @@ jobs:
       fail-fast: false
       matrix:
         api: [28, 30, 34]
+        cores: [4]
+        include:
+          - { api: 31, cores: 2 }                 # a box that is too slow for the large speech model
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -163,7 +166,7 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: tv_1080p
-          cores: 4
+          cores: ${{ matrix.cores }}
           ram-size: 4096M
           disk-size: 6000M
           emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -no-snapshot

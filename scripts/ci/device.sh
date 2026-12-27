@@ -52,7 +52,7 @@ for clip in clip french; do
   # the container has no working video decoder
   [ -z "${SOUND_ONLY:-}" ] || ffmpeg -nostdin -loglevel error -y -i $clip.mp4 -vn -c copy -f mp4 sound.mp4 && [ -z "${SOUND_ONLY:-}" ] || mv sound.mp4 $clip.mp4
   adb shell am start -W -a android.intent.action.VIEW -t video/mp4 -d http://127.0.0.1:8099/$clip.mp4 -n $P/$C.PlayerActivity
-  for i in $(seq -w 1 "$([ $clip = clip ] && echo 12 || echo 22)"); do sleep 5; shot $clip-$i; done
+  for i in $(seq -w 1 "$([ $clip = clip ] && echo 20 || echo 22)"); do sleep 5; shot $clip-$i; done
   logs $clip
   adb shell input keyevent BACK; sleep 2
 done
