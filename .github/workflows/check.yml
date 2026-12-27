@@ -180,10 +180,6 @@ jobs:
   # A phone beside the television: the film's sound is fed into its microphone.
   phone:
     needs: build
-    strategy:
-      fail-fast: false
-      matrix:
-        api: [30, 33]
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -197,7 +193,7 @@ jobs:
           pip install --quiet grpcio grpcio-tools
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: ${{ matrix.api }}
+          api-level: 30                         # later emulators do not pass the voice on
           target: google_apis
           arch: x86_64
           profile: pixel_6
@@ -205,12 +201,12 @@ jobs:
           ram-size: 4096M
           disk-size: 6000M
           emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -no-snapshot -grpc 8554 -allow-host-audio
-          script: bash scripts/ci/phone.sh phone${{ matrix.api }}
+          script: bash scripts/ci/phone.sh phone
       - if: always()
         run: bash scripts/ci/smaller.sh
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: "out-phone${{ matrix.api }}", path: out, retention-days: 1 }
+        with: { name: out-phone, path: out, retention-days: 1 }
 
   # The APK that people install, on a real ARM processor. GitHub's ARM machines cannot run an emulator, so Android
   # runs in a container (redroid). This job gets no write access to anything.

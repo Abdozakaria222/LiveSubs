@@ -46,6 +46,8 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
     private static final int LID_RATE = 16000;
     /** In the player: how late the recognizer may be, and how far ahead of the picture it continues after that. */
     private static final int LATE_MS = 2000, AHEAD_MS = 2000;
+    /** Working this much longer on the sound than it lasts, a box needs the lighter model at once. */
+    private static final double HOPELESS = 1.5;
 
     private static final class Block {
         final float[] pcm; final double level; final long at; final int ms;
@@ -252,10 +254,9 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
         if (engine != null) engine.reset();
         tracker.reset();
         behindSince = 0;
-        if (++lagged == 2) {
-            if (engineLang.equals("en") && !prefs.light()) lighter();
-            else out.status(BUSY, 5000);
-        }
+        if (++lagged < 2 && rtf < HOPELESS) return;
+        if (engineLang.equals("en") && !prefs.light()) lighter();
+        else if (lagged == 2) out.status(BUSY, 5000);
     }
 
     /**
@@ -274,7 +275,7 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
         Journal.add("player: " + skipped + " ms skipped, rtf " + Math.round(rtf * 100) / 100.0);
         if (engine != null) engine.reset();
         tracker.reset();
-        if (SystemClock.elapsedRealtime() > graceUntil && ++lagged >= 2) lighter();
+        if (SystemClock.elapsedRealtime() > graceUntil && (++lagged >= 2 || rtf > HOPELESS)) lighter();
         return true;
     }
 
@@ -387,7 +388,7 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
 
     private void load(String lang, File dir) {
         readyModel = null;
-        if (lang.equals(engineLang) && engine != null) return;
+        if (!running || lang.equals(engineLang) && engine != null) return;
         drop();
         long t0 = SystemClock.elapsedRealtime();
         try {

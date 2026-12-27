@@ -59,7 +59,7 @@ public final class PlayerActivity extends Activity implements Player.Listener {
     private CueTrack cues;
     private LookaheadSink sink;
     private Uri uri;
-    private boolean asHls;
+    private boolean asHls, visible;
     private int retries, late;
     private String status = "";
     public static volatile String debug = "";
@@ -106,17 +106,19 @@ public final class PlayerActivity extends Activity implements Player.Listener {
 
     @Override protected void onStart() {
         super.onStart();
+        visible = true;
         if (CaptionService.mode == CaptionService.LIVE) CaptionService.stop(this);      // one translator is enough
         open();
     }
 
     @Override protected void onStop() {
+        visible = false;
         close();
         super.onStop();
     }
 
     private void open() {
-        if (uri == null || player != null) return;
+        if (uri == null || player != null || !visible) return;
         int delay = prefs.delay() * 1000;
         float dpWide = getResources().getConfiguration().screenWidthDp;
         cues = new CueTrack(Prefs.lineChars(prefs.font(), dpWide));
@@ -180,7 +182,12 @@ public final class PlayerActivity extends Activity implements Player.Listener {
 
     private void close() {
         main.removeCallbacksAndMessages(null);
-        if (player != null) { player.release(); player = null; }
+        ExoPlayer old = player;
+        player = null;
+        if (old != null) {
+            old.removeListener(this);       // on a slow box the farewell itself can be reported as an error
+            old.release();
+        }
         if (engine != null) { engine.close(); engine = null; CaptionService.engine = null; }
         captions.show(java.util.Collections.emptyList());
     }
