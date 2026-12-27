@@ -63,6 +63,13 @@ jobs:
           curl -fL -sS -o film.mov https://download.blender.org/demo/movies/ToS/tears_of_steel_720p.mov
           ffmpeg -nostdin -loglevel error -y -ss ${CLIP_FROM:-20} -t 110 -i film.mov -vf scale=1280:-2 -c:v libx264 -preset veryfast -profile:v baseline -pix_fmt yuv420p -c:a aac -ar 48000 -ac 2 -movflags +faststart clip.mp4
           cp clip.mp4 app/src/androidTest/assets/clip.mp4; ls -la clip.mp4
+          # a French channel that is changed to an Arabic one
+          curl -fL -sS https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/spoken-language-identification-test-wavs.tar.bz2 | tar xj
+          D=spoken-language-identification-test-wavs; ls $D | tr '\n' ' '
+          for l in fr ar; do ffmpeg -nostdin -loglevel error -y -stream_loop 9 -i $(ls $D/$l-*.wav | head -1) -t $([ $l = fr ] && echo 75 || echo 45) -ar 48000 -ac 2 $l.wav; done
+          ffmpeg -nostdin -loglevel error -y -i fr.wav -f lavfi -t 2 -i anullsrc=r=48000:cl=stereo -i ar.wav -f lavfi -i color=c=0x203040:s=1280x720:r=25 \
+            -filter_complex "[0:a][1:a][2:a]concat=n=3:v=0:a=1[a]" -map 3:v -map "[a]" -shortest -c:v libx264 -preset veryfast -profile:v baseline -pix_fmt yuv420p -c:a aac \
+            app/src/androidTest/assets/languages.mp4; ls -la app/src/androidTest/assets
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "8.7" }
       - run: gradle testReleaseUnitTest assembleRelease -Pabis=arm64-v8a,armeabi-v7a --no-daemon

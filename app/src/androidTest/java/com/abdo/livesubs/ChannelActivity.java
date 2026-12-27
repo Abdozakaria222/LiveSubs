@@ -10,7 +10,7 @@ import android.view.SurfaceHolder;
 import android.view.SurfaceView;
 import android.view.WindowManager;
 
-/** Plays the test clip from this APK's assets, like any other television app would. */
+/** Plays a test clip from this APK's assets, like any other television app would. "--es clip name.mp4" picks another. */
 public final class ChannelActivity extends Activity implements SurfaceHolder.Callback {
 
     private MediaPlayer player;
@@ -24,7 +24,8 @@ public final class ChannelActivity extends Activity implements SurfaceHolder.Cal
     }
 
     @Override public void surfaceCreated(SurfaceHolder h) {
-        try (AssetFileDescriptor f = getAssets().openFd("clip.mp4")) {
+        String clip = getIntent().getStringExtra("clip");
+        try (AssetFileDescriptor f = getAssets().openFd(clip == null ? "clip.mp4" : clip)) {
             player = new MediaPlayer();
             player.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
                     .setContentType(AudioAttributes.CONTENT_TYPE_MOVIE).build());
