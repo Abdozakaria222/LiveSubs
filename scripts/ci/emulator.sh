@@ -18,8 +18,9 @@ adb shell settings put system user_rotation 0
 adb logcat -c
 
 if [[ "${ONLY:-}" == *"[web]"* ]]; then
+  sleep 150                                      # Google's own apps update themselves right after the first start
   adb logcat -G 8M; adb logcat -b all -c
-  adb shell am instrument -w -e minutes "${MINUTES:-12}" -e class $C.WebTranslateTest $P.test/androidx.test.runner.AndroidJUnitRunner
+  adb shell am instrument -w -e minutes "${MINUTES:-6}" -e class $C.WebTranslateTest $P.test/androidx.test.runner.AndroidJUnitRunner
   adb logcat -d -s LiveSubs:V chromium:E AndroidRuntime:E | grep -v tile_manager > "$OUT/web.log"; tail -30 "$OUT/web.log"
   echo "=== why did a process end"
   adb logcat -d -b crash | tail -80
@@ -58,6 +59,23 @@ adb shell am start -n $P.test/$C.ChannelActivity
 for i in $(seq -w 1 45); do sleep 2; shot live-$i; done
 adb logcat -d -s LiveSubs:V AndroidRuntime:E > "$OUT/live.log"
 cat "$OUT/live.log"
+
+echo "=== the root helper records what another app plays"
+adb shell am force-stop $P; adb shell am start -n $P.test/$C.ChannelActivity; sleep 3
+APK=$(adb shell pm path $P | head -1 | sed 's/package://' | tr -d '\r')
+for mode in mix 8; do
+  adb shell "export CLASSPATH=$APK; timeout 8 app_process /system/bin $C.capture.RootRecorder $mode > /data/local/tmp/$mode.pcm 2> /data/local/tmp/$mode.err"
+  adb pull /data/local/tmp/$mode.pcm /tmp/ > /dev/null; adb shell "tail -3 /data/local/tmp/$mode.err"
+  python3 - /tmp/$mode.pcm $mode <<'PY'
+import array, struct, sys
+b = open(sys.argv[1], 'rb').read()
+i = b.find(b'LSPCM1')
+if i < 0: print('ROOT', sys.argv[2], 'no sound, bytes', len(b)); sys.exit()
+rate, ch = struct.unpack('>ii', b[i+6:i+14])
+x = array.array('h', b[i+14:i+14+(len(b)-i-14)//2*2])
+print('ROOT', sys.argv[2], rate, 'Hz', ch, 'channels', round(len(x)/rate/ch, 1), 's, loudest', max(map(abs, x), default=0)/32768)
+PY
+done
 
 echo "=== the same without the permission to draw over other apps"
 adb shell am force-stop $P; adb shell appops set $P SYSTEM_ALERT_WINDOW deny

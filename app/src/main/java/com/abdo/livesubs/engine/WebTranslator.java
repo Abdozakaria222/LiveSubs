@@ -3,6 +3,7 @@ package com.abdo.livesubs.engine;
 import android.content.Context;
 import android.os.SystemClock;
 
+import com.abdo.livesubs.BuildConfig;
 import com.abdo.livesubs.Journal;
 import com.abdo.livesubs.core.Translator;
 
@@ -49,7 +50,8 @@ final class WebTranslator implements Translator, HiddenPage.Owner {
         state = "opening";
         int mine = ++visit;
         String code = lang.equals("zh") ? "zh-CN" : lang.equals("he") ? "iw" : lang;
-        page.load(HiddenPage.ORIGIN, PAGE.replace("%LANG%", code).replace("%HELLO%", hello()));
+        page.load(HiddenPage.ORIGIN, PAGE.replace("%LANG%", code).replace("%HELLO%", hello())
+                .replace("%DEBUG%", String.valueOf(BuildConfig.DEBUG)));
         page.main.postDelayed(() -> { if (!up && mine == visit) rest("no answer"); }, 20_000);
     }
 
@@ -124,20 +126,37 @@ final class WebTranslator implements Translator, HiddenPage.Owner {
         page.close();
     }
 
-    private static final String PAGE = "<!doctype html><html lang='%LANG%'><head><meta charset='utf-8'><title>LiveSubs</title>"
-            + "<script>document.cookie='googtrans=/%LANG%/ar;path=/';"
+    /**
+     * The page. Chrome slows the clock of pages that nobody sees down to one tick per second, and the widget
+     * collects its work with timers. A worker's clock keeps its pace, so the page takes its timers from there.
+     */
+    private static final String PAGE = "<!doctype html><html lang='%LANG%'><head><meta charset='utf-8'><title>LiveSubs</title><script>"
+            + "(function(){var next=1,jobs={};"
+            + "var clock=new Worker(URL.createObjectURL(new Blob(["
+            + "'onmessage=function(e){var m=e.data;setTimeout(function(){postMessage(m[0])},m[1])}'])));"
+            + "clock.onmessage=function(e){var j=jobs[e.data];if(j){delete jobs[e.data];j[0].apply(window,j[1])}};"
+            + "var plain=window.setTimeout.bind(window),stop=window.clearTimeout.bind(window);"
+            + "window.setTimeout=function(f,ms){if(typeof f!=='function')return plain(f,ms);"
+            + "var id=1e9+next++;jobs[id]=[f,Array.prototype.slice.call(arguments,2)];clock.postMessage([id,+ms||0]);return id};"
+            + "window.clearTimeout=function(id){if(id>=1e9)delete jobs[id];else stop(id)};})();"
+            + "document.cookie='googtrans=/%LANG%/ar;path=/';"
             + "function googleTranslateElementInit(){new google.translate.TranslateElement("
             + "{pageLanguage:'%LANG%',includedLanguages:'ar',autoDisplay:false},'g');}</script></head>"
             // fully transparent: laid out like any page, but nothing is ever painted
             + "<body style='opacity:0'><div id='g' class='notranslate'></div><div id='box'></div><script>"
             + "var box=document.getElementById('box');"
-            + "function ask(id,text){var p=document.createElement('p');p.textContent=text;box.appendChild(p);"
+            + "function ask(id,text){var from=performance.now(),p=document.createElement('p');p.textContent=text;box.appendChild(p);"
             + "var o=new MutationObserver(check);"
             + "function check(){var t=p.textContent;if(t!==text&&/[\\u0621-\\u064a]/.test(t)){o.disconnect();"
-            + "if(id)App.answer(id,t);else App.up('');setTimeout(function(){p.remove()},2000);}}"
+            + "if(id)App.answer(id,t);else App.up('');tell(from);setTimeout(function(){p.remove()},2000);}}"
             + "o.observe(p,{childList:true,subtree:true,characterData:true});"
             + "setTimeout(function(){o.disconnect();p.remove()},9000);}"
-            + "</script><script>%HELLO%</script>"
+            // where the time went: until the request left, on the network, until the page changed
+            + "function tell(from){if(!%DEBUG%)return;var now=performance.now(),l=performance.getEntriesByType('resource'),"
+            + "r=l[l.length-1];performance.clearResourceTimings();"
+            + "App.note(r?'left after '+Math.round(r.startTime-from)+', network '+Math.round(r.duration)+', shown after '"
+            + "+Math.round(now-r.startTime-r.duration)+' ms, '+l.length+' requests, '+document.visibilityState:'no request');}"
+            + "%HELLO%</script>"
             + "<script src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit'></script>"
             + "</body></html>";
 }

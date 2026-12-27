@@ -132,6 +132,7 @@ final class HiddenPage {
     private final class Bridge {
         @JavascriptInterface public void up(String note) { owner.up(note); }
         @JavascriptInterface public void down(String why) { owner.down(why); }
+        @JavascriptInterface public void note(String s) { Journal.add("page: " + s); }
         @JavascriptInterface public void answer(int id, String text) {
             CompletableFuture<String> f = waiting.remove(id);
             if (f != null) f.complete(text);

@@ -74,6 +74,7 @@ public final class CheckActivity extends Activity {
         ScrollView scroll = new ScrollView(this);
         scroll.setBackgroundColor(Kit.INK);
         scroll.setFocusable(true);
+        scroll.setDefaultFocusHighlightEnabled(false);      // the whole page would turn grey
         scroll.addView(list);
         setContentView(scroll);
     }
