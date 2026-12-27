@@ -68,7 +68,8 @@ jobs:
       - run: gradle testReleaseUnitTest assembleRelease -Pabis=arm64-v8a,armeabi-v7a --no-daemon
       - run: |
           cp app/build/outputs/apk/release/app-release.apk LiveSubs.apk; ls -la LiveSubs.apk
-          gradle assembleDebug assembleDebugAndroidTest -Pabis=x86_64 --no-daemon
+          gradle assembleDebug assembleDebugAndroidTest assembleRelease -Pabis=x86_64 --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk release-x86.apk
           cp app/build/outputs/apk/debug/app-debug.apk app.apk; cp app/build/outputs/apk/androidTest/debug/*.apk test.apk
       - name: Android 13 television emulator
         uses: reactivecircus/android-emulator-runner@v2

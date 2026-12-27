@@ -61,7 +61,7 @@ adb logcat -d -s LiveSubs:V AndroidRuntime:E > "$OUT/live.log"
 cat "$OUT/live.log"
 
 echo "=== lines that a phone sends to the receiver"
-adb shell am force-stop $P; adb shell am start -n $P.test/$C.ChannelActivity; sleep 2
+adb shell am force-stop $P; adb shell am force-stop $P.test; adb shell am start -n $P.test/$C.ChannelActivity; sleep 2
 adb shell am start-foreground-service -n $P/$C.CaptionService --ei mode 3; sleep 3; shot link-0
 adb forward tcp:8765 tcp:8765
 python3 - <<'PY' &
@@ -78,10 +78,10 @@ sleep 2; shot link-1; sleep 3; shot link-2; sleep 1.5; shot link-3; wait $!; sle
 adb shell am force-stop $P
 
 echo "=== the root helper records what another app plays"
-adb shell am force-stop $P; adb shell am start -n $P.test/$C.ChannelActivity; sleep 3
+adb shell am force-stop $P; adb shell am force-stop $P.test; adb shell am start -n $P.test/$C.ChannelActivity; sleep 3
 APK=$(adb shell pm path $P | head -1 | sed 's/package://' | tr -d '\r')
 for mode in mix 8; do
-  adb shell "export CLASSPATH=$APK; timeout 8 app_process /system/bin $C.capture.RootRecorder $mode > /data/local/tmp/$mode.pcm 2> /data/local/tmp/$mode.err"
+  adb shell "am force-stop $P.test; am start -n $P.test/$C.ChannelActivity > /dev/null; sleep 2; export CLASSPATH=$APK; timeout 9 app_process /system/bin $C.capture.RootRecorder $mode > /data/local/tmp/$mode.pcm 2> /data/local/tmp/$mode.err"
   adb pull /data/local/tmp/$mode.pcm /tmp/ > /dev/null; adb shell "tail -3 /data/local/tmp/$mode.err"
   python3 - /tmp/$mode.pcm $mode <<'PY'
 import array, struct, sys
@@ -117,6 +117,15 @@ adb shell am start -W -a android.intent.action.VIEW -d http://10.0.2.2:8098/live
 for i in $(seq -w 1 22); do sleep 2; shot stream-$i; done
 adb logcat -d -s LiveSubs:V AndroidRuntime:E ExoPlayerImplInternal:W > "$OUT/stream.log"; cat "$OUT/stream.log"
 kill $FILES $LIVE 2>/dev/null
+
+echo "=== the release build, freshly installed"
+adb uninstall $P > /dev/null; adb install -r -g release-x86.apk
+adb shell appops set $P SYSTEM_ALERT_WINDOW allow; adb shell appops set $P PROJECT_MEDIA allow
+adb shell "mkdir -p /data/data/$P/shared_prefs && echo '<?xml version=\"1.0\" encoding=\"utf-8\"?><map><string name=\"channels_app\">$P.test</string></map>' > /data/data/$P/shared_prefs/livesubs.xml && chown -R \$(stat -c %u:%g /data/data/$P) /data/data/$P/shared_prefs && restorecon -R /data/data/$P/shared_prefs"
+adb logcat -c
+adb shell am start -W -n $P/$C.MainActivity --ez start_now true
+for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14; do sleep 2; shot release-$i; done
+adb logcat -d -s LiveSubs:V AndroidRuntime:E > "$OUT/release.log"; cut -c1-250 "$OUT/release.log"
 
 echo "=== crashes"
 adb logcat -d -b crash > "$OUT/crash.log"; cat "$OUT/crash.log"
