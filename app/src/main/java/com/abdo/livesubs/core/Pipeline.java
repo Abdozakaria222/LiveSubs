@@ -3,6 +3,8 @@ package com.abdo.livesubs.core;
 import java.util.ArrayDeque;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -13,9 +15,9 @@ import java.util.concurrent.TimeoutException;
  * Sentence in, Arabic subtitle out.
  *
  * Finished sentences always go first and in order. While somebody is still talking, the newest version of
- * the open sentence is translated on the device in between, so text appears during the speech. For the
- * final version an online service may be asked too; it wins only if it answers within a short deadline,
- * otherwise the on-device result is shown. Nothing ever waits for the network longer than that.
+ * the open sentence is translated on the device in between, so text appears during the speech. The final
+ * version comes from the online service, which normally needs a fifth of a second. When it is slower than
+ * that, the device prepares its own translation in reserve, and at the deadline the reserve is shown.
  */
 public final class Pipeline {
 
@@ -28,6 +30,10 @@ public final class Pipeline {
     }
 
     private static final int CACHE = 400;
+    /** The online answer gets this long before the device starts to work on a reserve. */
+    private static final long RESERVE_AFTER = 300;
+    /** With no reserve at all, a late line is still better than none. */
+    private static final long LAST_CHANCE = 2500;
 
     private final Translator quick;
     private final Translator best;                  // may be null
@@ -50,7 +56,8 @@ public final class Pipeline {
     private long epoch;                             // raised by clear(): older work is thrown away
 
     private String lastPartialSource = "";
-    private long lastPartialAt, lastPartialId;
+    private long lastPartialAt, lastPartialId, shownId = Long.MIN_VALUE;
+    private long partialCost;                       // how long the device needs for a growing sentence
     private String before = "";
 
     private final Map<String, String> cache = new LinkedHashMap<String, String>(64, 0.75f, true) {
@@ -141,7 +148,8 @@ public final class Pipeline {
     /** Time until the growing sentence may be translated again. */
     private long waitMs() {
         if (open == null) return 0;                 // wait() without limit
-        long left = lastPartialAt + partialGapMs - now();
+        // a slow box gets longer pauses, so that translating never takes the processor away from listening
+        long left = lastPartialAt + Math.max(partialGapMs, partialCost * 2) - now();
         return Math.max(1, left);
     }
 
@@ -149,19 +157,26 @@ public final class Pipeline {
 
     private void grow(SentenceTracker.Piece p, long myEpoch) throws Exception {
         String src = lang;
-        String text = src.equals("en") ? TextTidy.clean(p.text) : p.text.trim();
+        String text = src.equals("en") ? TextTidy.settled(TextTidy.clean(p.text)) : p.text.trim();
         int words = TextTidy.countWords(text);
+        if (words == 0) return;
         if (p.id == lastPartialId && text.equals(lastPartialSource)) return;
-        // one or two words say little, and their translation usually changes completely
-        if (words < 3 && p.endMs - p.startMs < 900) return;
+        // short sentences are over in a moment and then appear at once in their final form
+        if (words < 4 && p.endMs - p.startMs < 1400 && p.quietMs < 500) return;
         if (!quick.ready(src)) return;
         lastPartialAt = now();
         lastPartialSource = text;
         lastPartialId = p.id;
         String ar = src.equals("en") ? idioms.lines(text) : null;
-        if (ar == null) ar = quick.translate(src.equals("en") ? idioms.plain(text) : text, src, "");
+        if (ar == null) {
+            ar = quick.translate(src.equals("en") ? idioms.plain(text) : text, src, "");
+            partialCost = (partialCost * 3 + now() - lastPartialAt) / 4;
+        }
         ar = ArabicText.polish(ar);
-        if (!ar.isEmpty() && closedId < p.id && current(myEpoch)) sink.partial(p.id, ar);
+        if (!ar.isEmpty() && closedId < p.id && current(myEpoch)) {
+            shownId = p.id;
+            sink.partial(p.id, ar);
+        }
     }
 
     private void finish(SentenceTracker.Piece p, long myEpoch) throws Exception {
@@ -173,14 +188,13 @@ public final class Pipeline {
             if (current(myEpoch)) sink.done(p, text, "", "empty", 0);
             return;
         }
-        String ready = en ? idioms.lines(text) : null;
+        String ready = !hasLetters(text) ? text : en ? idioms.lines(text) : null;       // "10, 9, 8..." stays as it is
         if (ready != null) {
             before = text;
             if (current(myEpoch)) sink.done(p, text, ArabicText.polish(ready), "phrase", now() - t0);
             return;
         }
-        String plain = en ? idioms.plain(text) : text;
-        String key = src + '|' + plain;
+        String key = src + '|' + text;
         String hit = cache.get(key);
         if (hit != null) {
             before = text;
@@ -188,35 +202,51 @@ public final class Pipeline {
             return;
         }
 
+        // the online service knows idioms well and gets the original words
         Future<String> online = null;
         if (best != null && best.ready(src)) {
             String ctx = before;
-            online = net.submit(() -> best.translate(plain, src, ctx));
+            online = net.submit(() -> best.translate(text, src, ctx));
         }
-        String local = null;
-        if (quick.ready(src)) {
-            try { local = quick.translate(plain, src, before); } catch (InterruptedException e) { throw e; }
-            catch (Exception ignored) { }
-        }
-        String ar = null, by = "device";
-        if (online != null) {
-            long left = local == null ? Math.max(deadlineMs, 2500) : deadlineMs - (now() - t0);
+        // while a growing version is on the screen, its final wording may take a little longer
+        long deadline = shownId == p.id ? deadlineMs * 2 : deadlineMs;
+        String ar = online == null ? null : answer(online, Math.min(RESERVE_AFTER, deadline));
+        String by = "online";
+        if (ar == null && quick.ready(src)) {
+            String local = null;
             try {
-                ar = online.get(Math.max(1, left), TimeUnit.MILLISECONDS);
-                by = "online";
-            } catch (TimeoutException e) {
-                online.cancel(true);
-            } catch (java.util.concurrent.ExecutionException ignored) { }
+                local = quick.translate(en ? idioms.plain(text) : text, src, before);
+            } catch (InterruptedException e) {
+                throw e;
+            } catch (Exception ignored) { }
+            if (online != null) ar = answer(online, deadline - (now() - t0));
+            if (ar == null && local != null) { ar = local; by = "device"; }
         }
-        if (ar == null || !ArabicText.isArabic(ar)) { ar = local; by = "device"; }
+        if (ar == null && online != null) ar = answer(online, LAST_CHANCE - (now() - t0));
+        if (online != null) online.cancel(true);
         before = text;
         if (ar == null) {
             if (current(myEpoch)) { sink.done(p, text, "", "none", now() - t0); sink.unavailable(); }
             return;
         }
         ar = ArabicText.polish(ar);
-        cache.put(key, ar);
+        if (best == null || by.equals("online")) cache.put(key, ar);
         if (current(myEpoch)) sink.done(p, text, ar, by, now() - t0);
+    }
+
+    /** The Arabic answer, or null when it does not come in time. */
+    private static String answer(Future<String> f, long ms) throws InterruptedException {
+        try {
+            String s = f.get(Math.max(1, ms), TimeUnit.MILLISECONDS);
+            return s != null && ArabicText.isArabic(s) ? s : null;
+        } catch (TimeoutException | ExecutionException | CancellationException e) {
+            return null;
+        }
+    }
+
+    private static boolean hasLetters(String s) {
+        for (int i = 0; i < s.length(); i++) if (Character.isLetter(s.charAt(i))) return true;
+        return false;
     }
 
     private static long now() { return System.nanoTime() / 1_000_000; }

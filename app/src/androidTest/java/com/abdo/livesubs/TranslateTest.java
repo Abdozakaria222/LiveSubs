@@ -10,7 +10,7 @@ import androidx.test.platform.app.InstrumentationRegistry;
 import com.abdo.livesubs.core.ArabicText;
 import com.abdo.livesubs.core.Idioms;
 import com.abdo.livesubs.core.TextTidy;
-import com.abdo.livesubs.engine.MlKitTranslator;
+import com.abdo.livesubs.engine.DeviceTranslator;
 
 import org.junit.Test;
 
@@ -26,10 +26,11 @@ public final class TranslateTest {
     @Test public void filmLines() throws Exception {
         Context app = InstrumentationRegistry.getInstrumentation().getTargetContext();
         Context test = InstrumentationRegistry.getInstrumentation().getContext();
-        MlKitTranslator t = new MlKitTranslator();
+        DeviceTranslator t = new DeviceTranslator(app);
         long t0 = System.currentTimeMillis();
         t.prepare("en");
-        Log.i("LiveSubs", "TRANSLATE model ready after " + (System.currentTimeMillis() - t0) + " ms");
+        Log.i("LiveSubs", "TRANSLATE ready after " + (System.currentTimeMillis() - t0) + " ms, built-in model: " + t.pocket.state);
+        assertTrue("the built-in model must work here", t.pocket.ready("en"));
         Idioms idioms = Idioms.english();
         StringBuilder out = new StringBuilder();
         long total = 0;
@@ -53,6 +54,15 @@ public final class TranslateTest {
             }
         }
         out.append("average ").append(total / n / 1000).append(" us per line\n");
+        // another language goes through ML Kit, which fetches its model first
+        try {
+            t0 = System.currentTimeMillis();
+            t.prepare("fr");
+            out.append("fr ready after ").append(System.currentTimeMillis() - t0).append(" ms: ")
+                    .append(t.translate("Je ne sais pas où il est, mais je vais le trouver.", "fr", "")).append('\n');
+        } catch (Exception e) {
+            out.append("fr failed: ").append(e).append('\n');
+        }
         File f = new File(app.getExternalFilesDir(null), "translations.txt");
         try (FileOutputStream o = new FileOutputStream(f)) { o.write(out.toString().getBytes(StandardCharsets.UTF_8)); }
         Log.i("LiveSubs", "TRANSLATE wrote " + f + ", " + total / n / 1000 + " us per line");

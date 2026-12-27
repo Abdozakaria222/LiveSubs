@@ -25,7 +25,6 @@ FILMS = {
 }
 MODELS = {
     "x-asr-480": "sherpa-onnx-x-asr-480ms-streaming-zipformer-transducer-zh-en-punct-int8-2026-06-05",
-    "x-asr-160": "sherpa-onnx-x-asr-160ms-streaming-zipformer-transducer-zh-en-punct-int8-2026-06-05",
     "kroko": "sherpa-onnx-streaming-zipformer-en-kroko-2025-08-06",
 }
 

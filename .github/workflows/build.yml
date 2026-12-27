@@ -23,7 +23,9 @@ jobs:
           yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0" > /dev/null || true
       - uses: actions/cache@v4
         with:
-          path: build/fetch/*.tar.bz2
+          path: |
+            build/fetch/*.tar.bz2
+            build/fetch/*.tgz
           key: fetch-${{ hashFiles('scripts/fetch.sh', 'scripts/checksums.txt') }}
       - name: Speech library and models
         run: |

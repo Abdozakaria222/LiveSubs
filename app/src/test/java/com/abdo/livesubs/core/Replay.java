@@ -34,9 +34,15 @@ public final class Replay {
                 if (!p.closed) continue;
                 long wait = clock[0] - p.endMs;
                 lateness.add(wait);
+                double sum = 0;
+                int heard = 0;
+                for (int i = 0; i < prob.length && i < ms.length; i++) {
+                    if (ms[i] >= p.startMs && ms[i] <= p.endMs) { sum += prob[i]; heard++; }
+                }
                 String clean = TextTidy.clean(p.text);
                 String ready = Idioms.english().lines(clean);
-                System.out.printf(Locale.US, "%7.2f-%7.2f  +%4d ms  %s%s%n", p.startMs / 1000.0, p.endMs / 1000.0, wait,
+                System.out.printf(Locale.US, "%7.2f-%7.2f  +%4d ms  %5.2f  %s%s%n", p.startMs / 1000.0, p.endMs / 1000.0, wait,
+                        heard == 0 ? 0 : sum / heard,
                         ready != null ? "* " : "", ready != null ? clean : Idioms.english().plain(clean));
             }
         });

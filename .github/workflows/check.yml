@@ -22,6 +22,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg > /dev/null
       - run: pip install --quiet onnx numpy soundfile sherpa-onnx==2.0.4
       - run: bash scripts/fetch.sh
+      - run: node scripts/ci/pocket.cjs app/src/main/assets/translate app/src/androidTest/assets/lines.txt
       - run: python3 scripts/ci/speech.py
       - name: Rehearsal through the app's own Java code
         run: |
@@ -29,8 +30,8 @@ jobs:
           curl -fL -sS https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-v2.0.4-$A-jni.tar.bz2 | tar xj
           mkdir -p cls && javac -nowarn -d cls $(find app/src/main/java/com/abdo/livesubs/core app/src/main/java/com/abdo/livesubs/speech app/src/main/java/com/k2fsa -name '*.java') app/src/test/java/com/abdo/livesubs/core/Replay.java
           cp -r app/src/main/resources/* cls/
-          for m in build/speech/sherpa-onnx-*zh-en-punct* build/speech/*kroko*; do for f in sintel tears_of_steel; do
-            echo "== $m $f"; java -Dsherpa_onnx.native.path=$(ls -d sherpa-onnx-v2.0.4-$A-jni/lib) -cp cls com.abdo.livesubs.core.Replay $m build/speech/$f.wav 2 app/src/main/assets/models/lid || true
+          for m in build/speech/sherpa-onnx-*zh-en-punct* build/speech/sherpa-onnx-*kroko*; do for f in build/speech/*.wav; do
+            echo "== $m $f"; java -Dsherpa_onnx.native.path=$(ls -d sherpa-onnx-v2.0.4-$A-jni/lib) -cp cls com.abdo.livesubs.core.Replay $m $f 2 app/src/main/assets/models/lid || true
           done; done
 
   emulator:
@@ -50,7 +51,9 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y ffmpeg > /dev/null
       - uses: actions/cache@v4
         with:
-          path: build/fetch/*.tar.bz2
+          path: |
+            build/fetch/*.tar.bz2
+            build/fetch/*.tgz
           key: fetch-${{ hashFiles('scripts/fetch.sh', 'scripts/checksums.txt') }}
       - name: Models and film clip
         run: |

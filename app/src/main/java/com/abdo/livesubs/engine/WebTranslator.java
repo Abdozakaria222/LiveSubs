@@ -1,127 +1,122 @@
 package com.abdo.livesubs.engine;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
-import android.os.Handler;
-import android.os.Looper;
 import android.os.SystemClock;
-import android.webkit.JavascriptInterface;
-import android.webkit.WebSettings;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
 
 import com.abdo.livesubs.Journal;
 import com.abdo.livesubs.core.Translator;
 
-import org.json.JSONObject;
-
-import java.util.Map;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
 /**
  * Google's free Website Translator, the widget that web sites embed to show their pages in another
  * language. The sentences are put on a small page of our own, inside a normal WebView, and the widget
- * turns the page into Arabic. It uses Google's full online translation, which is far better than any model
- * that fits on a receiver. When it does not answer, the app rests it for a while and continues on the device.
+ * turns the page into Arabic. That is Google's full online translation, far better than any model that
+ * fits on a receiver. When it stops answering it is left in peace for a while, longer every time, and the
+ * translation on the device takes over.
  */
-public final class WebTranslator implements Translator {
+public final class WebTranslator implements Translator, HiddenPage.Owner {
 
-    private static final String ORIGIN = "https://livesubs.example/";
-    private static final long FIRST_REST = 60_000, LONGEST_REST = 15 * 60_000;
+    private static final long PATIENCE = 4000, FIRST_REST = 60_000, LONGEST_REST = 20 * 60_000;
+    /** After this many sentences the page is opened afresh, so that it never grows for hours. */
+    private static final int PAGE_LIFE = 700;
 
-    private final Handler main = new Handler(Looper.getMainLooper());
-    private final Context ctx;
-    private final Map<Integer, CompletableFuture<String>> waiting = new ConcurrentHashMap<>();
-    private WebView web;                                // main thread only
+    private final HiddenPage page;
     private volatile String lang = "";
-    private volatile boolean up;
-    private volatile long restUntil;
-    private long rest = FIRST_REST;
-    private int missed;
-    private int nextId = 1;
-    public volatile long lastMs;
+    private volatile boolean up, closed;
+    private volatile int asked;
+    private long rest = FIRST_REST;                     // main thread
+    private int visit;                                  // main thread; marks timers of older pages
+    public volatile long lastMs, answers;
+    public volatile String state = "off";
 
-    public WebTranslator(Context c) { ctx = c.getApplicationContext(); }
+    public WebTranslator(Context c) { page = new HiddenPage(c, this); }
 
     /** Opens the page for this source language. Safe to call again. */
     public void prepare(String source) {
         if (source.equals(lang)) return;
         lang = source;
+        page.main.post(this::open);
+    }
+
+    private void open() {
+        if (closed) return;
         up = false;
-        main.post(() -> open(source));
+        asked = 0;
+        state = "opening";
+        int mine = ++visit;
+        String code = lang.equals("zh") ? "zh-CN" : lang.equals("he") ? "iw" : lang;
+        page.load(HiddenPage.ORIGIN, PAGE.replace("%LANG%", code).replace("%HELLO%", hello()));
+        page.main.postDelayed(() -> { if (!up && mine == visit) rest("no answer"); }, 20_000);
     }
 
-    @SuppressLint("SetJavaScriptEnabled")
-    private void open(String source) {
-        try {
-            if (web != null) web.destroy();
-            web = new WebView(ctx);
-            WebSettings s = web.getSettings();
-            s.setJavaScriptEnabled(true);
-            s.setDomStorageEnabled(true);
-            s.setAllowFileAccess(false);
-            web.setWebViewClient(new WebViewClient());
-            web.addJavascriptInterface(new Bridge(), "App");
-            web.layout(0, 0, 1280, 720);
-            web.loadDataWithBaseURL(ORIGIN, PAGE.replace("%LANG%", source), "text/html", "utf-8", null);
-        } catch (RuntimeException e) {                  // this firmware has no WebView at all
-            Journal.add("web translator", e);
-            restUntil = Long.MAX_VALUE;
-        }
+    /** Main thread. The service is limited or there is no internet: try again later. */
+    private void rest(String why) {
+        up = false;
+        int mine = ++visit;
+        state = why + ", next try in " + rest / 1000 + " s";
+        Journal.add("Google online: " + state);
+        page.main.postDelayed(() -> { if (mine == visit) open(); }, rest);
+        rest = Math.min(LONGEST_REST, rest * 3);
     }
 
-    private final class Bridge {
-        @JavascriptInterface public void up() {
-            if (!up) Journal.add("web translator ready");
+    /** One sentence stayed without an answer. Before the next one a fresh greeting must come back translated. */
+    private void doubt() {
+        if (!up || closed) return;
+        up = false;
+        state = "checking";
+        int mine = ++visit;
+        page.run(hello());
+        page.main.postDelayed(() -> { if (!up && mine == visit) rest("no answer"); }, 8000);
+    }
+
+    /** A sentence with a new number every time: an old answer from the page's own memory would prove nothing. */
+    private static String hello() {
+        return "ask(0,'Good morning, my friend. This is message number " + SystemClock.elapsedRealtime() % 1_000_000 + ".')";
+    }
+
+    @Override public void up(String note) {
+        page.main.post(() -> {
+            if (!up) Journal.add("Google online: ready");
             up = true;
-        }
-        @JavascriptInterface public void answer(int id, String text) {
-            CompletableFuture<String> f = waiting.remove(id);
-            if (f != null) f.complete(text);
-        }
+            state = "ready";
+        });
     }
 
-    @Override public boolean ready(String source) {
-        return up && source.equals(lang) && SystemClock.elapsedRealtime() >= restUntil;
+    @Override public void down(String why) {
+        page.main.post(() -> {
+            if (why.startsWith("no WebView")) { closed = true; up = false; state = why; }
+            else rest(why);
+        });
     }
+
+    @Override public boolean ready(String source) { return up && !closed && source.equals(lang); }
 
     @Override public String translate(String text, String source, String before) throws Exception {
         if (!ready(source)) return null;
-        CompletableFuture<String> f = new CompletableFuture<>();
-        int id;
-        synchronized (this) { id = nextId++; }
-        waiting.put(id, f);
         long t0 = SystemClock.elapsedRealtime();
-        String js = "ask(" + id + "," + JSONObject.quote(text) + ")";
-        main.post(() -> { if (web != null) web.evaluateJavascript(js, null); });
+        HiddenPage.Question q = page.ask(text);
         try {
-            String r = f.get(4, TimeUnit.SECONDS);
+            String r = q.answer.get(PATIENCE, TimeUnit.MILLISECONDS);
             lastMs = SystemClock.elapsedRealtime() - t0;
-            missed = 0;
-            rest = FIRST_REST;
+            if (++answers % 20 == 0) page.main.post(() -> rest = FIRST_REST);
+            if (++asked >= PAGE_LIFE) page.main.post(() -> { if (asked >= PAGE_LIFE) open(); });
             return r;
         } catch (TimeoutException e) {
-            // silence means that the service is limited or the internet is slow: leave it in peace for a while
-            if (++missed >= 3) {
-                missed = 0;
-                restUntil = SystemClock.elapsedRealtime() + rest;
-                Journal.add("web translator rests for " + rest / 1000 + " s");
-                rest = Math.min(LONGEST_REST, rest * 3);
-            }
+            if (page.forget(q)) page.main.post(this::doubt);
             return null;
-        } finally {
-            waiting.remove(id);
+        } catch (InterruptedException e) {
+            // the subtitle could not wait; the answer may still be on its way
+            page.main.postDelayed(() -> { if (page.forget(q)) doubt(); }, PATIENCE);
+            throw e;
         }
     }
 
     public void close() {
+        closed = true;
         up = false;
-        main.post(() -> {
-            if (web != null) { web.destroy(); web = null; }
-        });
+        page.close();
     }
 
     private static final String PAGE = "<!doctype html><html lang='%LANG%'><head><meta charset='utf-8'><title>LiveSubs</title>"
@@ -133,10 +128,10 @@ public final class WebTranslator implements Translator {
             + "function ask(id,text){var p=document.createElement('p');p.textContent=text;box.appendChild(p);"
             + "var o=new MutationObserver(check);"
             + "function check(){var t=p.textContent;if(t!==text&&/[\\u0621-\\u064a]/.test(t)){o.disconnect();"
-            + "if(id)App.answer(id,t);else App.up();setTimeout(function(){p.remove()},2000);}}"
+            + "if(id)App.answer(id,t);else App.up('');setTimeout(function(){p.remove()},2000);}}"
             + "o.observe(p,{childList:true,subtree:true,characterData:true});"
             + "setTimeout(function(){o.disconnect();p.remove()},9000);}"
-            + "ask(0,'Good morning, my friend. How are you today?');"
-            + "</script><script src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit'></script>"
+            + "</script><script>%HELLO%</script>"
+            + "<script src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit'></script>"
             + "</body></html>";
 }

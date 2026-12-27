@@ -13,12 +13,12 @@ import com.abdo.livesubs.core.LanguageDirector;
 import com.abdo.livesubs.core.Pipeline;
 import com.abdo.livesubs.core.SentenceTracker;
 import com.abdo.livesubs.core.TextTidy;
-import com.abdo.livesubs.core.Translator;
 import com.abdo.livesubs.speech.LangDetector;
 import com.abdo.livesubs.speech.SherpaEngine;
 import com.abdo.livesubs.speech.SpeechEngine;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.LinkedBlockingQueue;
@@ -49,7 +49,8 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
     private final Prefs prefs;
     private final Output out;
     private final boolean realtime;             // false in the player: never drop anything
-    private final MlKitTranslator mlkit = new MlKitTranslator();
+    private final DeviceTranslator device;
+    private final WebTranslator web;            // null when the viewer wants everything on the device
     private final Pipeline pipeline;
     private final LanguageDirector director;
     private final SentenceTracker tracker = new SentenceTracker();
@@ -76,6 +77,8 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
     private boolean gapReported;
     private long graceUntil;
     private int lagged;
+    private boolean lighterAsked;
+    private volatile boolean changeEnglish;     // the lighter model has arrived
     private final float[] lidRing = new float[LID_RATE * LanguageDirector.WINDOW_MS / 1000];
     private int lidPos, lidFill;
     private volatile boolean lidBusy;
@@ -88,7 +91,7 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
     public volatile long lastDelayMs, sentences, dropped;
     public volatile String lastSource = "", lastArabic = "", lastBy = "", language = "", error = "";
 
-    public LiveEngine(Context c, Prefs p, Translator online, boolean realtime, Output out) {
+    public LiveEngine(Context c, Prefs p, boolean realtime, Output out) {
         ctx = c.getApplicationContext();
         prefs = p;
         this.out = out;
@@ -96,10 +99,11 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
         String chosen = p.lang().equals("auto") ? null : p.lang();
         director = new LanguageDirector(chosen, "en");
         int gap = realtime && p.live() ? 420 : 0;
-        pipeline = new Pipeline(mlkit, online, Idioms.english(), realtime ? 450 : 1500, gap, this);
+        device = new DeviceTranslator(ctx);
+        web = p.online() ? new WebTranslator(ctx) : null;
+        pipeline = new Pipeline(device, web, Idioms.english(), realtime ? 450 : 1500, gap, this);
         worker = new Thread(this::loop, "recognize");
         worker.start();
-        prepareTranslation("en");
     }
 
     // ------------------------------------------------------------------ input
@@ -162,7 +166,7 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
         lidThread.shutdown();
     }
 
-    private void step(Block b) {
+    private void step(Block b) throws IOException {
         if (b.pcm == null) {                    // flush marker
             if (engine != null) engine.reset();
             tracker.reset();
@@ -186,6 +190,7 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
         String lang = director.current();
         if (!lang.equals(wantLang)) use(lang);
         if (readyModel != null && readyLang.equals(wantLang)) load(readyLang, readyModel);
+        if (changeEnglish) changeEnglish();
 
         if (silentMs == 0) {
             remember(b.pcm);
@@ -196,6 +201,8 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
         engine.accept(b.pcm, b.at);
         double took = (System.nanoTime() - t0) / 1e6;
         rtf = rtf * 0.985 + took / Math.max(1, b.ms) * 0.015;
+        // no reserve left on this box: even when it keeps up, the text comes late
+        if (rtf > 0.85 && SystemClock.elapsedRealtime() > graceUntil + 15_000) lighter();
     }
 
     /** Live subtitles that lag are worthless: skip ahead when the box cannot keep up. */
@@ -212,7 +219,46 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
         }
         if (engine != null) engine.reset();
         tracker.reset();
-        if (++lagged == 3) out.status("المعالج مشغول، قد تتأخر الترجمة قليلًا", 5000);
+        if (++lagged == 3) {
+            if (engineLang.equals("en") && !prefs.light()) lighter();
+            else out.status(BUSY, 5000);
+        }
+    }
+
+    private static final String BUSY = "المعالج مشغول، قد تتأخر الترجمة قليلًا";
+
+    /** This box is too slow for the large English model: fetch the small one once and change over. */
+    private void lighter() {
+        if (lighterAsked || !engineLang.equals("en")) return;
+        lighterAsked = true;
+        if (prefs.light() && ModelStore.hasLight(ctx)) return;                 // already using it
+        Journal.add("asking for the lighter model, rtf " + rtf);
+        loadThread.execute(() -> {
+            try {
+                ModelStore.light(ctx, pct -> { if (pct % 10 == 0) out.status("أنزّل محرّكًا أخف يناسب هذا المعالج: " + pct + "٪", 0); });
+                prefs.put(Prefs.LIGHT, true);
+                changeEnglish = true;
+                out.status("تم التبديل إلى المحرّك الأخف", 3000);
+            } catch (Exception e) {
+                error = "lighter model: " + e;
+                Journal.add("lighter model", e);
+                out.status(BUSY, 5000);
+            }
+        });
+    }
+
+    private void changeEnglish() throws IOException {
+        changeEnglish = false;
+        if (english != null) { english.close(); english = null; }
+        if (!engineLang.equals("en")) return;
+        engine.close();
+        engine = null;
+        engineLang = "";
+        load("en", englishModel());
+    }
+
+    private File englishModel() throws IOException {
+        return prefs.light() && ModelStore.hasLight(ctx) ? ModelStore.light(ctx, null) : ModelStore.bundled(ctx, "en");
     }
 
     // ------------------------------------------------------------------ language
@@ -235,7 +281,8 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
         prepareTranslation(lang);
         if (ModelStore.has(ctx, l)) {
             try {
-                load(lang, ModelStore.language(ctx, l, null));
+                load(lang, lang.equals("en") ? englishModel() : ModelStore.language(ctx, l, null));
+                if (lang.equals("en") && prefs.light() && !ModelStore.hasLight(ctx)) lighter();     // chosen in the settings
                 if (!lang.equals("en")) say("لغة القناة: " + l.name, 3000);
             } catch (Exception e) {
                 fail(e);
@@ -333,30 +380,42 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
         });
     }
 
+    private boolean canTranslate(String lang) { return device.ready(lang) || web != null && web.ready(lang); }
+
     private void prepareTranslation(String lang) {
-        if (mlkit.ready(lang)) return;
+        if (web != null) web.prepare(lang);
+        if (device.ready(lang)) return;
         loadThread.execute(() -> {
             // usually ready in a moment; only a real download is worth a message
-            try { Thread.sleep(2500); } catch (InterruptedException e) { return; }
-            if (running && !mlkit.ready(lang)) out.status("تجهيز ترجمة جوجل لأول مرة…", 0);
+            try { Thread.sleep(4000); } catch (InterruptedException e) { return; }
+            if (!running || !lang.equals(wantLang) || canTranslate(lang)) return;
+            out.status("تجهيز الترجمة لأول مرة…", 0);
+            for (int i = 0; i < 600 && running && lang.equals(wantLang); i++) {
+                if (canTranslate(lang)) { out.status("الترجمة جاهزة", 2000); return; }
+                try { Thread.sleep(500); } catch (InterruptedException e) { return; }
+            }
         });
         loadThread.execute(() -> {
-            long t0 = SystemClock.elapsedRealtime();
-            for (int i = 0; i < 6 && running; i++) {
+            while (running && lang.equals(wantLang)) {
                 try {
-                    mlkit.prepare(lang);
-                    if (SystemClock.elapsedRealtime() - t0 > 2500) out.status("الترجمة جاهزة", 2000);
+                    device.prepare(lang);
                     return;
                 } catch (InterruptedException e) {
                     return;
                 } catch (Exception e) {
                     error = "translation model: " + e;
-                    Journal.add("ML Kit", e);
-                    out.status("تنزيل ترجمة جوجل يحتاج إلى الإنترنت (مرة واحدة)", 0);
-                    try { Thread.sleep(8000); } catch (InterruptedException x) { return; }
+                    Journal.add("device translation", e);
+                    if (!canTranslate(lang)) out.status("تجهيز ترجمة هذه اللغة يحتاج إلى الإنترنت مرة واحدة", 0);
+                    try { Thread.sleep(10_000); } catch (InterruptedException x) { return; }
                 }
             }
         });
+    }
+
+    /** For the diagnostics page. */
+    public String translators() {
+        return "Google online: " + (web == null ? "off" : web.state + ", " + web.lastMs + " ms, " + web.answers + " answers")
+                + "; on the device: " + device.pocket.state;
     }
 
     // ------------------------------------------------------------------ text
@@ -394,7 +453,7 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
         out.done(p, source, arabic);
     }
 
-    @Override public void unavailable() { }
+    @Override public void unavailable() { out.status("الترجمة غير متاحة الآن، تحقق من اتصال الإنترنت", 4000); }
 
     // ------------------------------------------------------------------ misc
 
@@ -415,6 +474,7 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
         worker.interrupt();
         pipeline.close();
         loadThread.shutdownNow();
-        mlkit.close();
+        if (web != null) web.close();
+        device.close();
     }
 }

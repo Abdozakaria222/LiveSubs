@@ -1,0 +1,5 @@
+f173fd0253aba5a2258816a72dc2789e34f9a7ac27d29994e347adb9bdfe7305  sherpa-onnx-v2.0.4-android.tar.bz2
+c46116994e539aa165266d96b325252728429c12535eb9d8b6a2b10f129e66b1  sherpa-onnx-whisper-tiny.tar.bz2
+fa5f63d618e5a01526e275a358bb7772e403f84808a4769fba52cffd8160bf74  sherpa-onnx-x-asr-480ms-streaming-zipformer-transducer-zh-en-punct-int8-2026-06-05.tar.bz2
+9011be93222d839d7448ffdf00549d53ce8f541fd782ffc79779d1756397c41f  bergamot-translator-0.4.9.tgz
+bf696fbaff5ee9b806dcd30d88ee60cd2cfc3230fe3bb08d9a83a4b8db97adb5  mt-en-ar-2026.1125.0.tgz

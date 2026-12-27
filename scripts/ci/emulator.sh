@@ -18,9 +18,8 @@ adb shell settings put system user_rotation 0
 adb logcat -c
 
 if [[ "${ONLY:-}" == *"[web]"* ]]; then
-  adb shell dumpsys webviewupdate | head -20
-  adb shell am instrument -w -e class $C.WebTranslateTest $P.test/androidx.test.runner.AndroidJUnitRunner
-  adb logcat -d -s LiveSubs:V chromium:V AndroidRuntime:E > "$OUT/web.log"; cat "$OUT/web.log"
+  adb shell am instrument -w -e minutes "${MINUTES:-12}" -e class $C.WebTranslateTest $P.test/androidx.test.runner.AndroidJUnitRunner
+  adb logcat -d -s LiveSubs:V chromium:E AndroidRuntime:E > "$OUT/web.log"; tail -5 "$OUT/web.log"
   exit 0
 fi
 
@@ -54,16 +53,30 @@ for i in $(seq -w 1 45); do sleep 2; shot live-$i; done
 adb logcat -d -s LiveSubs:V AndroidRuntime:E > "$OUT/live.log"
 cat "$OUT/live.log"
 
+echo "=== the same without the permission to draw over other apps"
+adb shell am force-stop $P; adb shell appops set $P SYSTEM_ALERT_WINDOW deny
+adb shell am start -W -n $P/$C.MainActivity --ez start_now true; sleep 4; shot pip-1
+adb shell am start -n $P.test/$C.ChannelActivity; sleep 14; shot pip-2; sleep 6; shot pip-3
+adb shell appops set $P SYSTEM_ALERT_WINDOW allow; adb shell am force-stop $P; adb shell am force-stop $P.test
+
 echo "=== player with exact timing"
 adb logcat -c
-adb shell am force-stop $P.test
-adb push clip.mp4 /sdcard/Movies/clip.mp4
-adb shell am start -W -a android.intent.action.VIEW -t video/mp4 -d file:///sdcard/Movies/clip.mp4 -n $P/$C.PlayerActivity
-for i in $(seq -w 1 40); do sleep 2; shot player-$i; done
-adb logcat -d -s LiveSubs:V AndroidRuntime:E ExoPlayerImplInternal:W > "$OUT/player.log"
-cat "$OUT/player.log"
+python3 -m http.server 8099 > /dev/null 2>&1 & FILES=$!
+adb shell am start -W -a android.intent.action.VIEW -t video/mp4 -d http://10.0.2.2:8099/clip.mp4 -n $P/$C.PlayerActivity
+for i in $(seq -w 1 25); do sleep 2; shot player-$i; done
+adb logcat -d -s LiveSubs:V AndroidRuntime:E ExoPlayerImplInternal:W > "$OUT/player.log"; cat "$OUT/player.log"
+key BACK
+
+echo "=== player with a live channel (MPEG transport stream, like most IPTV links)"
+adb logcat -c
+ffmpeg -nostdin -loglevel error -re -i clip.mp4 -c copy -f mpegts -listen 1 http://0.0.0.0:8098/live.ts & LIVE=$!
+sleep 2
+adb shell am start -W -a android.intent.action.VIEW -d http://10.0.2.2:8098/live.ts -n $P/$C.PlayerActivity
+for i in $(seq -w 1 22); do sleep 2; shot stream-$i; done
+adb logcat -d -s LiveSubs:V AndroidRuntime:E ExoPlayerImplInternal:W > "$OUT/stream.log"; cat "$OUT/stream.log"
+kill $FILES $LIVE 2>/dev/null
 
 echo "=== crashes"
 adb logcat -d -b crash > "$OUT/crash.log"; cat "$OUT/crash.log"
-adb shell dumpsys meminfo $P | head -30
+adb shell dumpsys meminfo $P | head -30; adb shell dumpsys meminfo | grep -iE "livesubs|webview" | head
 [ ! -s "$OUT/crash.log" ] || ! grep -q "$P" "$OUT/crash.log"

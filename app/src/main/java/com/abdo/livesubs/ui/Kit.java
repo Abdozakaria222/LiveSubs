@@ -103,6 +103,7 @@ public final class Kit {
             title = text(c, t, primary ? 23 : 18, TEXT, true);
             note = text(c, n, primary ? 15 : 14, SOFT, false);
             note.setPadding(0, dp(c, 5), 0, 0);
+            note.setVisibility(n.isEmpty() ? GONE : VISIBLE);
             addView(title);
             addView(note);
             primary(primary);

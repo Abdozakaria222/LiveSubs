@@ -111,7 +111,7 @@ public final class DeviceReport {
                 break;
             }
         }
-        return max == 0 ? "?" : String.format(java.util.Locale.US, "%.2f GHz", max / 1e6);
+        return max < 100_000 ? "?" : String.format(java.util.Locale.US, "%.2f GHz", max / 1e6);
     }
 
     static boolean installed(Context c, String pkg) {

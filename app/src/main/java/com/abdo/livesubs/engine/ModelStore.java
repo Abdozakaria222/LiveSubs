@@ -6,6 +6,10 @@ import android.content.res.AssetManager;
 import com.abdo.livesubs.BuildConfig;
 import com.abdo.livesubs.Langs;
 
+import org.apache.commons.compress.archivers.tar.TarArchiveEntry;
+import org.apache.commons.compress.archivers.tar.TarArchiveInputStream;
+import org.apache.commons.compress.compressors.bzip2.BZip2CompressorInputStream;
+
 import java.io.BufferedInputStream;
 import java.io.File;
 import java.io.FileInputStream;
@@ -22,6 +26,11 @@ import java.util.zip.ZipInputStream;
 public final class ModelStore {
 
     public interface Progress { void percent(int p); }
+
+    /** A smaller English model for boxes that cannot keep up with the one inside the APK. */
+    private static final String LIGHT = "sherpa-onnx-streaming-zipformer-en-kroko-2025-08-06";
+    private static final String LIGHT_URL =
+            "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/" + LIGHT + ".tar.bz2";
 
     private ModelStore() { }
 
@@ -48,22 +57,33 @@ public final class ModelStore {
         return dir;
     }
 
-    public static boolean has(Context c, Langs.Lang l) {
-        return l.bundled() || new File(new File(root(c), l.model), ".ok").exists();
+    public static boolean has(Context c, Langs.Lang l) { return l.bundled() || finished(c, l.model); }
+
+    public static boolean hasLight(Context c) { return finished(c, LIGHT); }
+
+    private static boolean finished(Context c, String model) {
+        return new File(new File(root(c), model), ".ok").exists();
     }
 
     /** Folder with the model of this language; downloads it when it is not there yet. */
     public static synchronized File language(Context c, Langs.Lang l, Progress p) throws IOException {
-        if (l.bundled()) return bundled(c, l.code);
-        File dir = new File(root(c), l.model);
+        return l.bundled() ? bundled(c, l.code) : fetched(c, l.model, l.url(), p);
+    }
+
+    public static synchronized File light(Context c, Progress p) throws IOException {
+        return fetched(c, LIGHT, LIGHT_URL, p);
+    }
+
+    private static File fetched(Context c, String model, String url, Progress p) throws IOException {
+        File dir = new File(root(c), model);
         File ok = new File(dir, ".ok");
         if (ok.exists()) return dir;
         if (!root(c).exists() && !root(c).mkdirs()) throw new IOException("mkdir " + root(c));
-        File zip = new File(root(c), l.model + ".zip.part");
+        File archive = new File(root(c), model + ".part");
         IOException last = null;
         for (int attempt = 0; attempt < 4; attempt++) {
             try {
-                download(l.url(), zip, p);
+                download(url, archive, p);
                 last = null;
                 break;
             } catch (IOException e) {               // continue where the connection broke
@@ -74,13 +94,14 @@ public final class ModelStore {
         if (last != null) throw last;
         wipe(dir);
         try {
-            unzip(zip, dir);
+            if (!dir.mkdirs()) throw new IOException("mkdir " + dir);
+            if (url.endsWith(".zip")) unzip(archive, dir); else untar(archive, dir);
         } catch (IOException e) {
             wipe(dir);
-            zip.delete();                            // a damaged archive must not be resumed
+            archive.delete();                        // a damaged archive must not be resumed
             throw e;
         }
-        zip.delete();
+        archive.delete();
         if (!ok.createNewFile()) throw new IOException("cannot finish " + dir);
         return dir;
     }
@@ -115,28 +136,38 @@ public final class ModelStore {
         }
     }
 
-    /** The archives hold one top folder, which is dropped. */
     private static void unzip(File zip, File dir) throws IOException {
-        if (!dir.mkdirs()) throw new IOException("mkdir " + dir);
-        String base = dir.getCanonicalPath() + File.separator;
-        byte[] buf = new byte[1 << 16];
         int files = 0;
         try (ZipInputStream in = new ZipInputStream(new BufferedInputStream(new FileInputStream(zip), 1 << 16))) {
-            ZipEntry e;
-            while ((e = in.getNextEntry()) != null) {
-                String n = e.getName();
-                int slash = n.indexOf('/');
-                if (slash < 0 || slash == n.length() - 1) continue;
-                File f = new File(dir, n.substring(slash + 1));
-                if (!f.getCanonicalPath().startsWith(base)) throw new IOException("bad path in archive");
-                if (e.isDirectory()) { f.mkdirs(); continue; }
-                File parent = f.getParentFile();
-                if (parent != null) parent.mkdirs();
-                try (OutputStream out = new FileOutputStream(f)) { copy(in, out, buf); }
-                files++;
+            for (ZipEntry e; (e = in.getNextEntry()) != null; ) if (save(in, e.getName(), e.isDirectory(), dir)) files++;
+        }
+        if (files == 0) throw new IOException("empty archive");
+    }
+
+    private static void untar(File tar, File dir) throws IOException {
+        int files = 0;
+        try (TarArchiveInputStream in = new TarArchiveInputStream(new BZip2CompressorInputStream(
+                new BufferedInputStream(new FileInputStream(tar), 1 << 16)))) {
+            for (TarArchiveEntry e; (e = in.getNextTarEntry()) != null; ) {
+                if (e.getName().contains("test_wavs") || !e.isFile()) continue;
+                if (save(in, e.getName(), false, dir)) files++;
             }
         }
         if (files == 0) throw new IOException("empty archive");
+    }
+
+    /** The archives hold one top folder, which is dropped. */
+    private static boolean save(InputStream in, String name, boolean folder, File dir) throws IOException {
+        if (name.startsWith("./")) name = name.substring(2);
+        int slash = name.indexOf('/');
+        if (slash < 0 || slash == name.length() - 1) return false;
+        File f = new File(dir, name.substring(slash + 1));
+        if (!f.getCanonicalPath().startsWith(dir.getCanonicalPath() + File.separator)) throw new IOException("bad path in archive");
+        if (folder) { f.mkdirs(); return false; }
+        File parent = f.getParentFile();
+        if (parent != null) parent.mkdirs();
+        try (OutputStream out = new FileOutputStream(f)) { copy(in, out, new byte[1 << 16]); }
+        return true;
     }
 
     private static void copy(InputStream in, OutputStream out, byte[] buf) throws IOException {

@@ -253,7 +253,7 @@ public final class MainActivity extends Activity implements CaptionBus.Listener 
     static String numbers() {
         LiveEngine e = CaptionService.engine;
         if (e == null) return "";
-        return String.format(java.util.Locale.US, "rtf=%.2f delay=%dms sentences=%d dropped=%dms lang=%s by=%s err=%s",
-                e.rtf, e.lastDelayMs, e.sentences, e.dropped, e.language, e.lastBy, e.error);
+        return String.format(java.util.Locale.US, "rtf=%.2f delay=%dms sentences=%d dropped=%dms lang=%s by=%s err=%s; %s",
+                e.rtf, e.lastDelayMs, e.sentences, e.dropped, e.language, e.lastBy, e.error, e.translators());
     }
 }

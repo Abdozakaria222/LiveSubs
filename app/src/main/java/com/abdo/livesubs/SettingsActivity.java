@@ -51,6 +51,8 @@ public final class SettingsActivity extends Activity {
         for (int i = 0; i < Langs.ALL.length; i++) { codes[i + 1] = Langs.ALL[i].code; names[i + 1] = Langs.ALL[i].name; }
         View first = choice(list, "لغة القناة", "التلقائي يكتشف اللغة من الصوت", names,
                 () -> indexOf(codes, prefs.lang()), i -> prefs.put(Prefs.LANG, codes[i]));
+        choice(list, "الترجمة", "جوجل أدق، وإذا انقطع الإنترنت يكمل الجهاز وحده", new String[]{"جوجل عبر الإنترنت", "على الجهاز فقط"},
+                () -> prefs.online() ? 0 : 1, i -> prefs.put(Prefs.ONLINE, i == 0));
         numbers(list, "حجم الخط", "", Prefs.FONT, new int[]{20, 23, 27, 31, 36, 42},
                 new String[]{"صغير جدًا", "صغير", "متوسط", "كبير", "كبير جدًا", "ضخم"}, prefs::font);
         numbers(list, "ارتفاع الترجمة", "المسافة من أسفل الشاشة", Prefs.MARGIN, new int[]{2, 5, 7, 11, 16, 24, 70},
@@ -61,6 +63,8 @@ public final class SettingsActivity extends Activity {
                 () -> prefs.live() ? 0 : 1, i -> prefs.put(Prefs.LIVE, i == 0));
         numbers(list, "مصدر الصوت", "التلقائي يجرّب كل الطرق", Prefs.SOURCE, new int[]{0, 1, 2, 3},
                 new String[]{"تلقائي", "صوت الجهاز", "روت", "الميكروفون"}, prefs::source);
+        choice(list, "محرّك الإنجليزية", "الخفيف للأجهزة البطيئة، ويُنزَّل مرة واحدة", new String[]{"الدقيق", "الخفيف"},
+                () -> prefs.light() ? 1 : 0, i -> prefs.put(Prefs.LIGHT, i == 1));
         numbers(list, "سبق المشغّل", "كم ثانية تتأخر الصورة لتلحق بها الترجمة", Prefs.DELAY, new int[]{4, 6, 8, 10},
                 new String[]{"4 ثوانٍ", "6 ثوانٍ", "8 ثوانٍ", "10 ثوانٍ"}, prefs::delay);
         channelsApp(list);

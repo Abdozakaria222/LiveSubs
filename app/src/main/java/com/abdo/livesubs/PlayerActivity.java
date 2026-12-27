@@ -118,7 +118,7 @@ public final class PlayerActivity extends Activity implements Player.Listener {
         int delay = prefs.delay() * 1000;
         float dpWide = getResources().getConfiguration().screenWidthDp;
         cues = new CueTrack(Prefs.lineChars(prefs.font(), dpWide));
-        engine = new LiveEngine(this, prefs, null, false, new LiveEngine.Output() {
+        engine = new LiveEngine(this, prefs, false, new LiveEngine.Output() {
             @Override public void partial(long id, String ar) { }
             @Override public void done(SentenceTracker.Piece p, String source, String ar) {
                 cues.add(p.startMs, p.endMs, ar);
@@ -153,7 +153,9 @@ public final class PlayerActivity extends Activity implements Player.Listener {
         player = new ExoPlayer.Builder(this, renderers)
                 .setMediaSourceFactory(new DefaultMediaSourceFactory(new DefaultDataSource.Factory(this, http)))
                 .setLoadControl(new DefaultLoadControl.Builder()
-                        .setBufferDurationsMs(delay + 12_000, delay + 45_000, 1500, 3000)
+                        // a live channel arrives no faster than it is played: whatever is not collected
+                        // before the start can never be caught up with later
+                        .setBufferDurationsMs(delay + 12_000, delay + 45_000, delay + 500, delay + 500)
                         .setPrioritizeTimeOverSizeThresholds(true)
                         .build())
                 .setAudioAttributes(new AudioAttributes.Builder().setUsage(C.USAGE_MEDIA)
@@ -185,7 +187,7 @@ public final class PlayerActivity extends Activity implements Player.Listener {
                 long pos = sink.positionMs();
                 if (pos != Long.MIN_VALUE) {
                     captions.show(cues.at(pos));
-                    if (status.startsWith("تجهيز البث")) say("", 0);
+                    if (status.startsWith("تجهيز البث") && player != null && player.isPlaying()) say("", 0);
                 }
             }
             main.postDelayed(this, 33);

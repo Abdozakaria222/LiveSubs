@@ -48,7 +48,7 @@ public final class OpenActivity extends Activity {
         url.setSingleLine(true);
         url.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
         url.setImeOptions(EditorInfo.IME_ACTION_GO);
-        url.setTextDirection(android.view.View.TEXT_DIRECTION_LTR);
+        url.setTextDirection(android.view.View.TEXT_DIRECTION_FIRST_STRONG_RTL);
         url.setOnEditorActionListener((v, a, e) -> { open(); return true; });
         page.addView(url, Kit.full(this, 18));
 

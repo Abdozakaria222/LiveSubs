@@ -33,7 +33,6 @@ android {
     }
 
     buildFeatures { buildConfig true }
-    androidResources { noCompress 'onnx' }
     packaging { jniLibs { useLegacyPackaging = true } }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
@@ -48,6 +47,7 @@ dependencies {
     implementation 'com.google.mlkit:translate:17.0.3'
     implementation 'com.alphacephei:vosk-android:0.3.47@aar'
     implementation 'net.java.dev.jna:jna:5.13.0@aar'
+    implementation 'org.apache.commons:commons-compress:1.21'       // tar.bz2 of the lighter model
 
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'junit:junit:4.13.2'

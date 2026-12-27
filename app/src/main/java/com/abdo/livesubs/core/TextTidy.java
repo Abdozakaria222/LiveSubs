@@ -178,6 +178,28 @@ public final class TextTidy {
         return s;
     }
 
+    /** Words that promise more to come. Translated too early they give half a word or the wrong meaning. */
+    private static final Set<String> HANGING = set("a", "an", "the", "my", "your", "his", "our", "their", "its",
+            "to", "of", "for", "from", "with", "without", "at", "by", "into", "onto", "than", "as", "in", "on",
+            "and", "or", "but", "if", "because", "before", "after", "when", "where", "while", "until", "unless",
+            "which", "who", "whose", "that", "i", "we", "they", "he", "she", "will", "would", "can", "could",
+            "should", "might", "must", "is", "are", "was", "were", "am", "be", "been", "have", "has", "had",
+            "does", "did", "i'm", "you're", "we're", "they're", "he's", "she's", "it's", "there's", "i'll",
+            "you'll", "we'll", "they'll", "he'll", "she'll", "i've", "you've", "we've", "they've", "i'd",
+            "you'd", "he'd", "she'd", "we'd", "they'd", "very", "going", "some", "any", "every", "mr", "mrs", "dr");
+
+    /** The part of a sentence, still being spoken, that already stands on its own. */
+    public static String settled(String s) {
+        int end = s.length();
+        while (end > 0) {
+            int a = s.lastIndexOf(' ', end - 1);
+            if (!HANGING.contains(bare(s.substring(a + 1, end)))) break;
+            end = Math.max(0, a);
+        }
+        String r = s.substring(0, end).trim();
+        return r.endsWith(",") ? r.substring(0, r.length() - 1) : r;
+    }
+
     public static int countWords(String s) {
         int n = 0;
         Matcher m = WORD.matcher(s);

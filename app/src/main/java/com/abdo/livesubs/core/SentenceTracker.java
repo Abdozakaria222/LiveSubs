@@ -24,8 +24,15 @@ public final class SentenceTracker {
         public final boolean sentenceEnd;
         /** Position on the audio clock. */
         public final long startMs, endMs;
+        /** How long nothing new has been heard after the last word. */
+        public final long quietMs;
 
         Piece(long id, String text, boolean closed, boolean sentenceEnd, long startMs, long endMs) {
+            this(id, text, closed, sentenceEnd, startMs, endMs, 0);
+        }
+
+        Piece(long id, String text, boolean closed, boolean sentenceEnd, long startMs, long endMs, long quietMs) {
+            this.quietMs = quietMs;
             this.id = id;
             this.text = text;
             this.closed = closed;
@@ -86,17 +93,17 @@ public final class SentenceTracker {
                 whole = false;
             }
             if (end < 0) break;
-            add(out, tokens, timesMs, consumed, end, true, whole);
+            add(out, tokens, timesMs, consumed, end, true, whole, audioNow);
             consumed = end + 1;
         }
 
         if (consumed < n) {
             if (endpoint) {
-                add(out, tokens, timesMs, consumed, n - 1, true, true);
+                add(out, tokens, timesMs, consumed, n - 1, true, true, audioNow);
             } else {
                 int last = n - 1;
                 if (audioNow - timesMs[last] < UNSTABLE_MS) last = beforeLastWord(tokens, consumed, last);
-                if (last >= consumed) add(out, tokens, timesMs, consumed, last, false, false);
+                if (last >= consumed) add(out, tokens, timesMs, consumed, last, false, false, audioNow);
             }
         }
         if (endpoint) consumed = 0;
@@ -106,12 +113,12 @@ public final class SentenceTracker {
     /** Forget the running segment, for example after a channel change. */
     public void reset() { consumed = 0; }
 
-    private void add(List<Piece> out, String[] tok, long[] t, int from, int to, boolean closed, boolean whole) {
+    private void add(List<Piece> out, String[] tok, long[] t, int from, int to, boolean closed, boolean whole, long now) {
         String text = join(tok, from, to);
         if (!hasWord(text)) return;
         long end = t[to] + 220;
         if (to + 1 < tok.length) end = Math.min(end, Math.max(t[to], t[to + 1]));
-        out.add(new Piece(nextId, text, closed, whole, t[from], end));
+        out.add(new Piece(nextId, text, closed, whole, t[from], end, to + 1 == tok.length ? Math.max(0, now - t[to]) : 0));
         if (closed) nextId++;
     }
 

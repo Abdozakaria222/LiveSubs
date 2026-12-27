@@ -20,7 +20,8 @@ public final class Prefs {
     public static final String DELAY = "player_delay";      // seconds the player runs behind
     public static final String LAST_URL = "last_url";
     public static final String CHANNELS_APP = "channels_app";
-    public static final String ONLINE = "online";           // ask the online translator as well
+    public static final String ONLINE = "online";           // Google online first; off = everything on the device
+    public static final String LIGHT = "light";             // the smaller English model, for slow boxes
     public static final String PEER = "peer";               // last receiver this phone sent subtitles to
 
     private final SharedPreferences p;
@@ -39,6 +40,7 @@ public final class Prefs {
     public String lastUrl() { return p.getString(LAST_URL, ""); }
     public String channelsApp() { return p.getString(CHANNELS_APP, ""); }
     public boolean online() { return p.getBoolean(ONLINE, true); }
+    public boolean light() { return p.getBoolean(LIGHT, false); }
     public String peer() { return p.getString(PEER, ""); }
 
     public void put(String key, String v) { p.edit().putString(key, v).apply(); }

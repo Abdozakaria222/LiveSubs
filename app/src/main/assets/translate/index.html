@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>LiveSubs</title></head><body><script>
+// Only passes messages between the app and the worker, so that this page never blocks.
+var worker = new Worker('worker.js');
+worker.onmessage = function (e) {
+  var m = e.data;
+  if (m.ready) App.up(m.ready);
+  else if (m.failed) App.down(m.failed);
+  else App.answer(m.id, m.arabic ? JSON.stringify(m.arabic) : '');
+};
+worker.onerror = function (e) { App.down('worker: ' + (e.message || 'could not start')); };
+function ask(id, list) { worker.postMessage({ id: id, english: JSON.parse(list) }); }
+</script></body></html>

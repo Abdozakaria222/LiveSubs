@@ -6,3 +6,6 @@ local.properties
 # fetched by scripts/fetch.sh
 app/src/main/jniLibs/
 app/src/main/assets/models/
+app/src/main/assets/translate/*.bin
+app/src/main/assets/translate/vocab.spm
+app/src/main/assets/translate/bergamot.*

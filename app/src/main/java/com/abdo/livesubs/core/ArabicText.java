@@ -18,7 +18,7 @@ public final class ArabicText {
     private static final Pattern COMMA = Pattern.compile("(?<!\\d),|,(?!\\d)");
     private static final Pattern DOTS = Pattern.compile("\\.{2,}");
     private static final Pattern MANY = Pattern.compile("([؟!،])\\1+");
-    private static final Pattern LAST_STOP = Pattern.compile("(?<![.\\d\\p{Lu}])[.،؛:]+$");
+    private static final Pattern LAST_STOP = Pattern.compile("(?<![.\\p{Lu}])[.،؛:]+$");
 
     /** Words that must not be left alone at the end of a line. */
     private static final Set<String> STICKY = TextTidy.set("في", "من", "إلى", "على", "عن", "مع", "أن", "إن", "لن",

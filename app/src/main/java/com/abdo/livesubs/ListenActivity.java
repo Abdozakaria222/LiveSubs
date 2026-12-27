@@ -100,6 +100,7 @@ public final class ListenActivity extends Activity implements CaptionBus.Listene
         ip.setHintTextColor(Kit.SOFT);
         ip.setInputType(InputType.TYPE_CLASS_PHONE);
         ip.setSingleLine(true);
+        ip.setTextDirection(android.view.View.TEXT_DIRECTION_FIRST_STRONG_RTL);
         ip.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_GO);
         ip.setOnEditorActionListener((v, a, e) -> {
             String h = v.getText().toString().trim();

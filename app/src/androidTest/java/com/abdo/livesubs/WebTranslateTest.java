@@ -1,13 +1,12 @@
 package com.abdo.livesubs;
 
 import android.content.Context;
+import android.os.Bundle;
 import android.util.Log;
 
 import androidx.test.platform.app.InstrumentationRegistry;
 
 import com.abdo.livesubs.core.ArabicText;
-import com.abdo.livesubs.core.Idioms;
-import com.abdo.livesubs.core.TextTidy;
 import com.abdo.livesubs.engine.WebTranslator;
 
 import org.junit.Test;
@@ -15,36 +14,51 @@ import org.junit.Test;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
 
-/** Does the free online widget answer, how fast, and how well? Printed for a person to judge. */
+/**
+ * Does Google's free website widget answer, how fast, and does it keep answering at the pace of a film?
+ * One viewer needs about one sentence every three seconds. "-e minutes 10" sets how long to watch.
+ */
 public final class WebTranslateTest {
 
     @Test public void widget() throws Exception {
         Context app = InstrumentationRegistry.getInstrumentation().getTargetContext();
         Context test = InstrumentationRegistry.getInstrumentation().getContext();
+        Bundle args = InstrumentationRegistry.getArguments();
+        double minutes = Double.parseDouble(args.getString("minutes", "0.5"));
+        List<String> lines = new ArrayList<>();
+        try (BufferedReader r = new BufferedReader(new InputStreamReader(test.getAssets().open("lines.txt"), StandardCharsets.UTF_8))) {
+            for (String l; (l = r.readLine()) != null; ) if (!l.trim().isEmpty()) lines.add(l.trim());
+        }
         WebTranslator t = new WebTranslator(app);
         long t0 = System.currentTimeMillis();
         t.prepare("en");
         while (!t.ready("en") && System.currentTimeMillis() - t0 < 40_000) Thread.sleep(50);
         Log.i("LiveSubs", "WEB ready " + t.ready("en") + " after " + (System.currentTimeMillis() - t0) + " ms");
-        if (!t.ready("en")) return;
-        long total = 0;
-        int n = 0, ok = 0;
-        try (BufferedReader r = new BufferedReader(new InputStreamReader(test.getAssets().open("lines.txt"), StandardCharsets.UTF_8))) {
-            String line;
-            while ((line = r.readLine()) != null) {
-                if (line.trim().isEmpty()) continue;
-                String raw = t.translate(line, "en", "");
-                long a = t.lastMs;
-                String plain = Idioms.english().plain(TextTidy.clean(line));
-                String shown = plain.equals(line) ? raw : t.translate(plain, "en", "");
-                n++;
-                if (raw != null) { ok++; total += a; }
-                Log.i("LiveSubs", "WEB " + a + " ms | " + line + " | " + ArabicText.polish(raw)
-                        + (plain.equals(line) ? "" : " | plain: " + ArabicText.polish(shown)));
+        long end = System.currentTimeMillis() + (long) (minutes * 60_000), total = 0, slowest = 0;
+        int asked = 0, answered = 0, late = 0;
+        for (int i = 0; System.currentTimeMillis() < end; i++) {
+            long next = System.currentTimeMillis() + 3000;
+            // every request is new text: the first round single lines, later two different ones together
+            String s = lines.get(i % lines.size());
+            if (i >= lines.size()) s += " " + lines.get((i * 7 + i / lines.size()) % lines.size());
+            String ar = t.translate(s, "en", "");
+            asked++;
+            if (ar != null) {
+                answered++;
+                total += t.lastMs;
+                slowest = Math.max(slowest, t.lastMs);
+                if (t.lastMs > 450) late++;
             }
+            if (i < lines.size() || ar == null || i % 20 == 0) {
+                Log.i("LiveSubs", "WEB " + (ar == null ? "no answer (" + t.state + ")" : t.lastMs + " ms") + " | " + s + " | " + ArabicText.polish(ar));
+            }
+            Thread.sleep(Math.max(0, next - System.currentTimeMillis()));
         }
-        Log.i("LiveSubs", "WEB answered " + ok + "/" + n + ", average " + (ok == 0 ? 0 : total / ok) + " ms");
+        Log.i("LiveSubs", "WEB answered " + answered + "/" + asked + " in " + minutes + " minutes, average "
+                + (answered == 0 ? 0 : total / answered) + " ms, over 450 ms: " + late + ", slowest " + slowest + " ms, state " + t.state);
         t.close();
     }
 }

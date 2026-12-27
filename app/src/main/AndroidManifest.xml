@@ -33,6 +33,10 @@
         android:usesCleartextTraffic="true"
         android:theme="@style/App">
 
+        <!-- the hidden translation pages need neither usage statistics nor the web filter -->
+        <meta-data android:name="android.webkit.WebView.MetricsOptOut" android:value="true"/>
+        <meta-data android:name="android.webkit.WebView.EnableSafeBrowsing" android:value="false"/>
+
         <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop"
             android:configChanges="keyboard|keyboardHidden|navigation">
             <intent-filter>

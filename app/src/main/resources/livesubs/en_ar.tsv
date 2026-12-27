@@ -474,6 +474,66 @@ S	madam|ma'am	سيدتي.
 S	doctor	أيها الطبيب.
 S	guys	يا رفاق.
 #
+# ---------- added after listening to films
+S	you've got to be kidding|you've got to be joking	لا بد أنك تمزح!
+S	we've got company|we have company|looks like we've got company|looks like we have company|you've got company	لسنا وحدنا.
+S	what's in it for me?|what do i get out of it?	وما الذي سأستفيده؟
+S	what's in it for us?	وما الذي سنستفيده؟
+S	what's in it for you?	وما الذي ستستفيده أنت؟
+S	it serves him right|serves him right	إنه يستحق ذلك.
+S	it serves her right|serves her right	إنها تستحق ذلك.
+S	it serves them right|serves them right	إنهم يستحقون ذلك.
+S	i owe you one|i owe you	أنا مدين لك بمعروف.
+S	break it up|break it up you two|knock it off you two	كفى شجارًا!
+S	it's now or never|now or never	إما الآن أو أبدًا.
+S	all systems go|all systems are go	كل الأنظمة جاهزة.
+S	stand by|standby	استعدوا.
+S	speed it up|pick up the pace	أسرع أكثر!
+S	nothing to worry about|there's nothing to worry about	لا داعي للقلق.
+S	i mean it	أنا جاد.
+S	behind you|he's right behind you|look behind you	خلفك!
+S	that's an order|this is an order	هذا أمر.
+S	hold fire	أوقفوا إطلاق النار!
+S	open fire|fire at will	أطلقوا النار!
+S	everyone down	انبطحوا!
+S	we're out of time|we are out of time	لم يعد لدينا وقت.
+S	we're running out of time|time is running out	الوقت ينفد.
+S	answer the phone|pick up the phone	أجب على الهاتف.
+S	he's got a gun|he has a gun	معه مسدس!
+S	she's got a gun|she has a gun	معها مسدس!
+S	what took you so long?	ما الذي أخّرك؟
+S	you scared me|you scared the hell out of me|you scared me to death	لقد أفزعتني.
+S	that's not funny|it's not funny	هذا ليس مضحكًا.
+S	you have no idea	ليست لديك أدنى فكرة.
+S	i've no idea	ليست لدي أدنى فكرة.
+S	unbelievable	لا أصدق ذلك!
+S	long live the king	يحيا الملك!
+S	your majesty	جلالتك.
+S	your honor|your honour	سيدي القاضي.
+S	objection your honor	أعترض!
+S	objection overruled	الاعتراض مرفوض.
+S	objection sustained	الاعتراض مقبول.
+S	court is adjourned|this court is adjourned	رُفعت الجلسة.
+S	we have a problem|we've got a problem	لدينا مشكلة.
+S	don't you dare	إياك أن تفعل!
+S	don't even think about it	لا تفكر في ذلك حتى.
+S	i'll be right back|be right back	سأعود حالًا.
+S	i'll be back	سأعود.
+S	i'll handle it|i'll take care of it	دع الأمر لي.
+S	we're all set|all set|we're good to go	كل شيء جاهز.
+S	wait for my signal|on my signal	انتظر إشارتي.
+S	who do you think you are?	من تظن نفسك؟
+S	do you copy?|do you read me?	هل تسمعني؟
+S	where were we?	أين توقفنا؟
+S	i need backup|requesting backup	أحتاج إلى دعم!
+S	we have an officer down	شرطي مصاب!
+S	we're losing him	إننا نفقده!
+S	we're losing her	إننا نفقدها!
+S	they're gone	لقد رحلوا.
+S	is he dead?	هل مات؟
+S	rest in peace	فليرقد بسلام.
+S	previously on	في الحلقات السابقة.
+#
 # ---------- idioms: plain English with the same meaning
 I	a piece of cake	very easy
 I	piece of cake	very easy
@@ -503,7 +563,6 @@ I	out of {poss} mind	crazy
 I	(lose|loses|lost|losing) {poss} temper	(get|gets|got|getting) very angry
 I	(lose|loses|lost|losing) {poss} cool	(get|gets|got|getting) very angry
 I	(lose|loses|lost|losing) {poss} shit	(get|gets|got|getting) very angry
-I	(freak|freaks|freaked|freaking) out	(panic|panics|panicked|panicking)
 I	(freak|freaks|freaked|freaking) {who} out	(scare|scares|scared|scaring) {obj}
 I	(chicken|chickens|chickened|chickening) out	(back|backs|backed|backing) down because of fear
 I	a rip off	a scam
@@ -669,7 +728,6 @@ I	keep your chin up	stay strong
 I	keep {poss} mouth shut	stay silent
 I	(know|knows|knew) the ropes	(know|knows|knew) how things work
 I	(lay|lays|laid|laying|lie|lying) low	(hide|hides|hid|hiding|hide|hiding)
-I	(let|lets|letting) {who} down {end}	(disappoint|disappoints|disappointing) {obj}
 I	(i|we|they) mean business	(I am|we are|they are) serious
 I	(he|she) means business	(he is|she is) serious
 I	(nail|nails|nailed|nailing) it {brk}	(do|does|did|doing) it perfectly
@@ -769,13 +827,20 @@ I	(hit|hits|hitting) on {pro} {brk}	(flirt|flirts|flirting) with {obj}
 I	(make|makes|made|making) out with	(kiss|kisses|kissed|kissing)
 I	(bail|bailed|bailing) on	(abandon|abandoned|abandoning)
 I	(shit|crap) happens	bad things happen
-I	what the hell	what on earth
-I	what the fuck	what on earth
-I	who the (hell|fuck)	who on earth
-I	where the (hell|fuck)	where on earth
-I	why the (hell|fuck)	why on earth
-I	how the (hell|fuck)	how on earth
 I	(fucking|freaking|frigging|goddamn|goddamned) {w}	{w}
 I	break a leg	good luck
 I	(i could|i can) eat a horse	(I am|I am) very hungry
 I	(hook|hooks|hooked|hooking) up with	(have|has|had|having) an affair with
+I	the deal is off	the deal is cancelled
+I	the (wedding|party|trip|meeting|game|mission|plan) is off	the (wedding|party|trip|meeting|game|mission|plan) is cancelled
+I	(stand|stands|stood|standing) {who} up {brk}	(fail|fails|failed|failing) to meet {obj}
+I	while (i'm|he's|she's|we're|they're) gone	while (I am|he is|she is|we are|they are) away
+I	in the middle of nowhere	in a remote place
+I	(pick|picks|picked|picking) up the phone	(answer|answers|answered|answering) the phone
+I	(get|gets|got|getting) away with it	(escape|escapes|escaped|escaping) punishment
+I	(you've|you) got to be (kidding|joking)	you must be joking
+I	on the run	running from the police
+I	a dead end	a road that leads nowhere
+I	(go|goes|went|going) south {end}	(go|goes|went|going) badly
+I	(take|takes|took|taking) a rain check	(postpone|postpones|postponed|postponing) it
+I	(have|has|had|having) {poss} hands full	(be|is|was|being) very busy

@@ -38,7 +38,8 @@ public final class CheckActivity extends Activity {
         list.addView(Kit.text(this, "فحص الجهاز", 26, Kit.TEXT, true));
 
         line("الجهاز", Build.MANUFACTURER + " " + Build.MODEL + "، أندرويد " + Build.VERSION.RELEASE, 0);
-        line("المعالج", Runtime.getRuntime().availableProcessors() + " أنوية، " + DeviceReport.maxClock() + "، " + Build.SUPPORTED_ABIS[0], 0);
+        String clock = DeviceReport.maxClock();
+        line("المعالج", Runtime.getRuntime().availableProcessors() + " أنوية، " + (clock.equals("?") ? "" : clock + "، ") + Build.SUPPORTED_ABIS[0], 0);
 
         boolean projection = DeviceReport.hasProjectionScreen(this);
         line("التقاط صوت التطبيقات", Build.VERSION.SDK_INT < 29 ? "يحتاج إلى أندرويد 10 أو أحدث"
@@ -99,7 +100,7 @@ public final class CheckActivity extends Activity {
                 String t = String.format(Locale.US, "%.1f", 1 / b);
                 if (b < 0.6) { v.setText("ممتازة: أسرع من الكلام " + t + " مرة"); v.setTextColor(Kit.GOOD); }
                 else if (b < 0.95) { v.setText("كافية: أسرع من الكلام " + t + " مرة"); v.setTextColor(Kit.AMBER); }
-                else { v.setText("بطيئة على هذا المعالج. استخدم «الهاتف كميكروفون»"); v.setTextColor(Kit.BAD); }
+                else { v.setText("بطيئة على هذا المعالج، وسيُستخدم محرّك أخف تلقائيًا"); v.setTextColor(Kit.AMBER); }
             });
         } catch (Throwable t) {
             Journal.add("speed test", t);

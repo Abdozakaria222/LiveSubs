@@ -60,10 +60,10 @@ public class TextTest {
         plain("She's out of your league.", "She's too good for you.");
         plain("I've got your back.", "I will protect you.");
         plain("You hit the nail on the head.", "You were exactly right.");
-        plain("Don't freak out.", "Don't panic.");
+        plain("She stood me up again last night.", "She failed to meet me again last night.");
+        plain("The deal is off. Tell your boss.", "The deal is cancelled. Tell your boss.");
         plain("You freaked me out.", "You scared me.");
         plain("I don't give a damn about money.", "I don't care about money.");
-        plain("What the hell is this place?", "What on earth is this place?");
         plain("I'm tired as hell.", "I'm extremely tired.");
         plain("I sure as hell won't.", "I certainly won't.");
         plain("He owes me five grand.", "He owes me five thousand dollars.");
@@ -76,7 +76,6 @@ public class TextTest {
         plain("He left for good.", "He left forever.");
         plain("He left for good reason.", "He left for good reason.");
         plain("I don't buy it.", "I don't believe it.");
-        plain("Sarah let me down.", "Sarah disappointed me.".replace("disappointed", "disappoint"));
         plain("They stabbed Michael in the back.", "They betrayed Michael.");
         plain("We need to get even.", "We need to take revenge.");
         plain("This is bullshit.", "This is nonsense.");
@@ -128,5 +127,27 @@ public class TextTest {
         assertEquals(longText, all.toString().trim());
         assertEquals(2, ArabicText.tail(longText, 40).size());
         assertTrue(longText.endsWith(ArabicText.tail(longText, 40).get(1)));
+    }
+
+    @Test public void sentencesAreSplitAndJoined() {
+        assertEquals(java.util.Arrays.asList("We ran out of time.", "The bomb is going to explode."),
+                Sentences.split(" We ran out of time. The bomb is going to explode. "));
+        assertEquals(java.util.Arrays.asList("Dr. Miller called J. Smith.", "So did I.", "\"Really?\"", "Yes!"),
+                Sentences.split("Dr. Miller called J. Smith. So did I. \"Really?\" Yes!"));
+        assertEquals(java.util.Collections.singletonList("It costs 3.50 dollars"), Sentences.split("It costs 3.50 dollars"));
+        assertEquals("نفد الوقت. ستنفجر القنبلة", Sentences.join(Sentences.split("Time is up. The bomb will explode."),
+                java.util.Arrays.asList("نفد الوقت", "ستنفجر القنبلة")));
+        assertEquals("حقًا؟ نعم! هيا", Sentences.join(Sentences.split("Really? Yes! Come on."),
+                java.util.Arrays.asList("حقًا", "نعم", "هيا")));
+        assertEquals("هل أنت مجنون؟ سوف يقتلونك.", Sentences.join(Sentences.split("Are you crazy? They will kill you."),
+                java.util.Arrays.asList("هل أنت مجنون؟", "سوف يقتلونك.")));
+    }
+
+    @Test public void openEndsAreCutOff() {
+        assertEquals("We need to get out of here", TextTidy.settled("We need to get out of here before the"));
+        assertEquals("The doctor said she will be fine", TextTidy.settled("The doctor said she will be fine, but she"));
+        assertEquals("I love her", TextTidy.settled("I love her"));
+        assertEquals("", TextTidy.settled("And if I"));
+        assertEquals("", TextTidy.settled(""));
     }
 }

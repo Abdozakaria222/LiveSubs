@@ -136,7 +136,7 @@ public final class CaptionService extends Service {
                 }, main);
             }
         }
-        live = engine = new LiveEngine(this, prefs, null, true, output);
+        live = engine = new LiveEngine(this, prefs, true, output);
         final LiveEngine e = live;
         boolean root = getSharedPreferences(Prefs.FILE, MODE_PRIVATE).getBoolean("root", false) && Root.present();
         picker = new SourcePicker(this, prefs.source(), projection, root, new SourcePicker.Listener() {
@@ -172,7 +172,7 @@ public final class CaptionService extends Service {
                 @Override public void lost(String why) { say("انقطع الاتصال بالريسيفر، أعيد المحاولة…", 0); }
             });
         }
-        live = engine = new LiveEngine(this, prefs, null, true, output);
+        live = engine = new LiveEngine(this, prefs, true, output);
         final LiveEngine e = live;
         picker = new SourcePicker(this, SourcePicker.MIC, null, false, new SourcePicker.Listener() {
             @Override public void pcm(short[] d, int frames, int rate, int ch) { e.feed(d, frames, rate, ch); }
