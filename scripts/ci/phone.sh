@@ -19,6 +19,7 @@ adb root; sleep 4; adb wait-for-device
 adb install -r -g release-x86.apk
 adb logcat -G 8M; adb logcat -b all -c
 python3 scripts/ci/receiver.py > $OUT/lines.txt 2>&1 & R=$!
+adb emu avd hostmicon
 python3 scripts/ci/speak.py clip.mp4 > $OUT/speak.txt 2>&1 & TV=$!
 adb shell am start -W -n $P/$C.MainActivity; sleep 4; shot home
 tap "الهاتف كميكروفون"; sleep 3; shot listen
@@ -26,6 +27,9 @@ tap android.widget.EditText; sleep 2
 adb shell input keyevent MOVE_END; adb shell input text 10.0.2.2; sleep 1; shot typed
 adb shell input keyevent ENTER
 for i in $(seq -w 1 14); do sleep 5; shot sending-$i; done
+adb shell dumpsys audio | grep -i -A8 "recording activity" | head -20
+adb shell dumpsys media.audio_flinger | grep -A14 "^Input thread" | head -30
+tap "إيقاف"; sleep 2
 echo "=== the voice"; tail -5 $OUT/speak.txt
 echo "=== lines that reached the receiver"; cat $OUT/lines.txt
 echo "=== without a receiver, on the phone itself"

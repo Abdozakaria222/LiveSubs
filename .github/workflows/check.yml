@@ -1,6 +1,7 @@
 # Tries everything out before it reaches main: builds the app, walks through it on an Android 13 television emulator,
 # tries it on older and newer Android versions and on an ARM processor like the one in receivers.
-# APK, pictures and logs go to the "results" branch. "[speech]" in the commit message compares speech models.
+# APK, pictures and logs go to the "results" branch. In the commit message, "[speech]" compares speech models and
+# "[phone]" limits the tests to the phone.
 name: Check
 on:
   push:
@@ -107,6 +108,7 @@ jobs:
 
   television:
     needs: build
+    if: ${{ !contains(github.event.head_commit.message, '[phone]') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -138,6 +140,7 @@ jobs:
 
   versions:
     needs: build
+    if: ${{ !contains(github.event.head_commit.message, '[phone]') }}
     strategy:
       fail-fast: false
       matrix:
@@ -190,7 +193,7 @@ jobs:
           cores: 4
           ram-size: 4096M
           disk-size: 6000M
-          emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -no-snapshot -grpc 8554
+          emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -no-snapshot -grpc 8554 -allow-host-audio
           script: bash scripts/ci/phone.sh
       - if: always()
         run: bash scripts/ci/smaller.sh
@@ -202,6 +205,7 @@ jobs:
   # runs in a container (redroid). This job gets no write access to anything.
   arm:
     needs: build
+    if: ${{ !contains(github.event.head_commit.message, '[phone]') }}
     runs-on: ubuntu-24.04-arm
     steps:
       - uses: actions/checkout@v4
