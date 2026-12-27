@@ -50,6 +50,8 @@ public final class DeviceReport {
         s.append("root program: ").append(Root.present()).append("   overlay allowed: ").append(Settings.canDrawOverlays(c))
                 .append("   projection screen: ").append(hasProjectionScreen(c)).append('\n');
         s.append("root in use: ").append(c.getSharedPreferences(Prefs.FILE, Context.MODE_PRIVATE).getBoolean("root", false)).append('\n');
+        PackageInfo web = android.webkit.WebView.getCurrentWebViewPackage();
+        s.append("web view: ").append(web == null ? "none" : web.packageName + " " + web.versionName).append('\n');
         s.append("engine: ").append(MainActivity.numbers()).append("\n\n");
 
         s.append("== audio inputs and outputs ==\n");

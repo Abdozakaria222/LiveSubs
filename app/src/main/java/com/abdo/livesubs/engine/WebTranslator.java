@@ -123,7 +123,8 @@ public final class WebTranslator implements Translator, HiddenPage.Owner {
             + "<script>document.cookie='googtrans=/%LANG%/ar;path=/';"
             + "function googleTranslateElementInit(){new google.translate.TranslateElement("
             + "{pageLanguage:'%LANG%',includedLanguages:'ar',autoDisplay:false},'g');}</script></head>"
-            + "<body><div id='g' class='notranslate'></div><div id='box'></div><script>"
+            // fully transparent: laid out like any page, but nothing is ever painted
+            + "<body style='opacity:0'><div id='g' class='notranslate'></div><div id='box'></div><script>"
             + "var box=document.getElementById('box');"
             + "function ask(id,text){var p=document.createElement('p');p.textContent=text;box.appendChild(p);"
             + "var o=new MutationObserver(check);"

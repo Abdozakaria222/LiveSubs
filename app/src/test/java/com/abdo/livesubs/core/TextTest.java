@@ -148,6 +148,14 @@ public class TextTest {
         assertEquals("The doctor said she will be fine", TextTidy.settled("The doctor said she will be fine, but she"));
         assertEquals("I love her", TextTidy.settled("I love her"));
         assertEquals("", TextTidy.settled("And if I"));
+        assertEquals("", TextTidy.settled("Why don't you just"));
+        assertEquals("Why don't you just admit", TextTidy.settled("Why don't you just admit that you"));
+        assertEquals("I love you", TextTidy.settled("I love you"));
+        assertEquals("Robot's memory synced", TextTidy.dropLoose("Robot's memory synced and"));
+        assertEquals("What is it good for?", TextTidy.dropLoose("What is it good for?"));
+        assertEquals("I want to.", TextTidy.dropLoose("I want to."));
+        assertEquals("And", TextTidy.dropLoose("And"));
+        assertEquals("تمت مزامنة الذاكرة", ArabicText.polish("تمت مزامنة الذاكرة و"));
         assertEquals("", TextTidy.settled(""));
     }
 }

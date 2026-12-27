@@ -7,6 +7,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.SurfaceView;
@@ -27,6 +28,7 @@ import androidx.media3.common.util.UnstableApi;
 import androidx.media3.datasource.DefaultDataSource;
 import androidx.media3.datasource.DefaultHttpDataSource;
 import androidx.media3.exoplayer.DefaultLoadControl;
+import androidx.media3.exoplayer.upstream.DefaultAllocator;
 import androidx.media3.exoplayer.DefaultRenderersFactory;
 import androidx.media3.exoplayer.ExoPlayer;
 import androidx.media3.exoplayer.audio.AudioSink;
@@ -60,7 +62,7 @@ public final class PlayerActivity extends Activity implements Player.Listener {
     private LookaheadSink sink;
     private Uri uri;
     private boolean asHls;
-    private int retries;
+    private int retries, late;
     private String status = "";
     public static volatile String debug = "";
 
@@ -83,7 +85,9 @@ public final class PlayerActivity extends Activity implements Player.Listener {
         page.addView(note, np);
         setContentView(page);
         page.setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
+                | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+        getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0xFF000000));
         page.addOnLayoutChangeListener((v, l, t, r, bo, ol, ot, or, ob) -> {
             FrameLayout.LayoutParams c = (FrameLayout.LayoutParams) captions.getLayoutParams();
             int m = (bo - t) * prefs.margin() / 100;
@@ -124,6 +128,8 @@ public final class PlayerActivity extends Activity implements Player.Listener {
                 cues.add(p.startMs, p.endMs, ar);
                 long left = sink == null ? 0 : p.startMs - sink.positionMs();
                 debug = "ready " + left + " ms before it is needed";
+                late = left < 0 ? late + 1 : 0;
+                if (late == 4 && engine != null) engine.tooSlow();
                 Journal.add("player: " + debug);
             }
             @Override public void status(String t, int ms) { main.post(() -> say(t, ms)); }
@@ -148,16 +154,12 @@ public final class PlayerActivity extends Activity implements Player.Listener {
                 return sink;
             }
         };
+        final long giveUp = SystemClock.elapsedRealtime() + 40_000;
         DefaultHttpDataSource.Factory http = new DefaultHttpDataSource.Factory()
                 .setAllowCrossProtocolRedirects(true).setConnectTimeoutMs(15000).setReadTimeoutMs(20000);
         player = new ExoPlayer.Builder(this, renderers)
                 .setMediaSourceFactory(new DefaultMediaSourceFactory(new DefaultDataSource.Factory(this, http)))
-                .setLoadControl(new DefaultLoadControl.Builder()
-                        // a live channel arrives no faster than it is played: whatever is not collected
-                        // before the start can never be caught up with later
-                        .setBufferDurationsMs(delay + 12_000, delay + 45_000, delay + 500, delay + 500)
-                        .setPrioritizeTimeOverSizeThresholds(true)
-                        .build())
+                .setLoadControl(new HeadStart(delay, () -> e.caughtUp() || SystemClock.elapsedRealtime() > giveUp))
                 .setAudioAttributes(new AudioAttributes.Builder().setUsage(C.USAGE_MEDIA)
                         .setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build(), true)
                 .build();
@@ -178,6 +180,24 @@ public final class PlayerActivity extends Activity implements Player.Listener {
         if (player != null) { player.release(); player = null; }
         if (engine != null) { engine.close(); engine = null; CaptionService.engine = null; }
         captions.show(java.util.Collections.emptyList());
+    }
+
+    /**
+     * Holds the picture until enough sound has been collected and understood. A live channel arrives no
+     * faster than it is played, so whatever is missing at the start can never be caught up with later.
+     */
+    private static final class HeadStart extends DefaultLoadControl {
+        private final java.util.function.BooleanSupplier ready;
+
+        HeadStart(int delay, java.util.function.BooleanSupplier ready) {
+            super(new DefaultAllocator(true, C.DEFAULT_BUFFER_SEGMENT_SIZE), delay + 12_000, delay + 45_000,
+                    delay + 500, delay + 500, C.LENGTH_UNSET, true, 0, false);
+            this.ready = ready;
+        }
+
+        @Override public boolean shouldStartPlayback(Parameters p) {
+            return super.shouldStartPlayback(p) && ready.getAsBoolean();
+        }
     }
 
     /** Follows the sound that is really being played, frame by frame. */

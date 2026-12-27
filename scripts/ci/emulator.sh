@@ -18,8 +18,13 @@ adb shell settings put system user_rotation 0
 adb logcat -c
 
 if [[ "${ONLY:-}" == *"[web]"* ]]; then
+  adb logcat -G 8M; adb logcat -b all -c
   adb shell am instrument -w -e minutes "${MINUTES:-12}" -e class $C.WebTranslateTest $P.test/androidx.test.runner.AndroidJUnitRunner
-  adb logcat -d -s LiveSubs:V chromium:E AndroidRuntime:E > "$OUT/web.log"; tail -5 "$OUT/web.log"
+  adb logcat -d -s LiveSubs:V chromium:E AndroidRuntime:E | grep -v tile_manager > "$OUT/web.log"; tail -30 "$OUT/web.log"
+  echo "=== why did a process end"
+  adb logcat -d -b crash | tail -80
+  adb logcat -d -b events | grep -E "am_kill|am_proc_died|am_crash|am_wtf|am_low" | tail -20
+  adb logcat -d -b main,system | grep -v tile_manager | grep -E "livesubs|WebView|lowmemory|lmkd|Killing|died|DEBUG" | tail -60
   exit 0
 fi
 

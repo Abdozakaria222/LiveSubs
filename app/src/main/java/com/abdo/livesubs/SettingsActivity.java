@@ -68,6 +68,8 @@ public final class SettingsActivity extends Activity {
         numbers(list, "سبق المشغّل", "كم ثانية تتأخر الصورة لتلحق بها الترجمة", Prefs.DELAY, new int[]{4, 6, 8, 10},
                 new String[]{"4 ثوانٍ", "6 ثوانٍ", "8 ثوانٍ", "10 ثوانٍ"}, prefs::delay);
         channelsApp(list);
+        list.addView(Kit.text(this, "الترجمة عبر الإنترنت من Google Translate، وعلى الجهاز من Firefox Translations وML Kit. "
+                + "التراخيص: github.com/Abdozakaria222/LiveSubs", 13, Kit.SOFT, false), Kit.full(this, 16));
 
         ScrollView scroll = new ScrollView(this);
         scroll.setClipToPadding(false);

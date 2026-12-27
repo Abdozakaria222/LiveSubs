@@ -12,6 +12,8 @@ import android.widget.TextView;
 import com.abdo.livesubs.capture.MicSource;
 import com.abdo.livesubs.capture.Root;
 import com.abdo.livesubs.engine.ModelStore;
+import com.abdo.livesubs.engine.PocketTranslator;
+import com.abdo.livesubs.engine.WebTranslator;
 import com.abdo.livesubs.link.LinkClient;
 import com.abdo.livesubs.link.LinkServer;
 import com.abdo.livesubs.speech.SherpaEngine;
@@ -52,7 +54,13 @@ public final class CheckActivity extends Activity {
         boolean dish = DeviceReport.installed(this, MainActivity.T21_CHANNELS);
         if (dish) line("تطبيق قنوات الدش", "موجود", 1);
         TextView speed = line("سرعة التعرّف على الكلام", "جارٍ القياس…", 0);
-        new Thread(() -> measure(speed), "speed-test").start();
+        TextView online = line("ترجمة جوجل عبر الإنترنت", "جارٍ الفحص…", 0);
+        TextView inside = line("الترجمة المدمجة (بلا إنترنت)", "جارٍ الفحص…", 0);
+        new Thread(() -> {
+            measure(speed);                                     // one after the other, or they would slow each other down
+            if (open) checkInside(inside);
+            if (open) checkOnline(online);
+        }, "speed-test").start();
 
         TextView link = line("التقرير الكامل", "جارٍ التجهيز…", 0);
         try {
@@ -106,6 +114,41 @@ public final class CheckActivity extends Activity {
             Journal.add("speed test", t);
             main.post(() -> { v.setText("تعذّر القياس: " + t.getMessage()); v.setTextColor(Kit.BAD); });
         }
+    }
+
+    private static final String TRIAL = "I told you not to open that door, but you never listen.";
+
+    private void checkInside(TextView v) {
+        PocketTranslator t = new PocketTranslator(this);
+        boolean ok = false;
+        try {
+            ok = t.prepare(60_000) && t.translate(TRIAL, "en", "") != null && t.translate(TRIAL, "en", "") != null;
+        } catch (Exception e) {
+            Journal.add("built-in translation", e);
+        }
+        show(v, ok, t.lastMs, "لا تعمل على هذا النظام، وتُستخدم ترجمة ML Kit بدلًا منها");
+        t.close();
+    }
+
+    private void checkOnline(TextView v) {
+        WebTranslator t = new WebTranslator(this);
+        boolean ok = false;
+        try {
+            t.prepare("en");
+            for (int i = 0; i < 200 && open && !t.ready("en"); i++) Thread.sleep(100);
+            ok = t.translate(TRIAL, "en", "") != null;
+        } catch (Exception e) {
+            Journal.add("online translation", e);
+        }
+        show(v, ok, t.lastMs, "لا تجيب الآن، وتُستخدم الترجمة المدمجة");
+        t.close();
+    }
+
+    private void show(TextView v, boolean ok, long ms, String other) {
+        main.post(() -> {
+            v.setText(ok ? String.format(Locale.US, "تعمل: %.2f ثانية للجملة", ms / 1000.0) : other);
+            v.setTextColor(ok ? Kit.GOOD : Kit.AMBER);
+        });
     }
 
     private static double rtf(File dir, int threads) {

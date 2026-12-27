@@ -186,19 +186,46 @@ public final class TextTidy {
             "should", "might", "must", "is", "are", "was", "were", "am", "be", "been", "have", "has", "had",
             "does", "did", "i'm", "you're", "we're", "they're", "he's", "she's", "it's", "there's", "i'll",
             "you'll", "we'll", "they'll", "he'll", "she'll", "i've", "you've", "we've", "they've", "i'd",
-            "you'd", "he'd", "she'd", "we'd", "they'd", "very", "going", "some", "any", "every", "mr", "mrs", "dr");
+            "you'd", "he'd", "she'd", "we'd", "they'd", "very", "going", "some", "any", "every", "mr", "mrs", "dr",
+            "just", "really", "only", "even", "still", "always", "never", "not", "do", "don't", "doesn't", "didn't",
+            "won't", "wouldn't", "can't", "couldn't", "shouldn't", "isn't", "aren't", "wasn't", "weren't",
+            "haven't", "hasn't", "hadn't", "maybe", "perhaps", "how", "why", "what", "so");
+    /** "Why don't you ..." has only begun; "I love you" is complete. */
+    private static final Set<String> ASKS = set("do", "don't", "did", "didn't", "are", "aren't", "were", "can", "can't",
+            "could", "couldn't", "will", "won't", "would", "wouldn't", "should", "shouldn't", "have", "haven't", "that",
+            "if", "when", "because", "what", "and", "but");
+    /** Left over at the end when a speaker pauses in the middle of a sentence. */
+    private static final Set<String> LOOSE = set("and", "or", "but", "so", "because", "if", "that", "the", "a", "an",
+            "of", "to", "with", "my", "your", "our", "their");
 
     /** The part of a sentence, still being spoken, that already stands on its own. */
     public static String settled(String s) {
         int end = s.length();
         while (end > 0) {
             int a = s.lastIndexOf(' ', end - 1);
-            if (!HANGING.contains(bare(s.substring(a + 1, end)))) break;
+            String w = bare(s.substring(a + 1, end));
+            boolean begun = w.equals("you") && a > 0
+                    && ASKS.contains(bare(s.substring(s.lastIndexOf(' ', a - 1) + 1, a)));
+            if (!begun && !HANGING.contains(w)) break;
             end = Math.max(0, a);
         }
-        String r = s.substring(0, end).trim();
-        return r.endsWith(",") ? r.substring(0, r.length() - 1) : r;
+        return noComma(s.substring(0, end).trim());
     }
+
+    /** "Memory synced and" (a pause) "locked": the first half reads better without its last word. */
+    static String dropLoose(String s) {
+        int end = s.length();
+        while (end > 0) {
+            int a = s.lastIndexOf(' ', end - 1);
+            String w = s.substring(a + 1, end);
+            // a word with its own punctuation was meant to be the last one
+            if (a <= 0 || !Character.isLetter(w.charAt(w.length() - 1)) || !LOOSE.contains(bare(w))) break;
+            end = a;
+        }
+        return end == s.length() ? s : noComma(s.substring(0, end).trim());
+    }
+
+    private static String noComma(String r) { return r.endsWith(",") ? r.substring(0, r.length() - 1) : r; }
 
     public static int countWords(String s) {
         int n = 0;

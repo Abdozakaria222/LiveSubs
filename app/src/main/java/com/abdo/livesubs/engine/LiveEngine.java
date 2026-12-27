@@ -38,6 +38,10 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
     }
 
     private static final double SOUND = 0.0012;
+    /** Mean log probability per token above which the recognizer clearly understands the language. */
+    private static final float SURE = -0.45f;
+    /** Below this, one to three words are nearly always music or shouting that sounded like speech. */
+    private static final float NOISE = -1.3f;
     private static final int LID_RATE = 16000;
 
     private static final class Block {
@@ -77,7 +81,9 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
     private boolean gapReported;
     private long graceUntil;
     private int lagged;
+    private long behindSince;
     private boolean lighterAsked;
+    private volatile boolean hearing, wantLighter;
     private volatile boolean changeEnglish;     // the lighter model has arrived
     private final float[] lidRing = new float[LID_RATE * LanguageDirector.WINDOW_MS / 1000];
     private int lidPos, lidFill;
@@ -150,6 +156,7 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
         } catch (Throwable t) {
             fail(t);
         }
+        hearing = true;
         while (running) {
             Block b;
             try { b = queue.poll(400, TimeUnit.MILLISECONDS); } catch (InterruptedException e) { break; }
@@ -191,6 +198,7 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
         if (!lang.equals(wantLang)) use(lang);
         if (readyModel != null && readyLang.equals(wantLang)) load(readyLang, readyModel);
         if (changeEnglish) changeEnglish();
+        if (wantLighter) { wantLighter = false; lighter(); }
 
         if (silentMs == 0) {
             remember(b.pcm);
@@ -201,15 +209,17 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
         engine.accept(b.pcm, b.at);
         double took = (System.nanoTime() - t0) / 1e6;
         rtf = rtf * 0.985 + took / Math.max(1, b.ms) * 0.015;
-        // no reserve left on this box: even when it keeps up, the text comes late
-        if (rtf > 0.85 && SystemClock.elapsedRealtime() > graceUntil + 15_000) lighter();
     }
 
     /** Live subtitles that lag are worthless: skip ahead when the box cannot keep up. */
     private void dropWhenLate() {
         if (SystemClock.elapsedRealtime() < graceUntil) return;
-        int waiting = 0;
-        for (Block q : queue) waiting += q.ms;
+        int waiting = backlogMs();
+        // a box that stays behind for ten seconds will not catch up by itself
+        long now = SystemClock.elapsedRealtime();
+        if (waiting < 1000) behindSince = 0;
+        else if (behindSince == 0) behindSince = now;
+        else if (now - behindSince > 10_000) lighter();
         if (waiting < 3500) return;
         while (waiting > 400) {
             Block q = queue.poll();
@@ -219,11 +229,24 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
         }
         if (engine != null) engine.reset();
         tracker.reset();
-        if (++lagged == 3) {
+        behindSince = 0;
+        if (++lagged == 2) {
             if (engineLang.equals("en") && !prefs.light()) lighter();
             else out.status(BUSY, 5000);
         }
     }
+
+    private int backlogMs() {
+        int ms = 0;
+        for (Block q : queue) ms += q.ms;
+        return ms;
+    }
+
+    /** True once the recognizer is running and has worked through what it was given. */
+    public boolean caughtUp() { return hearing && backlogMs() < 800; }
+
+    /** The player reports that its subtitles keep arriving after the voice. */
+    public void tooSlow() { wantLighter = true; }
 
     private static final String BUSY = "المعالج مشغول، قد تتأخر الترجمة قليلًا";
 
@@ -422,13 +445,18 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
 
     @Override public void onText(String[] tokens, long[] times, float[] probs, long now, boolean endpoint) {
         for (SentenceTracker.Piece p : tracker.update(tokens, times, now, endpoint)) {
+            float c = average(times, probs, p);
+            int words = TextTidy.countWords(p.text);
             if (p.closed) {
-                float c = average(times, probs, p);
-                director.sentence(c, TextTidy.countWords(p.text));
+                director.sentence(c, words);
                 confidence = c;
             }
+            if (engineLang.equals("en") && words <= 3 && c < NOISE && Idioms.english().lines(TextTidy.clean(p.text)) == null) {
+                if (p.closed) out.done(p, p.text, "");          // a wrong subtitle is worse than none
+                continue;
+            }
             // before the language is certain, only show what was clearly understood
-            if (director.locked() || confidence > -0.45f) pipeline.submit(p);
+            if (director.locked() || confidence > SURE || c > SURE && words >= 3) pipeline.submit(p);
         }
     }
 

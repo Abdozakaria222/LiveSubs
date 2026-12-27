@@ -18,6 +18,8 @@ public final class ArabicText {
     private static final Pattern COMMA = Pattern.compile("(?<!\\d),|,(?!\\d)");
     private static final Pattern DOTS = Pattern.compile("\\.{2,}");
     private static final Pattern MANY = Pattern.compile("([؟!،])\\1+");
+    /** Half a word that a translator leaves at the end of an unfinished sentence. */
+    private static final Pattern LONE_END = Pattern.compile("\\s+(?:و|ف|ب|ل|ك|ال|بال|لل)$");
     private static final Pattern LAST_STOP = Pattern.compile("(?<![.\\p{Lu}])[.،؛:]+$");
 
     /** Words that must not be left alone at the end of a line. */
@@ -43,6 +45,7 @@ public final class ArabicText {
         r = dropLoneQuote(r);
         // subtitles do not end in a full stop
         r = LAST_STOP.matcher(r).replaceAll("");
+        r = LONE_END.matcher(r).replaceAll("");
         return r.trim();
     }
 

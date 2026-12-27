@@ -183,7 +183,7 @@ public final class Pipeline {
         long t0 = now();
         String src = lang;
         boolean en = src.equals("en");
-        String text = en ? TextTidy.clean(p.text) : p.text.trim();
+        String text = en ? TextTidy.dropLoose(TextTidy.clean(p.text)) : p.text.trim();
         if (TextTidy.countWords(text) == 0) {
             if (current(myEpoch)) sink.done(p, text, "", "empty", 0);
             return;
