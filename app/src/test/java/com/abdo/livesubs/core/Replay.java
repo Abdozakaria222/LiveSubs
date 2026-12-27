@@ -2,6 +2,7 @@ package com.abdo.livesubs.core;
 
 import com.abdo.livesubs.speech.LangDetector;
 import com.abdo.livesubs.speech.SherpaEngine;
+import com.abdo.livesubs.speech.SpeechMeter;
 
 import java.io.DataInputStream;
 import java.io.File;
@@ -66,12 +67,14 @@ public final class Replay {
 
         if (a.length > 3) {
             LangDetector d = new LangDetector(new File(a[3]), threads);
-            for (int s = 0; s + 8 * 16000 <= pcm.length && s < 40 * 16000; s += 8 * 16000) {
+            SpeechMeter meter = new SpeechMeter(new File(a[3], "vad.onnx"));
+            for (int s = 0; s + 8 * 16000 <= pcm.length; s += 8 * 16000) {
                 float[] x = new float[8 * 16000];
                 for (int i = 0; i < x.length; i++) x[i] = pcm[s + i] / 32768f;
                 long t0 = System.nanoTime();
                 String l = d.detect(x);
-                System.out.printf(Locale.US, "language at %d s: %s (%.0f ms)%n", s / 16000, l, (System.nanoTime() - t0) / 1e6);
+                double took = (System.nanoTime() - t0) / 1e6;
+                System.out.printf(Locale.US, "language at %d s: %s (%.0f ms), speech %d of 8000 ms%n", s / 16000, l, took, meter.speechMs(x));
             }
             d.close();
         }

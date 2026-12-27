@@ -16,6 +16,7 @@ import com.abdo.livesubs.core.TextTidy;
 import com.abdo.livesubs.speech.LangDetector;
 import com.abdo.livesubs.speech.SherpaEngine;
 import com.abdo.livesubs.speech.SpeechEngine;
+import com.abdo.livesubs.speech.SpeechMeter;
 
 import java.io.File;
 import java.io.IOException;
@@ -89,7 +90,8 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
     private final float[] lidRing = new float[LID_RATE * LanguageDirector.WINDOW_MS / 1000];
     private int lidPos, lidFill;
     private volatile boolean lidBusy;
-    private LangDetector lid;
+    private LangDetector lid;                   // these two belong to lidThread
+    private SpeechMeter meter;
     private float confidence = -9;
     private String told = "";
 
@@ -107,7 +109,7 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
         director = new LanguageDirector(chosen, "en");
         int gap = realtime && p.live() ? 420 : 0;
         pages = new Pages(ctx);
-        device = new DeviceTranslator(pages);
+        device = new DeviceTranslator(ctx, pages);
         web = p.online() ? pages.online : null;
         pipeline = new Pipeline(device, web, Idioms.english(), realtime ? 450 : 1500, gap, this);
         worker = new Thread(this::loop, "recognize");
@@ -171,7 +173,10 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
         }
         if (engine != null) engine.close();
         if (english != null) english.close();
-        if (lid != null) lidThread.execute(() -> lid.close());
+        lidThread.execute(() -> {
+            if (lid != null) lid.close();
+            if (meter != null) meter.close();
+        });
         lidThread.shutdown();
     }
 
@@ -292,6 +297,7 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
         wantLang = lang;
         language = lang;
         pipeline.language(lang);
+        director.working(!lang.equals("ar") && Langs.find(lang) != null);
         if (lang.equals("ar")) {
             drop();
             say("القناة بالعربية", 3500);
@@ -391,7 +397,16 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
         lidThread.execute(() -> {
             String code = null;
             try {
-                if (lid == null) lid = new LangDetector(ModelStore.bundled(ctx, "lid"), 2);
+                File dir = ModelStore.bundled(ctx, "lid");
+                if (meter == null) meter = new SpeechMeter(new File(dir, "vad.onnx"));
+                int speech = meter.speechMs(w);
+                if (speech < 2500) {                    // music, applause, a fight: ask again a little later
+                    Journal.add("only " + speech + " ms of speech, language not asked");
+                    director.detected(null);
+                    lidBusy = false;
+                    return;
+                }
+                if (lid == null) lid = new LangDetector(dir, 2);
                 code = lid.detect(w);
             } catch (Throwable t) {
                 error = "language: " + t;
@@ -401,6 +416,8 @@ public final class LiveEngine implements SpeechEngine.Listener, Pipeline.Sink {
             boolean plausible = code != null && (code.equals("ar") || Langs.find(code) != null);
             Journal.add("heard language " + code);
             director.detected(plausible ? code : null);
+            // the next question comes in three quarters of a minute; until then its memory is better used elsewhere
+            if (lid != null && plausible && !code.equals("ar") && code.equals(director.current())) { lid.close(); lid = null; }
             lidBusy = false;
         });
     }

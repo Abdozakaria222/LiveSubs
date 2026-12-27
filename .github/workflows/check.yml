@@ -54,6 +54,7 @@ jobs:
           path: |
             build/fetch/*.tar.bz2
             build/fetch/*.tgz
+            build/fetch/*.onnx
           key: fetch-${{ hashFiles('scripts/fetch.sh', 'scripts/checksums.txt') }}
       - name: Models and film clip
         run: |

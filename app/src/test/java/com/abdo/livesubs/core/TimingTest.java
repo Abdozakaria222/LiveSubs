@@ -179,11 +179,59 @@ public class TimingTest {
         while (!d.heard(100)) { }
         assertFalse(d.detected("en"));
         assertEquals("en", d.current());
-        while (!d.heard(100)) { }
-        d.detected("es");
+        // three votes when nothing else has happened
+        for (int i = 0; i < 2; i++) {
+            while (!d.heard(100)) { }
+            assertFalse(d.detected("es"));
+        }
         while (!d.heard(100)) { }
         assertTrue(d.detected("es"));
         assertEquals("es", d.current());
+        // two after the channel has been changed
+        d.channelMayHaveChanged();
+        while (!d.heard(100)) { }
+        assertFalse(d.detected("tr"));
+        while (!d.heard(100)) { }
+        assertTrue(d.detected("tr"));
+        assertEquals("tr", d.current());
+    }
+
+    @Test public void clearSentencesOutweighGuesses() {
+        LanguageDirector d = new LanguageDirector(null, "en");
+        d.heard(1500);
+        d.sentence(-0.4f, 7);
+        assertTrue(d.locked());                          // understood at once, no detection needed
+        for (int i = 0; i < 6; i++) {
+            while (!d.heard(100)) { }
+            d.sentence(-0.6f, 6);
+            assertFalse(d.detected("tr"));               // music under the voices
+        }
+        assertEquals("en", d.current());
+        for (int i = 0; i < 2; i++) {                    // now really another language: only noise is recognized
+            while (!d.heard(100)) { }
+            d.sentence(-1.4f, 3);
+            assertFalse(d.detected("tr"));
+        }
+        while (!d.heard(100)) { }
+        assertTrue(d.detected("tr"));
+    }
+
+    @Test public void arabicChannelIsLeftQuickly() {
+        LanguageDirector d = new LanguageDirector(null, "en");
+        for (int i = 0; i < 2; i++) {
+            while (!d.heard(100)) { }
+            d.detected("ar");
+        }
+        assertEquals("ar", d.current());
+        d.working(false);
+        while (!d.heard(100)) { }
+        d.detected("ar");
+        int ms = 0;
+        while (!d.heard(100)) ms += 100;
+        assertTrue("" + ms, ms <= 12_000);
+        assertFalse(d.detected("en"));
+        while (!d.heard(100)) { }
+        assertTrue(d.detected("en"));
     }
 
     @Test public void channelChangeIsCheckedSoon() {

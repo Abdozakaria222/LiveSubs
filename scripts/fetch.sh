@@ -22,6 +22,7 @@ get() {   # get <url> <file>
 get "$BASE/v$VERSION/sherpa-onnx-v$VERSION-android.tar.bz2" "sherpa-onnx-v$VERSION-android.tar.bz2"
 get "$BASE/asr-models/$EN.tar.bz2" "$EN.tar.bz2"
 get "$BASE/asr-models/sherpa-onnx-whisper-tiny.tar.bz2" sherpa-onnx-whisper-tiny.tar.bz2
+get "$BASE/asr-models/silero_vad.onnx" silero_vad.onnx
 get https://registry.npmjs.org/@browsermt/bergamot-translator/-/bergamot-translator-0.4.9.tgz bergamot-translator-0.4.9.tgz
 get https://registry.npmjs.org/@langle/mt-en-ar/-/mt-en-ar-2026.1125.0.tgz mt-en-ar-2026.1125.0.tgz
 
@@ -54,4 +55,5 @@ done
 cp "$m/tokens.txt" app/src/main/assets/models/en/
 
 python3 scripts/slim_lid.py "$WORK/x/sherpa-onnx-whisper-tiny" app/src/main/assets/models/lid
+cp "$WORK/silero_vad.onnx" app/src/main/assets/models/lid/vad.onnx
 du -sh app/src/main/jniLibs/* app/src/main/assets/models/* $t

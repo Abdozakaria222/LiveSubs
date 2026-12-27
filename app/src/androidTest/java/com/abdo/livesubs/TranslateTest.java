@@ -28,7 +28,7 @@ public final class TranslateTest {
         Context app = InstrumentationRegistry.getInstrumentation().getTargetContext();
         Context test = InstrumentationRegistry.getInstrumentation().getContext();
         Pages pages = new Pages(app);
-        DeviceTranslator t = new DeviceTranslator(pages);
+        DeviceTranslator t = new DeviceTranslator(app, pages);
         long t0 = System.currentTimeMillis();
         t.prepare("en");
         Log.i("LiveSubs", "TRANSLATE ready after " + (System.currentTimeMillis() - t0) + " ms, built-in model: " + pages.pocket.state);
