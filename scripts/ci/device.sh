@@ -5,6 +5,7 @@ set -uo pipefail
 NAME=$1 APK=$2
 P=com.abdo.livesubs.tv C=com.abdo.livesubs OUT=out/$1
 mkdir -p "$OUT"
+adb() { timeout 150 "$(type -P adb)" "$@"; }        # one answer that never comes must not stop the whole test
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
 logs() {
   adb logcat -d -s LiveSubs:V AndroidRuntime:E DEBUG:E chromium:E > "$OUT/$1.log"
@@ -37,9 +38,8 @@ if [ "$API" -ge 29 ]; then
   adb shell am start -W -n $P/$C.MainActivity --ez start_now true
   for i in $(seq -w 1 12); do sleep 5; shot live-$i; done
   echo "=== $NAME: off and on again with the icon"
-  adb shell am start -W -n $P/$C.ToggleActivity; sleep 3; shot icon-off
-  adb shell dumpsys activity services $P | grep -c CaptionService
-  adb shell am start -W -n $P/$C.ToggleActivity
+  adb shell am start -n $P/$C.ToggleActivity; sleep 4; shot icon-off
+  adb shell am start -n $P/$C.ToggleActivity
   for i in 1 2 3 4 5; do sleep 5; shot icon-on-$i; done
   logs live
 fi
@@ -49,6 +49,8 @@ python3 -m http.server 8099 > /dev/null 2>&1 & FILES=$!
 adb reverse tcp:8099 tcp:8099
 for clip in clip french; do
   echo "=== $NAME: player, $clip"
+  # the container has no working video decoder
+  [ -z "${SOUND_ONLY:-}" ] || ffmpeg -nostdin -loglevel error -y -i $clip.mp4 -vn -c copy -f mp4 sound.mp4 && [ -z "${SOUND_ONLY:-}" ] || mv sound.mp4 $clip.mp4
   adb shell am start -W -a android.intent.action.VIEW -t video/mp4 -d http://127.0.0.1:8099/$clip.mp4 -n $P/$C.PlayerActivity
   for i in $(seq -w 1 "$([ $clip = clip ] && echo 12 || echo 22)"); do sleep 5; shot $clip-$i; done
   logs $clip

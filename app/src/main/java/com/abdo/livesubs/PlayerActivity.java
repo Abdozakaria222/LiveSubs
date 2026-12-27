@@ -152,6 +152,7 @@ public final class PlayerActivity extends Activity implements Player.Listener {
                 return sink;
             }
         };
+        renderers.setEnableDecoderFallback(true);       // when the box's own decoder refuses a channel
         DefaultHttpDataSource.Factory http = new DefaultHttpDataSource.Factory()
                 .setAllowCrossProtocolRedirects(true).setConnectTimeoutMs(15000).setReadTimeoutMs(20000);
         player = new ExoPlayer.Builder(this, renderers)

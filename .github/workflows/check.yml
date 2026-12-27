@@ -168,6 +168,66 @@ jobs:
         uses: actions/upload-artifact@v4
         with: { name: "out-api${{ matrix.api }}", path: out, retention-days: 1 }
 
+  # Temporary: why does Google's widget not always answer in the web view of Android 9?
+  oldweb:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apks }
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 28
+          target: google_apis
+          arch: x86_64
+          profile: tv_1080p
+          cores: 4
+          ram-size: 4096M
+          disk-size: 6000M
+          emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -no-snapshot
+          script: |
+            adb install -r -g app.apk && adb install -r -g -t test.apk && adb logcat -G 8M && adb logcat -c
+            timeout 400 adb shell am instrument -w -e class com.abdo.livesubs.WebTranslateTest#opening com.abdo.livesubs.tv.test/androidx.test.runner.AndroidJUnitRunner
+            adb logcat -d -s LiveSubs:V AndroidRuntime:E
+
+  # A phone beside the television: its microphone gets the film's sound from a virtual loudspeaker.
+  phone:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apks }
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg pulseaudio pulseaudio-utils > /dev/null
+          ffmpeg -nostdin -loglevel error -y -i clip.mp4 -ac 2 -ar 48000 clip.wav
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=tv rate=48000
+          pactl load-module module-null-sink sink_name=speaker rate=48000
+          pactl set-default-sink speaker; pactl set-default-source tv.monitor; pactl info | grep Default
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          cores: 4
+          ram-size: 4096M
+          disk-size: 6000M
+          emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim -no-snapshot -allow-host-audio
+          script: bash scripts/ci/phone.sh
+      - if: always()
+        run: bash scripts/ci/smaller.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: out-phone, path: out, retention-days: 1 }
+
   # The APK that people install, on a real ARM processor. GitHub's ARM machines cannot run an emulator, so Android
   # runs in a container (redroid). This job gets no write access to anything.
   arm:
@@ -198,7 +258,7 @@ jobs:
             [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 3
           done
           docker ps -a; [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] || { docker logs android | tail -50; sudo dmesg -T | tail -40; exit 1; }
-          bash scripts/ci/device.sh arm LiveSubs.apk
+          SOUND_ONLY=1 bash scripts/ci/device.sh arm LiveSubs.apk
       - if: always()
         run: bash scripts/ci/smaller.sh
       - if: always()
@@ -206,7 +266,7 @@ jobs:
         with: { name: out-arm, path: out, retention-days: 1 }
 
   results:
-    needs: [build, television, versions, arm]
+    needs: [build, television, versions, phone, arm]
     if: always() && needs.build.result == 'success'
     runs-on: ubuntu-latest
     permissions:

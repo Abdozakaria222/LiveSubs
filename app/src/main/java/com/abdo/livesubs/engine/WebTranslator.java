@@ -59,7 +59,7 @@ final class WebTranslator implements Translator, HiddenPage.Owner {
     private void rest(String why) {
         up = false;
         int mine = ++visit;
-        state = why + ", next try in " + rest / 1000 + " s";
+        state = why + (page.complaint.isEmpty() ? "" : " (" + page.complaint + ")") + ", next try in " + rest / 1000 + " s";
         Journal.add("Google online: " + state);
         page.main.postDelayed(() -> { if (mine == visit) open(); }, rest);
         rest = Math.min(LONGEST_REST, rest * 3);
@@ -156,6 +156,10 @@ final class WebTranslator implements Translator, HiddenPage.Owner {
             + "r=l[l.length-1];performance.clearResourceTimings();"
             + "App.note(r?'left after '+Math.round(r.startTime-from)+', network '+Math.round(r.duration)+', shown after '"
             + "+Math.round(now-r.startTime-r.duration)+' ms, '+l.length+' requests, '+document.visibilityState:'no request');}"
+            + "if(%DEBUG%)[2,6,12].forEach(function(s){setTimeout(function(){App.note('after '+s+' s: cookie '+document.cookie"
+            + "+', google '+(window.google&&google.translate?Object.keys(google.translate).join(','):'none')+', '+document.visibilityState"
+            + "+', '+box.textContent.slice(0,50)+' | '+performance.getEntriesByType('resource').map(function(r){"
+            + "return r.name.split('?')[0].split('/').slice(2,5).join('/')+':'+Math.round(r.startTime)+'+'+Math.round(r.duration)}).join(' '))},s*1000)});"
             + "%HELLO%</script>"
             + "<script src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit'></script>"
             + "</body></html>";

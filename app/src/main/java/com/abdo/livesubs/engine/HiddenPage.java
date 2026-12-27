@@ -4,14 +4,17 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
+import android.webkit.ConsoleMessage;
 import android.webkit.JavascriptInterface;
 import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
+import com.abdo.livesubs.BuildConfig;
 import com.abdo.livesubs.Journal;
 
 import org.json.JSONObject;
@@ -46,6 +49,8 @@ final class HiddenPage {
     private final Map<Integer, CompletableFuture<String>> waiting = new ConcurrentHashMap<>();
     private final AtomicInteger ids = new AtomicInteger();
     private WebView web;                        // main thread only
+    /** The last error that the page's scripts have run into. */
+    volatile String complaint = "";
 
     HiddenPage(Context c, Owner owner) {
         ctx = c.getApplicationContext();
@@ -57,6 +62,7 @@ final class HiddenPage {
         main.post(() -> {
             try {
                 destroy();
+                complaint = "";
                 web = create();
                 if (html == null) web.loadUrl(url);
                 else web.loadDataWithBaseURL(url, html, "text/html", "utf-8", null);
@@ -82,6 +88,7 @@ final class HiddenPage {
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
                 String host = String.valueOf(r.getUrl().getHost()), path = String.valueOf(r.getUrl().getPath());
                 if (HOST.equals(host)) return owner.serve(path);
+                if (BuildConfig.DEBUG) Journal.add("page: " + r.getMethod() + " " + host + path);
                 return owner.needless(host, path)
                         ? new WebResourceResponse("text/plain", "utf-8", new ByteArrayInputStream(new byte[0])) : null;
             }
@@ -91,6 +98,14 @@ final class HiddenPage {
                 v.destroy();
                 if (mine) owner.down(d.didCrash() ? "page crashed" : "page was closed by the system");
                 return true;                    // without this the whole app would be closed as well
+            }
+        });
+        w.setWebChromeClient(new WebChromeClient() {
+            @Override public boolean onConsoleMessage(ConsoleMessage m) {
+                String s = String.valueOf(m.message());
+                if (BuildConfig.DEBUG) Journal.add("page: " + m.messageLevel() + " " + s + " @" + m.sourceId() + ":" + m.lineNumber());
+                if (m.messageLevel() == ConsoleMessage.MessageLevel.ERROR) complaint = s.length() > 160 ? s.substring(0, 160) : s;
+                return true;
             }
         });
         w.layout(0, 0, 1280, 720);

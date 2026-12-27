@@ -23,6 +23,21 @@ import java.util.List;
  */
 public final class WebTranslateTest {
 
+    /** Opens the page again and again, in turn for English and for French, as a change of channel does. */
+    @Test public void opening() throws Exception {
+        Pages pages = new Pages(InstrumentationRegistry.getInstrumentation().getTargetContext());
+        Pages.Remote t = pages.online;
+        for (int i = 0; i < 8; i++) {
+            String lang = i % 2 == 0 ? "en" : "fr";
+            long t0 = System.currentTimeMillis();
+            boolean ok = t.prepare(lang, 24_000);
+            String ar = ok ? t.translate(i % 2 == 0 ? "The deal is off, number " + i : "Je ne te crois pas, " + i, lang, "") : null;
+            Log.i("LiveSubs", "OPENING " + i + " " + lang + " " + ok + " after " + (System.currentTimeMillis() - t0) + " ms, " + ar + ", " + t.state);
+            Thread.sleep(1500);
+        }
+        pages.close();
+    }
+
     @Test public void widget() throws Exception {
         Context app = InstrumentationRegistry.getInstrumentation().getTargetContext();
         Context test = InstrumentationRegistry.getInstrumentation().getContext();
